@@ -14,7 +14,6 @@ Material:
   m_ValidKeywords:
   - TOON_OUTLINE_NORMAL
   m_InvalidKeywords:
-  - _
   - _OUTLINE_NML
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
