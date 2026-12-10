@@ -7,6 +7,34 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.umasteeringgroup.uma": {
+      "version": "git@gitlab.com:thainayu/UMA.git?path=UMAProject/Assets/UMA",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.burst": "1.8.29",
+        "com.unity.collections": "2.6.6",
+        "com.unity.inputsystem": "1.19.0",
+        "com.unity.mathematics": "1.3.3",
+        "com.unity.render-pipelines.core": "17.3.0",
+        "com.unity.shadergraph": "17.3.0",
+        "com.unity.timeline": "1.8.12",
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.animation": "1.0.0",
+        "com.unity.modules.assetbundle": "1.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.cloth": "1.0.0",
+        "com.unity.modules.director": "1.0.0",
+        "com.unity.modules.imageconversion": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.ui": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "hash": "822132cb5623b720e5d4ad1fba7db09be8734a6d"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 1,
@@ -172,11 +200,11 @@
       }
     },
     "com.unity.springbone": {
-      "version": "https://github.com/unity3d-jp/UnityChanSpringBone.git#0da293c6d55857f282c193be5e6948004b061543",
+      "version": "git@github.com:Thaina/UnityChanSpringBone.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "0da293c6d55857f282c193be5e6948004b061543"
+      "hash": "c4317942dd811456341637a519b5287e23212a1c"
     },
     "com.unity.test-framework": {
       "version": "1.9.0",
@@ -199,14 +227,14 @@
       }
     },
     "com.unity.toonshader": {
-      "version": "0.16.1-preview",
+      "version": "git@gitlab.com:thainayu/com-unity-toonshader.git?path=com.unity.toonshader",
       "depth": 0,
-      "source": "registry",
+      "source": "git",
       "dependencies": {
-        "com.unity.render-pipelines.core": "17.0.3",
-        "com.unity.film-internal-utilities": "0.20.0-preview"
+        "com.unity.film-internal-utilities": "0.20.0-preview",
+        "com.unity.render-pipelines.core": "17.0.3"
       },
-      "url": "https://packages.unity.com"
+      "hash": "392100877e289bdcd6877bc38c05e1b526812743"
     },
     "com.unity.ugui": {
       "version": "7.0.0",
