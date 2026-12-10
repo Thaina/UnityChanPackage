@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: f40cbe12f06b4c608af13e41ce1cd853
+timeCreated: 1784822400
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMAAlbedoDerivedNormalWindow.cs
+  uploadId: 1075310

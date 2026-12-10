@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d501b537c4c34bc68c205e2446f624fb
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMAResourceUsageMonitorEditor.uxml
+  uploadId: 1075310

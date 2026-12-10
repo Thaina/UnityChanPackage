@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8b9b4b014a6c849478baeb1e9c2c83c3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Materials/UMA3_Hair_1Pass_HDRP.mat
+  uploadId: 1075310

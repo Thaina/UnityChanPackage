@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a465bf2499af1e941b511ccdffd9a453
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/FaceEditorStage.cs
+  uploadId: 1075310

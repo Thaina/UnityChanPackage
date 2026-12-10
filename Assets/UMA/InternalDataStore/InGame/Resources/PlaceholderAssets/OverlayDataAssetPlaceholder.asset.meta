@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 331efa6bce027af46ae666095da5f511
+timeCreated: 1460735361
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/InternalDataStore/InGame/Resources/PlaceholderAssets/OverlayDataAssetPlaceholder.asset
+  uploadId: 1075310

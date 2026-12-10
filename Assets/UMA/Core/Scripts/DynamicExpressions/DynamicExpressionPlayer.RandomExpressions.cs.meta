@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 179b733df56559349bd76fe8a3308dab
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/DynamicExpressions/DynamicExpressionPlayer.RandomExpressions.cs
+  uploadId: 1075310

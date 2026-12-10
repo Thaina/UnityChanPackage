@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: cde71d7b11d483e4598974570ac2f356
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Scenes/Prefabs/GUI/VerticalStacker.prefab
+  uploadId: 1075310

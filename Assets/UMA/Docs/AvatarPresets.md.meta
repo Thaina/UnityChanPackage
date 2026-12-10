@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4d33c73096d3e764f83bfc1b593a7b98
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/AvatarPresets.md
+  uploadId: 1075310

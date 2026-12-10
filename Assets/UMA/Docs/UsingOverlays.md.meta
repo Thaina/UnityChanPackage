@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 010480ac7adf0f745851d367c25ed599
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/UsingOverlays.md
+  uploadId: 1075310

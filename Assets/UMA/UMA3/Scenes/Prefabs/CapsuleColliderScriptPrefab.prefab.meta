@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 65cbab4980599e142b1ac6f6dd299e5f
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Scenes/Prefabs/CapsuleColliderScriptPrefab.prefab
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: eea840e5529711d4a91fec7647aefe0e
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/ShaderPackages/Archive/CompositingShaderPackages.zip
+  uploadId: 1075310

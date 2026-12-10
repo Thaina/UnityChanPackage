@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 9ffddd6feae61314c847684c042c3125
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Atlas/Data/AtlasShader_Multiply.shader
+  uploadId: 1075310

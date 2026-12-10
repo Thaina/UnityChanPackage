@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f2c4a16dc000c3c44bbe864e4d21d425
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Skin/UMA3SkinWrinkles.hlsl
+  uploadId: 1075310

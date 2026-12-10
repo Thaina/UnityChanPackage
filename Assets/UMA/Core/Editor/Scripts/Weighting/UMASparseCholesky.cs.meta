@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 745edea90441e7248ac54442f2deb3d3
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Weighting/UMASparseCholesky.cs
+  uploadId: 1075310

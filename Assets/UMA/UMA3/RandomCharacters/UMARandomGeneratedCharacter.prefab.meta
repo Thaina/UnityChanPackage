@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 11b6342601a487e45a8ca8ed561a9b7a
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/RandomCharacters/UMARandomGeneratedCharacter.prefab
+  uploadId: 1075310

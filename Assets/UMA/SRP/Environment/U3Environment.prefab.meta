@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4d4ce01dbd7484b439df783927a00c65
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Environment/U3Environment.prefab
+  uploadId: 1075310

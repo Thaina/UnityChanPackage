@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2d79ff89ef3abe24e825710e625fe5f6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/DynamicExpressionSet/mouthUp_Down_ExpressionDNA.asset
+  uploadId: 1075310

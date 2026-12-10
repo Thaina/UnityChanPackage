@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c5a1b519e22eb9a4382a2ac296304b0a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMACrowdPreparationTests.cs
+  uploadId: 1075310

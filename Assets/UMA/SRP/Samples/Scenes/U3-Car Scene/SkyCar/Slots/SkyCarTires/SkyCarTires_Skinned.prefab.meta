@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 8521b6a97023ec270104ce5f14abcc4d
+timeCreated: 1534198349
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarTires/SkyCarTires_Skinned.prefab
+  uploadId: 1075310

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2bb565bb3cf87a74589f703e67a3d5f9
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Scripts/TextureMerge.cs
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 22a113bef2f32a14ebfc1088dca79e40
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/UMADnaOverrideSlot.md
+  uploadId: 1075310

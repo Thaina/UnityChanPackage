@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a5bd98100f228994eaf05e7f85385ec1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/Physics/UMAChainJiggle/UMAChainJiggle.cs
+  uploadId: 1075310

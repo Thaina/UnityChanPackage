@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8a169361882c1de4a9190389c732f8c6
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/RigConversion/UMARigRestPoseAsset.cs
+  uploadId: 1075310

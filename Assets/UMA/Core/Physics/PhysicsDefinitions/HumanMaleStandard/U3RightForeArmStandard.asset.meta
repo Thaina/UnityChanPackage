@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b92cb2c8468956d47b760573b1f921a3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Physics/PhysicsDefinitions/HumanMaleStandard/U3RightForeArmStandard.asset
+  uploadId: 1075310

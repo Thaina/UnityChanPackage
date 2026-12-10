@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bc33ab436c46f784f94ac113fc3ff857
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.Heal.cs
+  uploadId: 1075310

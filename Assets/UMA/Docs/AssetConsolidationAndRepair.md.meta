@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f23215c25c21445b88fc55c4803aa6d5
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/AssetConsolidationAndRepair.md
+  uploadId: 1075310

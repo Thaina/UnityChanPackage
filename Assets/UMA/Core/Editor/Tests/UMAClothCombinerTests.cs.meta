@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e6aae33e2a962074d90bcf1e9ce525a2
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAClothCombinerTests.cs
+  uploadId: 1075310

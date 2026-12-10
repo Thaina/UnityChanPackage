@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8b01b2e242567cc459dc90dc7d94acbb
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.ConstantBrush.cs
+  uploadId: 1075310

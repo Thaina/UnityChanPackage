@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 35cd716f6574fb343812f98f0ca0c4e2
+timeCreated: 1489786741
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Physics/Physics Slots/Standard/U3PhysicsStandardSlotPrefab.prefab
+  uploadId: 1075310

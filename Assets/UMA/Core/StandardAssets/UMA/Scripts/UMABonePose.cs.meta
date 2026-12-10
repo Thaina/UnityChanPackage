@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 01b68d44e3ab744b98027a983d66b345
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Scripts/UMABonePose.cs
+  uploadId: 1075310

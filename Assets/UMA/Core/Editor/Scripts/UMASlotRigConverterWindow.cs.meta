@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1fc62dd0430d6d0478e4ddcdffab007d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMASlotRigConverterWindow.cs
+  uploadId: 1075310

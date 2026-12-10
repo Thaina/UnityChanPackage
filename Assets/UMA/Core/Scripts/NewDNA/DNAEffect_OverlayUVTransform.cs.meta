@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 78d4e636fbb3c1a4d86c3d93eb024dce
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/NewDNA/DNAEffect_OverlayUVTransform.cs
+  uploadId: 1075310

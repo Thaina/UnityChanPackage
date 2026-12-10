@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bf20aec0adcc97644b6d125accfde24e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMACharacterPreparationTests.cs
+  uploadId: 1075310

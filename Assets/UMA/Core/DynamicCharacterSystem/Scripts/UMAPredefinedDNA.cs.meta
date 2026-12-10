@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 4af22a65fb2039b4eb839b9a8ddeff18
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/DynamicCharacterSystem/Scripts/UMAPredefinedDNA.cs
+  uploadId: 1075310

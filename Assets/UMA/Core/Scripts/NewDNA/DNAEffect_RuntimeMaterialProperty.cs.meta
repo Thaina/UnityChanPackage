@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: de82d272254841acbca826dbb30547c0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/NewDNA/DNAEffect_RuntimeMaterialProperty.cs
+  uploadId: 1075310

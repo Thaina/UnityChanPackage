@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 81336f1897fe21744a1b3c2218335019
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UmaResizeTexturesUtility.cs
+  uploadId: 1075310

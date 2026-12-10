@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: abc0043ffe0c1f649baf9e981bd31967
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Skin/UMA3SkinSSSInput.hlsl
+  uploadId: 1075310

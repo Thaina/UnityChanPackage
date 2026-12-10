@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 16360ddd24ddb38409fd5931019ff615
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/HDRPSetup/UMA.HDRPSetup.asmdef
+  uploadId: 1075310

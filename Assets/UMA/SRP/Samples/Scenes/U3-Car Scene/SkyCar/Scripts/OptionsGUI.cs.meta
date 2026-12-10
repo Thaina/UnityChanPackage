@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 443825d374b1e63c80cd87ed8f2b6525
+timeCreated: 1534129538
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Scripts/OptionsGUI.cs
+  uploadId: 1075310

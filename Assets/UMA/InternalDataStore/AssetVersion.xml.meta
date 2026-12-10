@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d8f1a94c89a0afc44aa8ed8dc97f8a81
+timeCreated: 1485211641
+licenseType: Store
+TextScriptImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/InternalDataStore/AssetVersion.xml
+  uploadId: 1075310

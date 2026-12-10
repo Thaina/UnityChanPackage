@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 90b0a2ad453f28d4292371476101d5d3
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMAPresetEditorWindow.cs
+  uploadId: 1075310

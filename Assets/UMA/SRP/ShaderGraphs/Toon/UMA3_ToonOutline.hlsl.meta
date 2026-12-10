@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6cfcc6d7a5ce49b3bd7ff17d23fdbd7e
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Toon/UMA3_ToonOutline.hlsl
+  uploadId: 1075310

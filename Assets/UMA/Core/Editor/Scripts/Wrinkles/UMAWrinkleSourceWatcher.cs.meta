@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 380dca9a681b65441b83f8ac866f23b8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Wrinkles/UMAWrinkleSourceWatcher.cs
+  uploadId: 1075310

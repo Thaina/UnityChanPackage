@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 813f8a0da5012374fb9924a1911b6d78
+timeCreated: 1431503276
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Animation/Vol_ArmRaise.controller
+  uploadId: 1075310

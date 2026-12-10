@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d47ebcaad09e72b4c87ceb9755d81197
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.Wireframe.cs
+  uploadId: 1075310

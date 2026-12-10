@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3a78b0745d919a7418437dc3e06d0d18
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/ActionRPG/02-Core-Architecture.md
+  uploadId: 1075310

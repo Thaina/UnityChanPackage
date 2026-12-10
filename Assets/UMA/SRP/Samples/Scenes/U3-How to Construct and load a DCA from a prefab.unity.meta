@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5398f97561838b994a3b29810061dbfe
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-How to Construct and load a DCA from a prefab.unity
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 2837abe2448e5084cad9249f266e9d3a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMARecipeSharedColorValidationTests.cs
+  uploadId: 1075310

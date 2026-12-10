@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: d963c8779b9566d8caa4d026e69ad15b
+timeCreated: 1534128957
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Scripts/ColorPickerGUI.cs
+  uploadId: 1075310

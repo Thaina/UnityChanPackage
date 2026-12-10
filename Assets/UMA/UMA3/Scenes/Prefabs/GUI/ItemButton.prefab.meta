@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 81de77acc06405641993b7b223bb2ebc
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Scenes/Prefabs/GUI/ItemButton.prefab
+  uploadId: 1075310

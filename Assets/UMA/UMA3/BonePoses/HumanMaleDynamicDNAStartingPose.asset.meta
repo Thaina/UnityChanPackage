@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8ed9a5b3d595dc044a74a678957a69fb
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/BonePoses/HumanMaleDynamicDNAStartingPose.asset
+  uploadId: 1075310

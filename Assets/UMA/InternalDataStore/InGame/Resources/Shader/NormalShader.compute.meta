@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c4441e737cb2f0f41989d2b26156a282
+ComputeShaderImporter:
+  externalObjects: {}
+  currentAPIMask: 4
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/InternalDataStore/InGame/Resources/Shader/NormalShader.compute
+  uploadId: 1075310

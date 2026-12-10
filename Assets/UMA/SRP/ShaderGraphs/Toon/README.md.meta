@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b33ce430676ab9b4f9fda25f6db92a19
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Toon/README.md
+  uploadId: 1075310

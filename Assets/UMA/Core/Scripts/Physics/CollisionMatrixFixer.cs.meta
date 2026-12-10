@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 79cf30e5fc3dcc7429e74b5aef657480
+timeCreated: 1500145592
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/Physics/CollisionMatrixFixer.cs
+  uploadId: 1075310

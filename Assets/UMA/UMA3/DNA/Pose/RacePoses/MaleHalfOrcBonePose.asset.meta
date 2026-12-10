@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fc5dc10c7108d39468e106a869826230
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/DNA/Pose/RacePoses/MaleHalfOrcBonePose.asset
+  uploadId: 1075310

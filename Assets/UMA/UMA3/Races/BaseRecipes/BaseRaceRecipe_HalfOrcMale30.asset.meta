@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 96abf7a47bde39f4a8571e5947dd788d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/BaseRecipes/BaseRaceRecipe_HalfOrcMale30.asset
+  uploadId: 1075310

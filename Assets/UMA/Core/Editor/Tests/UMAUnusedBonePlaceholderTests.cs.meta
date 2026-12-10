@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c2a2e3f534ba4cd198a17a3ce99b421a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAUnusedBonePlaceholderTests.cs
+  uploadId: 1075310

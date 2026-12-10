@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d57a7eb78abb2d7478066a27d2d30451
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMASlotPublisher.cs
+  uploadId: 1075310

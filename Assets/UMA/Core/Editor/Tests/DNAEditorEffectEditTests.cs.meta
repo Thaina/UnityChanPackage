@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 731552d06c7979e40824f10b9b20450d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/DNAEditorEffectEditTests.cs
+  uploadId: 1075310

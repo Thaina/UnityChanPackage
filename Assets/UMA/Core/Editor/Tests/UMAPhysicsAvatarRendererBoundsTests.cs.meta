@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e58fb9d5d1f5ffa4b8e737ab9101b484
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAPhysicsAvatarRendererBoundsTests.cs
+  uploadId: 1075310

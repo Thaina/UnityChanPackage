@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 54e9a98171ce7154c9fe42bf614d8de8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/DNABuildTypeTests.cs
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: be055d2799c806a48b57d390970188eb
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMARealisticSkinTests.cs
+  uploadId: 1075310

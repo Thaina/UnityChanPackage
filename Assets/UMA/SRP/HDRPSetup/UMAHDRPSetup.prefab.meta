@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c281757124104bd4855b915e23d23ec0
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/HDRPSetup/UMAHDRPSetup.prefab
+  uploadId: 1075310

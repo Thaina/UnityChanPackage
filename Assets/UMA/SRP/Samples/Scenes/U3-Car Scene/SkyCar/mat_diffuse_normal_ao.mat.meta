@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: a5081f15433a12ebb2fd5af4749ce763
+timeCreated: 1534113151
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/mat_diffuse_normal_ao.mat
+  uploadId: 1075310

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 5af948c136f244ed9bfae24f5d396a48
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/UMADefaultBoneBakingMeshCombiner.cs
+  uploadId: 1075310

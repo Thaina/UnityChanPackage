@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 64388cc103ce5504d9d0c1186bfa2eed
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/ActionRPG/Implementation/03-Validation-and-Release-Evidence.md
+  uploadId: 1075310

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a0c7e7a73e8c8844b91e54416d3952b9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/TPose/MalePose_TPose.asset
+  uploadId: 1075310

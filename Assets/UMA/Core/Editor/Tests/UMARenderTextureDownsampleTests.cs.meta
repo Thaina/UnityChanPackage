@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8a74f9fe0de841d42a818059cb52dcd9
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMARenderTextureDownsampleTests.cs
+  uploadId: 1075310

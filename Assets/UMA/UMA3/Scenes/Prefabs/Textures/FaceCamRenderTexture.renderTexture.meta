@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ea9b2a761214d1f48baef68a11a4e609
+timeCreated: 1459430677
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Scenes/Prefabs/Textures/FaceCamRenderTexture.renderTexture
+  uploadId: 1075310

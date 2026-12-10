@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ee49ebece1d716135d7b14999f874d10
+timeCreated: 1534198349
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarTires/SkyCarWheels.asset
+  uploadId: 1075310

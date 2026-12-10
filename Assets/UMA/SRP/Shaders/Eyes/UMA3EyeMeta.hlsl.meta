@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3bd9402986fee2647885de8f8671cf3f
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Eyes/UMA3EyeMeta.hlsl
+  uploadId: 1075310

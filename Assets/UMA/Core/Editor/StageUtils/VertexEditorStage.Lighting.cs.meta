@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: fe44725bb7faecd41bc7d9c551703c21
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.Lighting.cs
+  uploadId: 1075310

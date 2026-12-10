@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 3a0e42c098524cb78abcc65163092ad7
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAGeneratedResourceCacheTests.cs
+  uploadId: 1075310

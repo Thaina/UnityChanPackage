@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 4ed1ceafaf80c5742b6e498ae0893d8a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/OverlayAssetPreviewTests.cs
+  uploadId: 1075310

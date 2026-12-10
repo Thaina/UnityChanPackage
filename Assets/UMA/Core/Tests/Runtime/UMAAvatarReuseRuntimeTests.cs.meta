@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c27e959bb7578e249b52f8c0751c4b5f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Tests/Runtime/UMAAvatarReuseRuntimeTests.cs
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f6ea066538cb1f447a8d047d75e473a9
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UI/UMATiming/UMA.Timing.asmdef
+  uploadId: 1075310

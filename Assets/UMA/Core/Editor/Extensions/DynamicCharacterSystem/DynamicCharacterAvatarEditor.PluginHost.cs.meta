@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c76a13bb699c07a42bff4b7d33f085c4
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Extensions/DynamicCharacterSystem/DynamicCharacterAvatarEditor.PluginHost.cs
+  uploadId: 1075310

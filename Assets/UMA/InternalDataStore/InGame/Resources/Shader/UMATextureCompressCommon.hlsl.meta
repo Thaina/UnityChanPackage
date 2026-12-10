@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: df93cb29c45cf0e43822850a246055d4
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/InternalDataStore/InGame/Resources/Shader/UMATextureCompressCommon.hlsl
+  uploadId: 1075310

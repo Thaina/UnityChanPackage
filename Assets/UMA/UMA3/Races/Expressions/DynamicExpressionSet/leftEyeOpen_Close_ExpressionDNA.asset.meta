@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 237a5e32e1eff494f98b9e5856044e3d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/DynamicExpressionSet/leftEyeOpen_Close_ExpressionDNA.asset
+  uploadId: 1075310

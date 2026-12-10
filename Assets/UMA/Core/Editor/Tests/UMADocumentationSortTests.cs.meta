@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 00ad332b69754e34d8eda3197221351b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMADocumentationSortTests.cs
+  uploadId: 1075310

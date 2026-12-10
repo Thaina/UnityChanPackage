@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 024dbb6c5f3b4ae8b29dca062390c5bd
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/TestRunnerIntegration/UMATestRunLogging.cs
+  uploadId: 1075310

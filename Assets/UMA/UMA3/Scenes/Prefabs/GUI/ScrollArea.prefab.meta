@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a01ade369e1e7244f982bc776170bd95
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Scenes/Prefabs/GUI/ScrollArea.prefab
+  uploadId: 1075310

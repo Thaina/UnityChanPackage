@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a040b5348caecb04ebf8630c7bbd429e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/DynamicExpressionSet/neckTiltLeft_Right_ExpressionDNA.asset
+  uploadId: 1075310

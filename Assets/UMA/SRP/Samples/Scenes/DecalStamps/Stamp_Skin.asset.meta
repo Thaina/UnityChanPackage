@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 34b565ed2fd0a7644a5be7ee6ecd6a50
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/DecalStamps/Stamp_Skin.asset
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e9838663b69dd962301f3baddc26dc28
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Ragdolls and Shooting Example/U3-Ragdolls and Shooting Example Baking Set-Default.CellData.bytes
+  uploadId: 1075310

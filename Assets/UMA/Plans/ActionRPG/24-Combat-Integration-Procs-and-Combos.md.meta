@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 8895d53a46c10884da5c6a9209cd2d06
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/ActionRPG/24-Combat-Integration-Procs-and-Combos.md
+  uploadId: 1075310

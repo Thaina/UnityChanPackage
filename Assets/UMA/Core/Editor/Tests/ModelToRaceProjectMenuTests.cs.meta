@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: dba875b739c48d14cade83648ce6a0c4
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/ModelToRaceProjectMenuTests.cs
+  uploadId: 1075310

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b2a1284fa6f898e4898d45fefe12fee1
+timeCreated: 1467924405
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Atlas/Diffuse/AtlasDiffuseShader_HardLight.shader
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 966b582831e3e4e4dbc1178e46b22cff
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/ActionRPG/26-Status-Control-and-Actor-Lifecycle.md
+  uploadId: 1075310

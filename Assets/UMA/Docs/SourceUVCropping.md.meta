@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 219d431dafa520045b68b18c0c4680b7
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/SourceUVCropping.md
+  uploadId: 1075310

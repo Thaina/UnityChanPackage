@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 157a073a02ea18542956a088584644e0
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Graphs/TempMat/UMA_URP_DiffuseNormalSpecular.mat
+  uploadId: 1075310

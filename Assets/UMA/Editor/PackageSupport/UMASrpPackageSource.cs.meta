@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 37efc04954734fec976f062fb8fe73a0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Editor/PackageSupport/UMASrpPackageSource.cs
+  uploadId: 1075310

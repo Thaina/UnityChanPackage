@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e1e7c272e893c814eb4fd2951c96012a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Scripts/UMAGpuTextureCompressor.cs
+  uploadId: 1075310

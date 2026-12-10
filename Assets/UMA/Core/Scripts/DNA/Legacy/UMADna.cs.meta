@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 874a34061c7cbe64fbd33c61faaefd26
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/DNA/Legacy/UMADna.cs
+  uploadId: 1075310

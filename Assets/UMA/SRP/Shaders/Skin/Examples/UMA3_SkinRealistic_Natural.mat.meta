@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 345b9e2715f26b94882eaf67d2d99d54
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Skin/Examples/UMA3_SkinRealistic_Natural.mat
+  uploadId: 1075310

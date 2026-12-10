@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2fdb87825aa743e78bee701fe61b5f2b
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/UMACommonHDRP.hlsl
+  uploadId: 1075310

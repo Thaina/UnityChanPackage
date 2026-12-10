@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 05c252ef1b984efabe82cd5c52f6185d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAWardrobeRecipeDisplayNameTests.cs
+  uploadId: 1075310

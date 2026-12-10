@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 20a32fc2ecfe8a14eb52ec9ca968665e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Wrinkles/UMAExpressionWrinklesEditor.cs
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 6a08eb5a714eeb84193b788fed6013ef
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMALegacyRecipeLibraryHook.cs
+  uploadId: 1075310

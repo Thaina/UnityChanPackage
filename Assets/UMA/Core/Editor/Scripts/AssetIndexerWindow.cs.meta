@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 950f86caf7a864c4eb2ff2161f18a287
+timeCreated: 1467106475
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/AssetIndexerWindow.cs
+  uploadId: 1075310

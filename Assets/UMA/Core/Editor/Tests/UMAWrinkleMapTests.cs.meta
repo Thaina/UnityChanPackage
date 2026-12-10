@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 5c3d05b9fe415c141b7db212942d5f61
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAWrinkleMapTests.cs
+  uploadId: 1075310

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 117b8dfa04da1d045a7c5ea95e1912a6
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/SkinnedMeshCombinerRetargeting.cs
+  uploadId: 1075310

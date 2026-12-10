@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 66fd69294673edb40bfbe654e83838c8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/IndexedRecipeAssetPickerTests.cs
+  uploadId: 1075310

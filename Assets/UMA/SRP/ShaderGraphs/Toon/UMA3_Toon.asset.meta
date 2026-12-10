@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c9da9b2e187bcc74d924714021d45b51
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Toon/UMA3_Toon.asset
+  uploadId: 1075310

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: dcc9a449047573e438b96e098446ce81
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Addressables/AddressablePlugins/SingleGroupGenerator.cs
+  uploadId: 1075310

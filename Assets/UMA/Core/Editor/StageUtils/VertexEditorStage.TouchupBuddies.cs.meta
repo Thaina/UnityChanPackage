@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a35373ee0b640434dab88c9937dd0bb3
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.TouchupBuddies.cs
+  uploadId: 1075310

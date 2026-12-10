@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d424c30bdc9cf4d4cb5d3837940942f5
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/BonePoses/MouthUp.asset
+  uploadId: 1075310

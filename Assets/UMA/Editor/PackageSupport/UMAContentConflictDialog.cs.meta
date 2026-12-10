@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: f26b5f65dd2bc7149ac3bb18d9367288
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Editor/PackageSupport/UMAContentConflictDialog.cs
+  uploadId: 1075310

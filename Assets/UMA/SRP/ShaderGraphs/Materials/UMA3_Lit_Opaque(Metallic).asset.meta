@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 23370875ef2642e4fbfccbbf077a99d0
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Materials/UMA3_Lit_Opaque(Metallic).asset
+  uploadId: 1075310

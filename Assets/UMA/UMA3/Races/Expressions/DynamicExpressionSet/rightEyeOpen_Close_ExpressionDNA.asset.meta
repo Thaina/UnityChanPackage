@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 005b6e3be97b32c49b8f1ea97d6c0a22
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/DynamicExpressionSet/rightEyeOpen_Close_ExpressionDNA.asset
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6f32cb8c63bcc794d8c900e94f425fb5
+ComputeShaderImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/InternalDataStore/InGame/Resources/Shader/UMATextureCompressBC.compute
+  uploadId: 1075310

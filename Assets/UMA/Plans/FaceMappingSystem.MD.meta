@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 440152bf0b84f814eb5ed3364dac677c
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/FaceMappingSystem.MD
+  uploadId: 1075310

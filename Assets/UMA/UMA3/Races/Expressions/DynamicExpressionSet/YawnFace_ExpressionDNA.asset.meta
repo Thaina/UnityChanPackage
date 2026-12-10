@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 621eda7e21c36a24db3078eea8c6f2ec
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/DynamicExpressionSet/YawnFace_ExpressionDNA.asset
+  uploadId: 1075310

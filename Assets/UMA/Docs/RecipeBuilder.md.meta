@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 0d4b6994cfc680e44a6d373a21cdcd57
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/RecipeBuilder.md
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bdac0997bdc24d8bbb9910a197ffb477
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAResourceReuseFirstStageTests.cs
+  uploadId: 1075310

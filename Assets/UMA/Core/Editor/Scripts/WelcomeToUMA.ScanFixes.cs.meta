@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 0198c3a360509ac4bb69b1e5f8336395
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/WelcomeToUMA.ScanFixes.cs
+  uploadId: 1075310

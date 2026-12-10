@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 9f806473b979426419da05a5126c0f94
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/AvatarEditorGenerationQueueTests.cs
+  uploadId: 1075310

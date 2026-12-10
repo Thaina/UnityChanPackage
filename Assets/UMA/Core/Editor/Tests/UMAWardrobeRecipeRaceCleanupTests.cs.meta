@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b77d79094cbe13e46a4794436600d846
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAWardrobeRecipeRaceCleanupTests.cs
+  uploadId: 1075310

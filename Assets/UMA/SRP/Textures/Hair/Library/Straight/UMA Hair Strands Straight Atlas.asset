@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d79e0ce9bdf7dc9e09634a124ac29ec5, type: 3}
+  m_Name: UMA Hair Strands Straight Atlas
+  m_EditorClassIdentifier: UMA.HairCards.Core::UMA.HairCards.HairAtlasProfileAsset
+  atlasId: d533cbcc80b144648fb3acf80a1157c7
+  albedo: {fileID: 2800000, guid: 6dd6fe10941e6a24a98e925d86d95517, type: 3}
+  normal: {fileID: 2800000, guid: c42f8cd26c5617e43b5df9b71c3175dc, type: 3}
+  mask: {fileID: 2800000, guid: 8cc803c5911b3614c9f6c52bf6262cfb, type: 3}
+  strandIdMap: {fileID: 2800000, guid: bb9a07eb7bfaeb6429d21654f299395f, type: 3}
+  flowMap: {fileID: 2800000, guid: 4579f7b004bf4994581604a5464aacac, type: 3}
+  material: {fileID: 2100000, guid: ad5e0cd35a6069640bfca036b3ca8f06, type: 2}
+  secondPassMaterial: {fileID: 0}
+  sharedColorTable: {fileID: 0}
+  sharedColorIndex: -1
+  regions:
+  - id: f7d46314457444c6b042ad9790518904
+    name: Dense base
+    uvRect:
+      serializedVersion: 2
+      x: 0.0078125
+      y: 0.00390625
+      width: 0.25097656
+      height: 0.9921875
+    weight: 1
+    tags:
+    - dense
+    flipU: 0
+    flipV: 1
+  - id: f503b8a36b2f4072b8bbe700fb96ae6d
+    name: Medium
+    uvRect:
+      serializedVersion: 2
+      x: 0.26660156
+      y: 0.00390625
+      width: 0.21582031
+      height: 0.9921875
+    weight: 1
+    tags:
+    - medium
+    flipU: 0
+    flipV: 1
+  - id: cd0bfbcb624343b594335f2b3a996f54
+    name: Wispy
+    uvRect:
+      serializedVersion: 2
+      x: 0.49023438
+      y: 0.00390625
+      width: 0.1796875
+      height: 0.9921875
+    weight: 1
+    tags:
+    - wispy
+    - medium
+    flipU: 0
+    flipV: 1
+  - id: 1ebd7005f42e4b85992393d39353007c
+    name: Flyaway
+    uvRect:
+      serializedVersion: 2
+      x: 0.6777344
+      y: 0.00390625
+      width: 0.12597656
+      height: 0.9921875
+    weight: 1
+    tags:
+    - wispy
+    flipU: 0
+    flipV: 1
+  - id: ed287973ac5a4d5681c65f864b157d4e
+    name: Short dense
+    uvRect:
+      serializedVersion: 2
+      x: 0.81152344
+      y: 0.5498047
+      width: 0.18066406
+      height: 0.44628906
+    weight: 1
+    tags:
+    - short
+    - dense
+    flipU: 0
+    flipV: 1
+  - id: d88d8ee6a59b42f596bf53adef11c2ba
+    name: Short wispy
+    uvRect:
+      serializedVersion: 2
+      x: 0.81152344
+      y: 0.14892578
+      width: 0.18066406
+      height: 0.39697266
+    weight: 1
+    tags:
+    - short
+    - wispy
+    flipU: 0
+    flipV: 1

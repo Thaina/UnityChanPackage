@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ad0877bbac6a4557b2b279a425cbbb03
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Extensions/DynamicCharacterSystem/NativePopupShadow.cs
+  uploadId: 1075310

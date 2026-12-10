@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 58f6c65e5e3a41448a0f92525082b0eb
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/HDRPSetup/HDRPLights.lighting
+  uploadId: 1075310

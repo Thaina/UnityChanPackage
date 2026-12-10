@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5b23fa70d5d94fa42bcc9e21b78e63cc
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/ActionRPG/Implementation/01-Core-and-Runtime-Authoring-Backlog.md
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e5bdaba539987a548ac4481fe1ff7ae3
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMAPresetInspector.cs
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a9f674a2182382b4c978c3e509c09cff
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Expressions/UMAVisemePoseBuilder.cs
+  uploadId: 1075310

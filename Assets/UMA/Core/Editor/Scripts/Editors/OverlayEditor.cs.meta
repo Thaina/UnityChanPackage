@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 75dd4903f86d1d644835e9465f232f4d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Editors/OverlayEditor.cs
+  uploadId: 1075310

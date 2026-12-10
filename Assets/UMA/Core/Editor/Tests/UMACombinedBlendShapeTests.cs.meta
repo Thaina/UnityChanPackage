@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c192e60de082456459e72529eacb0085
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMACombinedBlendShapeTests.cs
+  uploadId: 1075310

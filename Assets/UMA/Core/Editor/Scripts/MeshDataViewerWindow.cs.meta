@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 7c911572d9a1ac44eb8c3393dd02c6de
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/MeshDataViewerWindow.cs
+  uploadId: 1075310

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: f001376c60e187e48ba6139415f60d3a
+timeCreated: 1536937299
+licenseType: Store
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Atlas/Normal/AtlasNormalShader32.shader
+  uploadId: 1075310

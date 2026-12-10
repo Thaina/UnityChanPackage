@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c7a07a9cb14a9e3458b8bc3e82aa8e73
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAVisemeSurfaceTests.cs
+  uploadId: 1075310

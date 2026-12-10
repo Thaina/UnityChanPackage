@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d80520a485b8ab841a09848193055aa9
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/RecipeBuilder/UMARecipeBuilderPlan.cs
+  uploadId: 1075310

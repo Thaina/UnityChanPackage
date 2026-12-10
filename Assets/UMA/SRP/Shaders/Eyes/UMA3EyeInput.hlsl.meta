@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: cad0746cf1f6eb643a83b0e5261cb7c9
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Eyes/UMA3EyeInput.hlsl
+  uploadId: 1075310

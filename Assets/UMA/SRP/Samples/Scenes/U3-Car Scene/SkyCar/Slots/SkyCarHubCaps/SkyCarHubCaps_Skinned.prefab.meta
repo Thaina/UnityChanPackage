@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 068445de0b9f4c92e117e1c5624fb3ca
+timeCreated: 1534198394
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarHubCaps/SkyCarHubCaps_Skinned.prefab
+  uploadId: 1075310

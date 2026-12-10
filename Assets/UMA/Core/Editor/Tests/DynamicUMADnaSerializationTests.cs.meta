@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 2fd86df617d34f3a89f4844a63c28ed9
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/DynamicUMADnaSerializationTests.cs
+  uploadId: 1075310

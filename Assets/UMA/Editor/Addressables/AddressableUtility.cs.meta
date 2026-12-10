@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 1f3f426aab7612947b6480a71bc6215d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Editor/Addressables/AddressableUtility.cs
+  uploadId: 1075310

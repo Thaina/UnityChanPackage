@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ffe1d743c58b96f4cb2843af42d03fdf
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAPluginPackageRemovalTests.cs
+  uploadId: 1075310

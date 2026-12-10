@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bd2ba262347617b48a38c2974cc26ec8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/SharedColorParameterEdit.cs
+  uploadId: 1075310

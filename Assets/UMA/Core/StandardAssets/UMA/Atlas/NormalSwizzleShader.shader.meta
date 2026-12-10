@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 4ba4fc977756a804ca835788b496e3f7
+timeCreated: 1546899607
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Atlas/NormalSwizzleShader.shader
+  uploadId: 1075310

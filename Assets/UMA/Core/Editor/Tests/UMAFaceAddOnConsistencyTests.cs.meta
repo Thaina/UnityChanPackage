@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1988f7fb2505fea4da63105b4cb76d17
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAFaceAddOnConsistencyTests.cs
+  uploadId: 1075310

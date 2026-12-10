@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 15f4126f3946434fbe3aef6bb2d8869c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMATestProjectGenerationScope.cs
+  uploadId: 1075310

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 49f428ca1013ae14a83d9cb8dc6cd84b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/UtilitySlots/DnaOverrides/DnaOverridesExample_slot.prefab
+  uploadId: 1075310

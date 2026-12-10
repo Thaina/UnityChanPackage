@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 73a1ee48b7c9200458d4dedf58196f49
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Colors/DefaultColors.asset
+  uploadId: 1075310

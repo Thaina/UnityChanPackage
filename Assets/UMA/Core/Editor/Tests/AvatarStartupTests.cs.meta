@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ff8076c7664ad6c4989b46dbaa5e514c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/AvatarStartupTests.cs
+  uploadId: 1075310

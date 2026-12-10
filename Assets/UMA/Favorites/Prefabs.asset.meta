@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5657505a9046ed244874c9233e85133b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Favorites/Prefabs.asset
+  uploadId: 1075310

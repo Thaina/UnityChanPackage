@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e9bffd3e36e227e46b43e56b6b1d6f43
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.NormalEdit.cs
+  uploadId: 1075310

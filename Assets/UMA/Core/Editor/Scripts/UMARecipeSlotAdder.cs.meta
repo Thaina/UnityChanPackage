@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c83ea571d8d1e5d4992f2e2d6d5c9d1a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMARecipeSlotAdder.cs
+  uploadId: 1075310

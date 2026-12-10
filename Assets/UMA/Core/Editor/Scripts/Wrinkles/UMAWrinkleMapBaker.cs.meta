@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 47d02ca1a42f64f498ab1423374b0b9c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Wrinkles/UMAWrinkleMapBaker.cs
+  uploadId: 1075310

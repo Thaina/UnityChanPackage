@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8abef8c26f378984ebb55a1b82305352
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/UMAMaterial/UMAMaterial_UMA_SRP_CutoutDiffuse.asset
+  uploadId: 1075310

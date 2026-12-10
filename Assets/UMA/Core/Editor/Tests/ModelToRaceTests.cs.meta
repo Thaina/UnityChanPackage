@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: f9a206bfd60460149a5e52f96c6a1db0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/ModelToRaceTests.cs
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 4b49cdd41e6a75745898e1f7c2d50757
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMABlendShapeTransferWindow.cs
+  uploadId: 1075310

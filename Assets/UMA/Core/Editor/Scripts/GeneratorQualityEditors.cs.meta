@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 870f308dcfa965f429d154862d133375
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/GeneratorQualityEditors.cs
+  uploadId: 1075310

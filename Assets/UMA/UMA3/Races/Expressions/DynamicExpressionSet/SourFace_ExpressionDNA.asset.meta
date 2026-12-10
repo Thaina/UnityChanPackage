@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d815a9b17f858a64e90be1e8559c72e1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Races/Expressions/DynamicExpressionSet/SourFace_ExpressionDNA.asset
+  uploadId: 1075310

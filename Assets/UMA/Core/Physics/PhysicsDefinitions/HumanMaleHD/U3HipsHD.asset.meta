@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7a38b4d52b09c184bb3c3190de2e4466
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Physics/PhysicsDefinitions/HumanMaleHD/U3HipsHD.asset
+  uploadId: 1075310

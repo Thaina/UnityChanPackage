@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e123d86b31bb2d9409277744116e602c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/DNA/Body/chestSize.asset
+  uploadId: 1075310

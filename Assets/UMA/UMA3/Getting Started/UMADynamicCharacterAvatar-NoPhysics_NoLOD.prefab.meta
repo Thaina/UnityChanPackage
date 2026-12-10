@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2e0235d0666bee6478355699ac94d1ed
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Getting Started/UMADynamicCharacterAvatar-NoPhysics_NoLOD.prefab
+  uploadId: 1075310

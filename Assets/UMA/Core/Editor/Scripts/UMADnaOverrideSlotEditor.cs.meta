@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 50b087ec29b43fc4ab6aa465a01b9065
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMADnaOverrideSlotEditor.cs
+  uploadId: 1075310

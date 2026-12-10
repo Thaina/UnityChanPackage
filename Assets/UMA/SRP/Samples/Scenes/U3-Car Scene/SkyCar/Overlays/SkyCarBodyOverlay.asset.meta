@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 74e731304f284f1ffe710dbcf9bbd67d
+labels:
+- UMA_Overlay
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Overlays/SkyCarBodyOverlay.asset
+  uploadId: 1075310

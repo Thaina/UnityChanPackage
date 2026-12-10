@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 51f2abe903526e74e9e77f481b390ecc
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Materials/UMA3_BeardEyebrows.mat
+  uploadId: 1075310

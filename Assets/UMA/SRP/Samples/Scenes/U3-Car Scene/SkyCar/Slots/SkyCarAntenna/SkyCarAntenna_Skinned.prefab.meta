@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: e358f1167f2a810833aa107e55705f7f
+timeCreated: 1534128255
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarAntenna/SkyCarAntenna_Skinned.prefab
+  uploadId: 1075310

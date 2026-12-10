@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 5c4948e58c6d27244b4d24c25cc69a5b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMABoneGroupEditing.cs
+  uploadId: 1075310

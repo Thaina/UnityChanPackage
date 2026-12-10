@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e4fe4113ee0058a4884bf7c61d69f359
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/ActionRPG/06-Combat-Movement-and-Camera.md
+  uploadId: 1075310

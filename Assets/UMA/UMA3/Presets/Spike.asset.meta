@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 289e988746e710d429798edbe75d98ef
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Presets/Spike.asset
+  uploadId: 1075310

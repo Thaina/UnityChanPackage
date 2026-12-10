@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 80e82b86edc87ef459b47722f966f23c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.BrushSurface.cs
+  uploadId: 1075310

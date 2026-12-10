@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 7ca90840a3519ef42a63505c8f425f89
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMATextureToolsWindow.cs
+  uploadId: 1075310

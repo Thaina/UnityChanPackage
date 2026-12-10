@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdc529e26c322e94790fb80d5ee87a5d, type: 3}
+  m_Name: UMA Hair Strands Wavy
+  m_EditorClassIdentifier: UMA.HairCards.Core::UMA.HairCards.HairStrandAtlasRecipeAsset
+  style: 1
+  settings:
+    width: 1024
+    height: 2048
+    padding: 8
+    supersample: 2
+    strips:
+    - name: Dense base
+      tags:
+      - dense
+      widthWeight: 1.4
+      lengthFraction: 1
+      strandCount: 560
+      clumpCount: 16
+      clumping: 0.2
+      rootCoverage: 0.98
+      tipCoverage: 0.93
+      lengthVariation: 0.22
+      thickness: 2.4
+      tipThinning: 0.5
+      frizz: 0.08
+      waveAmplitude: 0.11
+      waveCount: 3
+      waveVariation: 0.35
+      flyaways: 0.02
+      seed: 11
+    - name: Medium
+      tags:
+      - medium
+      widthWeight: 1.2
+      lengthFraction: 1
+      strandCount: 340
+      clumpCount: 12
+      clumping: 0.45
+      rootCoverage: 0.96
+      tipCoverage: 0.76
+      lengthVariation: 0.32
+      thickness: 1.9
+      tipThinning: 0.55
+      frizz: 0.13
+      waveAmplitude: 0.11
+      waveCount: 3
+      waveVariation: 0.35
+      flyaways: 0.04
+      seed: 23
+    - name: Wispy
+      tags:
+      - wispy
+      - medium
+      widthWeight: 1
+      lengthFraction: 1
+      strandCount: 180
+      clumpCount: 8
+      clumping: 0.65
+      rootCoverage: 0.88
+      tipCoverage: 0.48
+      lengthVariation: 0.4
+      thickness: 1.5
+      tipThinning: 0.7
+      frizz: 0.18
+      waveAmplitude: 0.11
+      waveCount: 3
+      waveVariation: 0.35
+      flyaways: 0.08
+      seed: 37
+    - name: Flyaway
+      tags:
+      - wispy
+      widthWeight: 0.7
+      lengthFraction: 1
+      strandCount: 60
+      clumpCount: 6
+      clumping: 0.3
+      rootCoverage: 0.75
+      tipCoverage: 0.55
+      lengthVariation: 0.55
+      thickness: 1.4
+      tipThinning: 0.75
+      frizz: 0.38
+      waveAmplitude: 0.11
+      waveCount: 3
+      waveVariation: 0.35
+      flyaways: 0.5
+      seed: 41
+    - name: Short dense
+      tags:
+      - short
+      - dense
+      widthWeight: 1
+      lengthFraction: 0.45
+      strandCount: 340
+      clumpCount: 12
+      clumping: 0.3
+      rootCoverage: 0.98
+      tipCoverage: 0.88
+      lengthVariation: 0.25
+      thickness: 2.2
+      tipThinning: 0.4
+      frizz: 0.1
+      waveAmplitude: 0.11
+      waveCount: 1.3499999
+      waveVariation: 0.35
+      flyaways: 0.03
+      seed: 53
+    - name: Short wispy
+      tags:
+      - short
+      - wispy
+      widthWeight: 1
+      lengthFraction: 0.4
+      strandCount: 120
+      clumpCount: 8
+      clumping: 0.65
+      rootCoverage: 0.85
+      tipCoverage: 0.35
+      lengthVariation: 0.45
+      thickness: 1.4
+      tipThinning: 0.8
+      frizz: 0.18
+      waveAmplitude: 0.11
+      waveCount: 1.2
+      waveVariation: 0.35
+      flyaways: 0.08
+      seed: 67
+  output: {fileID: 11400000, guid: 14ab0f2b451948f4d912b794fde72be8, type: 2}

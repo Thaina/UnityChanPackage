@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: f2f77ecf2453d014fb0a4c471b321724
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/DualQuaternionSkinnerUMAEditor.cs
+  uploadId: 1075310

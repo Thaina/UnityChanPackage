@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 4d75190194a14a1f955f105746bf9a75
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMADocumentationWindow.uss
+  uploadId: 1075310

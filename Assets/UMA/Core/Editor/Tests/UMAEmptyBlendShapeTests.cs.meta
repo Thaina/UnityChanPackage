@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 17c26a51b6b828443bd00fc20545fa6e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAEmptyBlendShapeTests.cs
+  uploadId: 1075310

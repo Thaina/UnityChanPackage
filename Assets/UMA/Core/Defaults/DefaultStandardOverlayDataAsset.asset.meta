@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3229b50ab18d98647981be0f3ce77903
+timeCreated: 1491092903
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Defaults/DefaultStandardOverlayDataAsset.asset
+  uploadId: 1075310

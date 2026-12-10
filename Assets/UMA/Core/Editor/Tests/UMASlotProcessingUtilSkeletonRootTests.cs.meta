@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c478435da7754e33ad733008acaa97d0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMASlotProcessingUtilSkeletonRootTests.cs
+  uploadId: 1075310

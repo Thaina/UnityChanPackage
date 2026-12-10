@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 43713ec7c408dd2428599aad7fc736a6
+NativeFormatImporter:
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Physics/CapsuleCollider/CapsuleColliderScriptPrefab.prefab
+  uploadId: 1075310

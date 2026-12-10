@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0b79d12d50f83e04abdd086b78b16220
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/UMAImprovedSkeleton.cs
+  uploadId: 1075310

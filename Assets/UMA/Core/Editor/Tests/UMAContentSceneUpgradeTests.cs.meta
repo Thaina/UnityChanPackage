@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b443789fccf77be47ba5a07f11028e56
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMAContentSceneUpgradeTests.cs
+  uploadId: 1075310

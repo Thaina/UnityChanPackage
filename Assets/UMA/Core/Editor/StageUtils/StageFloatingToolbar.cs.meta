@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 291b7ca18b155b74a926a03d9b31d953
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/StageFloatingToolbar.cs
+  uploadId: 1075310

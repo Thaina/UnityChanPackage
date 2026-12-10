@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d63df1962203453439a7dbdb47dd1019
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/Weighting/UMAWeightFit.cs
+  uploadId: 1075310

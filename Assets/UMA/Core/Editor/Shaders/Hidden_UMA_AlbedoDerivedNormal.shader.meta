@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0d3ee12591a74165a28c83e36b8f4b06
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Shaders/Hidden_UMA_AlbedoDerivedNormal.shader
+  uploadId: 1075310

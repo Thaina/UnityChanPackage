@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4acb438b0fdca1345a700d24e349df01
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/OverlayPainterVDMBrushPlan.md
+  uploadId: 1075310

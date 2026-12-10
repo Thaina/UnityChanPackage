@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: e96c2209e3eef0b4eaefa07d5a497655
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Physics/UMA_JiggleMaster/JiggleBelly/UMA_JiggleBelly.cs
+  uploadId: 1075310

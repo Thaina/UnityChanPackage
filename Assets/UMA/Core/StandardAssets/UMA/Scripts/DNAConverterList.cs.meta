@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: c441c570dc73ff349a4f2f8648dda89b
+timeCreated: 1547231832
+licenseType: Store
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/StandardAssets/UMA/Scripts/DNAConverterList.cs
+  uploadId: 1075310

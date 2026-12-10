@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 74192582701dc93ad334e0ebff87db32
+timeCreated: 1540928369
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarSpoiler/SkyCarSpoiler_Skinned.prefab
+  uploadId: 1075310

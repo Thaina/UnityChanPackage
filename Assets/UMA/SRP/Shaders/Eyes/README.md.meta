@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f76c5b339aedad34bb5348b52884dd94
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Eyes/README.md
+  uploadId: 1075310

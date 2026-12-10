@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4f4cd0929f2c2e54ab7dda65a8576b04
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/Scenes/Prefabs/GUI/ColorGrid.prefab
+  uploadId: 1075310

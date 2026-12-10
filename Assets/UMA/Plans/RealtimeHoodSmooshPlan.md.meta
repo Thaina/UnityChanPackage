@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2efb7af95cc233042a1f0c6864e6c906
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Plans/RealtimeHoodSmooshPlan.md
+  uploadId: 1075310

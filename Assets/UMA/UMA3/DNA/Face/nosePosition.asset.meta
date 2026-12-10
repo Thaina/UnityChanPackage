@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2285add65a0698e4cac726553074d20b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/DNA/Face/nosePosition.asset
+  uploadId: 1075310

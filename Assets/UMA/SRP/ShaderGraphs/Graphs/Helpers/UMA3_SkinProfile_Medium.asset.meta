@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 51f74fd7c52e33d48960762f35589522
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/ShaderGraphs/Graphs/Helpers/UMA3_SkinProfile_Medium.asset
+  uploadId: 1075310

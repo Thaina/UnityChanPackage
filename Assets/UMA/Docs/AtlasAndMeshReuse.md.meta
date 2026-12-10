@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6a75b59929704fc0808ccd2b305f6b18
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/AtlasAndMeshReuse.md
+  uploadId: 1075310

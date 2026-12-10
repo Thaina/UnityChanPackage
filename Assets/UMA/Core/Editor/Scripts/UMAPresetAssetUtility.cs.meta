@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 062fa3bde61a2594ab852b1e9f0bede7
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMAPresetAssetUtility.cs
+  uploadId: 1075310

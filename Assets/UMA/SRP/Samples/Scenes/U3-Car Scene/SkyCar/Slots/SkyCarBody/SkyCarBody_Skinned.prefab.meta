@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 82dc621507bc64e5e41be7e0c43d3abb
+timeCreated: 1534197925
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarBody/SkyCarBody_Skinned.prefab
+  uploadId: 1075310

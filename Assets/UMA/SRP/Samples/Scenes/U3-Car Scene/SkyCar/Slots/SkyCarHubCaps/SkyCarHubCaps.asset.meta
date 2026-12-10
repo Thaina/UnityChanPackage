@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 680021c31018fbdadf54bcd27ba25d00
+timeCreated: 1534198394
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarHubCaps/SkyCarHubCaps.asset
+  uploadId: 1075310

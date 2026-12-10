@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 26f291a2c058496a894a975e080a63f6
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMATwoPassAtlasConversionTests.cs
+  uploadId: 1075310

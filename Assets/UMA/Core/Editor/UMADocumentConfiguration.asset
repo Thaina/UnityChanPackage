@@ -1,0 +1,558 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776a4fe872794b2db4758094e7cb60c5, type: 3}
+  m_Name: UMADocumentConfiguration
+  m_EditorClassIdentifier: UMA_Core_Editor::UMA.Editors.UMADocumentConfiguration
+  documents:
+  - documentGuid: c063bd729248f0d40ad0bca3d391ce36
+    favorite: 1
+    order: 0
+  - documentGuid: f8422e76152b9c54f9c993728e75bbdd
+    favorite: 1
+    order: 133
+  - documentGuid: 8ebeb5f2b77da8d4593e7589b5b09fab
+    favorite: 1
+    order: 2
+  - documentGuid: 8735560bda647844e9d0d1d1e71ecba5
+    favorite: 0
+    order: 3
+  - documentGuid: 92ad593efe5c4a56a3175925f6ab07bb
+    favorite: 0
+    order: 4
+  - documentGuid: f23215c25c21445b88fc55c4803aa6d5
+    favorite: 0
+    order: 5
+  - documentGuid: ea1e6a3a42d24c0ebacbbf558ffe91f8
+    favorite: 0
+    order: 6
+  - documentGuid: 1be1de181a004b63a8a6914803cac40d
+    favorite: 0
+    order: 7
+  - documentGuid: 87222ab4ee6892a40bc77dfaa4740c96
+    favorite: 0
+    order: 11
+  - documentGuid: 6e30e3ef07b34f94a3aec9ec91b543ea
+    favorite: 0
+    order: 12
+  - documentGuid: 27ddcf2de57ac2f4faed78d98cb8fdc6
+    favorite: 0
+    order: 15
+  - documentGuid: 6f518abe386d848449cf34a1811a277e
+    favorite: 0
+    order: 16
+  - documentGuid: a9011976fd7a4139b9e6986160387997
+    favorite: 0
+    order: 17
+  - documentGuid: a31337668c5236f41949871beb1da580
+    favorite: 0
+    order: 18
+  - documentGuid: debfac6bb3e246e0a9427df42e1bc7fa
+    favorite: 0
+    order: 19
+  - documentGuid: 11145e2e4e3e8824a9c922bf70cccdc9
+    favorite: 0
+    order: 20
+  - documentGuid: f8ede06ebc724183be397735e9f0bb4f
+    favorite: 0
+    order: 21
+  - documentGuid: e461cb2cb1404883944e4f13c473df1b
+    favorite: 0
+    order: 22
+  - documentGuid: afdbd9235ba9469b82ec9a815fdca16d
+    favorite: 0
+    order: 23
+  - documentGuid: c2bb75d5e4c845c88d524fac73516053
+    favorite: 0
+    order: 24
+  - documentGuid: 8d75375aa4e59e88022b94a01fd1da9c
+    favorite: 0
+    order: 26
+  - documentGuid: 8944f2dcd37045f48893d67f5b8cdc10
+    favorite: 0
+    order: 27
+  - documentGuid: 791859e4c0893a040a2b3a2eb15cb2a2
+    favorite: 0
+    order: 21
+  - documentGuid: fb258c7980cb15e42a4b05ac99de484e
+    favorite: 0
+    order: 22
+  - documentGuid: f6ea46b06f02ec94593d9340ba3c09ea
+    favorite: 0
+    order: 29
+  - documentGuid: 75f6c070b6d94d82b30e7ba9b3cdf3d4
+    favorite: 0
+    order: 30
+  - documentGuid: 42e8158d8499af04db9c5d5a6539cb83
+    favorite: 0
+    order: 31
+  - documentGuid: a3bb3fad465c6924eb30124291af49e7
+    favorite: 0
+    order: 32
+  - documentGuid: 4c7717819057c87438f7bba859e58e4f
+    favorite: 0
+    order: 33
+  - documentGuid: 97014ad8f8dd41f7965e0dddf9db839c
+    favorite: 0
+    order: 34
+  - documentGuid: a6e6a6127536bc4408ac93378b38541b
+    favorite: 0
+    order: 35
+  - documentGuid: 7dc21a5d294352243a3f2c96065fb381
+    favorite: 0
+    order: 36
+  - documentGuid: 37c9112ca8e16524297feefc08fb7206
+    favorite: 0
+    order: 38
+  - documentGuid: fc7e170973c06494196f22c32afc7de2
+    favorite: 0
+    order: 40
+  - documentGuid: ce9d058ea5cf6c74aaa2108ec4dd430a
+    favorite: 0
+    order: 33
+  - documentGuid: bebd4323bc7256043886b55d67c73ce4
+    favorite: 0
+    order: 34
+  - documentGuid: 6e18b46ecb214ea782542994d08bacfc
+    favorite: 0
+    order: 35
+  - documentGuid: 32bc720497444882aabfb3d1d181b9a3
+    favorite: 0
+    order: 36
+  - documentGuid: efdf27d86a6a43d99280ebcbd4021874
+    favorite: 0
+    order: 41
+  - documentGuid: 48638c74308a425cb7fad8a4990a38cb
+    favorite: 0
+    order: 42
+  - documentGuid: 9faf72c4924e48b7ba18a4aee9abc1a8
+    favorite: 0
+    order: 44
+  - documentGuid: 9ea067bf9a2e43bc99a98ec9394cbefe
+    favorite: 0
+    order: 45
+  - documentGuid: 30a0da2574cff7942ad2f8cc007d5064
+    favorite: 0
+    order: 46
+  - documentGuid: 1df7340788974546b3e63d96606149ba
+    favorite: 0
+    order: 47
+  - documentGuid: 9e094ba62dac7cf468731c069061383b
+    favorite: 0
+    order: 48
+  - documentGuid: 10b5a78ccf2b42cf951abf5fb4f82318
+    favorite: 0
+    order: 49
+  - documentGuid: 2b6a1a76c93eec84192d4b5e3169df22
+    favorite: 0
+    order: 50
+  - documentGuid: b10212ae0aec80441a30c0a48ee90178
+    favorite: 0
+    order: 52
+  - documentGuid: 0e8532f927564aa88adbec084942c07f
+    favorite: 0
+    order: 53
+  - documentGuid: 219d431dafa520045b68b18c0c4680b7
+    favorite: 0
+    order: 55
+  - documentGuid: f391145a4ebc49e8a00db2fe24b5f17d
+    favorite: 0
+    order: 56
+  - documentGuid: 2b27fcf2b56ac7b46bf48a42303d7413
+    favorite: 0
+    order: 57
+  - documentGuid: 6d7f0c67357b497b8fbe5d2f6c256b74
+    favorite: 0
+    order: 59
+  - documentGuid: b93449fdbd377074aa08d48ba7740fbc
+    favorite: 0
+    order: 60
+  - documentGuid: 9d3c1ec21e43707469e58c0597e47e92
+    favorite: 0
+    order: 61
+  - documentGuid: b96df8c775f045f899ceb7552d4c93a3
+    favorite: 0
+    order: 63
+  - documentGuid: 14ce63032e83453a951b0e8e209fbe13
+    favorite: 0
+    order: 64
+  - documentGuid: c3e46dba540bb584fbe24462507268dc
+    favorite: 0
+    order: 65
+  - documentGuid: ee6d0a26d9217a04abaf570d3e760130
+    favorite: 0
+    order: 67
+  - documentGuid: 0cd13895af25411294015c585e9b669e
+    favorite: 0
+    order: 68
+  - documentGuid: 61653f96882d4f1db3ea90ae25cc45a1
+    favorite: 0
+    order: 69
+  - documentGuid: bba3bb30e7ee1444c85cf26967790791
+    favorite: 0
+    order: 70
+  - documentGuid: a0f78e93ad394a928f772c32b524c2d4
+    favorite: 0
+    order: 71
+  - documentGuid: 4d33c73096d3e764f83bfc1b593a7b98
+    favorite: 0
+    order: 9
+  - documentGuid: 1c96d56261ed53848acf0337040abc94
+    favorite: 0
+    order: 51
+  - documentGuid: 6a75b59929704fc0808ccd2b305f6b18
+    favorite: 0
+    order: 8
+  - documentGuid: ebaf7c662381d7c4fbf18d51f370d5ff
+    favorite: 0
+    order: 66
+  - documentGuid: 7c5b905fa12d3cc488e303c851bafcbc
+    favorite: 0
+    order: 66
+  - documentGuid: 0edb958806ad31645875f77d8ef322e8
+    favorite: 0
+    order: 68
+  - documentGuid: 64c0ddaa3ffc416aa33db53b90b306e9
+    favorite: 0
+    order: 69
+  - documentGuid: f89283ba1b316584c8769d1a890cb871
+    favorite: 0
+    order: 39
+  - documentGuid: 223fa44450b4c02479cbe902dabaf1e8
+    favorite: 0
+    order: 70
+  - documentGuid: f2cffb1657609284c9e1542694bf95bf
+    favorite: 0
+    order: 71
+  - documentGuid: a5a14eb5602f4c6dbabefafac60ed012
+    favorite: 0
+    order: 72
+  - documentGuid: 203f4d68a8b94f82b647119c0b109721
+    favorite: 0
+    order: 73
+  - documentGuid: 5defd2914c2b3934ca59e7568a6546e7
+    favorite: 0
+    order: 74
+  - documentGuid: 2c5fcefa2fc0499ba32216b1da516dcd
+    favorite: 0
+    order: 75
+  - documentGuid: 7dacbfcbdc72463a8e45a56748c9daf7
+    favorite: 0
+    order: 76
+  - documentGuid: 22a113bef2f32a14ebfc1088dca79e40
+    favorite: 0
+    order: 62
+  - documentGuid: 9a00c371b53b4c64aa977b457d2a0441
+    favorite: 0
+    order: 78
+  - documentGuid: ad1a0bf92edd3e548a8449c04b382c9b
+    favorite: 0
+    order: 79
+  - documentGuid: 9e92ec2bd4fb5d241a1371472ec92462
+    favorite: 0
+    order: 80
+  - documentGuid: 471555298afd0ab4e90c8c6007ebbe7c
+    favorite: 0
+    order: 81
+  - documentGuid: 2d0f4fd37ddb3eb4cbb857cc18a6d49c
+    favorite: 0
+    order: 82
+  - documentGuid: 73a15faa8c60c1a4d92528f71ba69e51
+    favorite: 0
+    order: 83
+  - documentGuid: 9096d7d7a39c95e4283c4d915c3d9768
+    favorite: 0
+    order: 84
+  - documentGuid: 2bd728dbc61ca9446bf5ddc6d82e5ba4
+    favorite: 0
+    order: 85
+  - documentGuid: 2ceb45bf0a4ebf14b9cec12fc5541653
+    favorite: 0
+    order: 86
+  - documentGuid: a653b5d7ebaf4744ab6c848a4e4ce134
+    favorite: 0
+    order: 37
+  - documentGuid: c9993e40e2608eb47bf93cf7a1e6064c
+    favorite: 0
+    order: 88
+  - documentGuid: 074773a11dc1a20449f841153d069866
+    favorite: 0
+    order: 89
+  - documentGuid: 8aacfefec087e114d92ccb353321d7c3
+    favorite: 0
+    order: 90
+  - documentGuid: 0c536c6e4b4797349a734ce36dc13e38
+    favorite: 0
+    order: 0
+  - documentGuid: c05a7adc60d6c0c4583bbcb1b23a55c1
+    favorite: 0
+    order: 1
+  - documentGuid: 3a78b0745d919a7418437dc3e06d0d18
+    favorite: 0
+    order: 2
+  - documentGuid: 57eeb1cd0fb0d8a4dbdf4a2c54237995
+    favorite: 0
+    order: 3
+  - documentGuid: 4093c70459438f84986963c82f66ea9d
+    favorite: 0
+    order: 4
+  - documentGuid: 4df3bc9f6e234dc428f908a32ac97fd8
+    favorite: 0
+    order: 5
+  - documentGuid: e4fe4113ee0058a4884bf7c61d69f359
+    favorite: 0
+    order: 6
+  - documentGuid: 7e96df4ec3de66345b568242c8894ac6
+    favorite: 0
+    order: 7
+  - documentGuid: a093613aad996fb42a4613f1dd75cb71
+    favorite: 0
+    order: 8
+  - documentGuid: 984342a8663c2694d8f927ab6053f085
+    favorite: 0
+    order: 9
+  - documentGuid: 2a97f8219a36d0a4294e001a02c9a803
+    favorite: 0
+    order: 10
+  - documentGuid: 2c81df77022ac124a826eaeafc708011
+    favorite: 0
+    order: 11
+  - documentGuid: af97fedbcc5b84841bcd4539c8780a9e
+    favorite: 0
+    order: 12
+  - documentGuid: 145a2e765c48fe8458653ae8dbbbc533
+    favorite: 0
+    order: 13
+  - documentGuid: 1b8e22f422f3fe34da022559903346b1
+    favorite: 0
+    order: 14
+  - documentGuid: 1c2f93463c1dc1a4d8c467d1bb675ee1
+    favorite: 0
+    order: 15
+  - documentGuid: c20f8792537a5ae4c9c794f089efc35b
+    favorite: 0
+    order: 16
+  - documentGuid: 0efd8c6a770295d46b4989a603624019
+    favorite: 0
+    order: 17
+  - documentGuid: 94666d305d1b68f47854a6b91fdd4c97
+    favorite: 0
+    order: 18
+  - documentGuid: 74790da10ae12da48ae53b1d8d7a0f73
+    favorite: 0
+    order: 19
+  - documentGuid: ade2fc59a1322c643b4d0425dd1b4297
+    favorite: 0
+    order: 20
+  - documentGuid: 53dd33a2b70c98740bec72f6d81c0500
+    favorite: 0
+    order: 21
+  - documentGuid: 0f41b7ce5fa98ff47bd11f956cd93ebf
+    favorite: 0
+    order: 22
+  - documentGuid: 4d8fae0c56b572148b92482b0e318f27
+    favorite: 0
+    order: 23
+  - documentGuid: 440152bf0b84f814eb5ed3364dac677c
+    favorite: 0
+    order: 24
+  - documentGuid: 1d6bed45250349dfa5625792dac58ec3
+    favorite: 0
+    order: 25
+  - documentGuid: 4acb438b0fdca1345a700d24e349df01
+    favorite: 0
+    order: 26
+  - documentGuid: 62a48a0b37bf99c44aaf678194bd74aa
+    favorite: 0
+    order: 27
+  - documentGuid: e4c7b1d6a9f24c8b91e03a7fd562bc14
+    favorite: 0
+    order: 28
+  - documentGuid: 8895d53a46c10884da5c6a9209cd2d06
+    favorite: 0
+    order: 91
+  - documentGuid: 2cdfa523f2db4364db96b2cff6387a6d
+    favorite: 0
+    order: 92
+  - documentGuid: 966b582831e3e4e4dbc1178e46b22cff
+    favorite: 0
+    order: 93
+  - documentGuid: 4ea217a257a31774cb874f390e3cce0f
+    favorite: 0
+    order: 94
+  - documentGuid: 3bc7f23ccc4f3b64194c1fc86cd68dc4
+    favorite: 0
+    order: 95
+  - documentGuid: 925100a252667974f9aa3a6f84a4e05a
+    favorite: 0
+    order: 96
+  - documentGuid: a0696e9871132bc448be942259c28fbb
+    favorite: 0
+    order: 97
+  - documentGuid: c50fd41677567974bb126ebbce1bb9c0
+    favorite: 0
+    order: 98
+  - documentGuid: ae8373170338785488df6dacbb79d289
+    favorite: 0
+    order: 99
+  - documentGuid: fc395da1dbeba80458bc00f8435c654d
+    favorite: 0
+    order: 100
+  - documentGuid: 097eee9c47276944d99dcaa1b5bb3dc3
+    favorite: 0
+    order: 101
+  - documentGuid: 20b6cba40aec6034883c7017cb33a660
+    favorite: 0
+    order: 102
+  - documentGuid: 934a21548bcce6e4f98ec7023f294b6e
+    favorite: 0
+    order: 103
+  - documentGuid: 87062c3d09acf2e4eafb0de3564c92bc
+    favorite: 0
+    order: 104
+  - documentGuid: 3e374e17f7461104ab5e9153b78e8fc5
+    favorite: 0
+    order: 105
+  - documentGuid: 250a5ffe7f4c45c4b9b895a445cfd248
+    favorite: 0
+    order: 106
+  - documentGuid: 45571aa5a0c1d4d4fbb2b7de14e6cc8e
+    favorite: 0
+    order: 107
+  - documentGuid: fc97836ed906e5048b45ec6c04e81b92
+    favorite: 0
+    order: 108
+  - documentGuid: 41fd06445b6d9f447a5e9ab63bd647fa
+    favorite: 0
+    order: 109
+  - documentGuid: 8e4de6a9e273d2f4f95873c20ed84302
+    favorite: 0
+    order: 110
+  - documentGuid: 73ce46eb0a228e14f837321ad2e20cd9
+    favorite: 0
+    order: 111
+  - documentGuid: 80d19e5f248229c4b810f3bbd6efda60
+    favorite: 0
+    order: 112
+  - documentGuid: d37dd0a791b58da49999b900dba8320f
+    favorite: 0
+    order: 113
+  - documentGuid: 2d4e363ad6a9d5541ad996634d2996b8
+    favorite: 0
+    order: 114
+  - documentGuid: 7c0265525b746034dad864e3b4485b05
+    favorite: 0
+    order: 115
+  - documentGuid: 15f9fa135ee9414449b6fad3f4c5aaa6
+    favorite: 0
+    order: 116
+  - documentGuid: 63388ece97c8af04aa994b78b3708ac9
+    favorite: 0
+    order: 117
+  - documentGuid: b13d74f74ac88aa438823fc47a2b9ef4
+    favorite: 0
+    order: 118
+  - documentGuid: 71a1140cff4f2b147adce66a1d711811
+    favorite: 0
+    order: 119
+  - documentGuid: 98e61ed35a39f994bb91b0a246490af9
+    favorite: 0
+    order: 120
+  - documentGuid: c41729af7b6b7aa42b448eb9e1ef35be
+    favorite: 0
+    order: 121
+  - documentGuid: a4e7306b5c2bca04d9e6edbf42043eb7
+    favorite: 0
+    order: 13
+  - documentGuid: 189bdef272d1b2249bc82339e51f3ff6
+    favorite: 0
+    order: 14
+  - documentGuid: efd260122d0174d41b01783e3b383f3e
+    favorite: 0
+    order: 124
+  - documentGuid: d823e20e35ed4654ebd8a42ad49752d3
+    favorite: 0
+    order: 125
+  - documentGuid: c397357114d008043b8b9355e97025cb
+    favorite: 0
+    order: 126
+  - documentGuid: 07eefa5cddd1018489a3618e300d6961
+    favorite: 0
+    order: 127
+  - documentGuid: 2f0069f1808f7454780458be09a52c1e
+    favorite: 0
+    order: 54
+  - documentGuid: ee1b35fec20459b4f904920aa227769c
+    favorite: 0
+    order: 129
+  - documentGuid: a012e500b3f92294491ed6aafd2b61e5
+    favorite: 0
+    order: 130
+  - documentGuid: 9a5417cace7588846af3e23dd1434f93
+    favorite: 0
+    order: 10
+  - documentGuid: 979252bdf7602a94ebfe0732ab464a10
+    favorite: 0
+    order: 28
+  - documentGuid: 5449a58232e744f419995150027d6053
+    favorite: 0
+    order: 58
+  - documentGuid: b90a0358e5e88764185ca571f05a7d2b
+    favorite: 0
+    order: 25
+  - documentGuid: 0f7e842c5084a3f41876fa590a2e6731
+    favorite: 0
+    order: 43
+  - documentGuid: 4c460c28c3098c146b94cce64f536417
+    favorite: 0
+    order: 131
+  - documentGuid: cd96cd1dc2db46d47bca30d7e8104284
+    favorite: 0
+    order: 132
+  - documentGuid: 3f71be902b74fe7438deda7f82d7e5ce
+    favorite: 0
+    order: 133
+  - documentGuid: eeb885f5d2683064fbbce6582b53b56e
+    favorite: 0
+    order: 134
+  - documentGuid: ef35a194f0517e244bbc0238d1ee1c5d
+    favorite: 0
+    order: 135
+  - documentGuid: b91307a602455d741982a5caabc1c20e
+    favorite: 0
+    order: 136
+  - documentGuid: a1bb2b199582289408d7910ebabd24ec
+    favorite: 0
+    order: 137
+  - documentGuid: 97aed140535028e4a98cb7342fe7a170
+    favorite: 0
+    order: 138
+  - documentGuid: ba95adc52384fdd4ba71cb9ef7fa40e2
+    favorite: 0
+    order: 139
+  - documentGuid: 7cb2deb730565fe48978ddae4068584c
+    favorite: 0
+    order: 140
+  - documentGuid: 2d9d846ac8380a54eaad98a0819b0c40
+    favorite: 0
+    order: 141
+  - documentGuid: de65d93eb1d975240b4228909074cb52
+    favorite: 0
+    order: 142
+  - documentGuid: 3417f30b81c312c45842c42c3c52c837
+    favorite: 0
+    order: 143
+  - documentGuid: 20482dd5ac4a3c246ba9c7559603ec04
+    favorite: 0
+    order: 144
+  - documentGuid: 010480ac7adf0f745851d367c25ed599
+    favorite: 0
+    order: 145

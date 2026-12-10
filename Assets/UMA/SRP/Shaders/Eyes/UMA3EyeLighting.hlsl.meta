@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ab855bfbc26bea842a48284e265baf27
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/Eyes/UMA3EyeLighting.hlsl
+  uploadId: 1075310

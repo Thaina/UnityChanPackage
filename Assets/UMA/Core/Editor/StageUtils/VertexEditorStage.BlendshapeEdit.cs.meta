@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: f30df3299d6e39e4ba0731cb578d40e8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/VertexEditorStage.BlendshapeEdit.cs
+  uploadId: 1075310

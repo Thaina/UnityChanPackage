@@ -1,0 +1,42 @@
+{
+  "fbxPath": "Assets/UnityChan/SD_Kohaku_chanz/Models/Utc_sum_humanoid.fbx",
+  "meshName": "_body_summer",
+  "outputFolder": "Assets/UMA_Content/ExtractedSlots/Utc_Summer",
+  "extractions": [
+    {
+      "slotName": "Utc_Summer_Shirt",
+      "category": "Chest",
+      "islandIds": [0]
+    },
+    {
+      "slotName": "Utc_Summer_Bloomers",
+      "category": "Underwear",
+      "islandIds": [1]
+    },
+    {
+      "slotName": "Utc_Summer_Shoes",
+      "category": "Feet",
+      "islandIds": [2, 3]
+    },
+    {
+      "slotName": "Utc_Summer_Skirt",
+      "category": "Waist",
+      "islandIds": [4]
+    },
+    {
+      "slotName": "Utc_Base_Hands",
+      "category": "Hands",
+      "islandIds": [5, 6]
+    },
+    {
+      "slotName": "Utc_Base_Legs",
+      "category": "Legs",
+      "islandIds": [7, 8]
+    },
+    {
+      "slotName": "Utc_Base_Neck",
+      "category": "Neck",
+      "islandIds": [9]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1ed6de59217bc0320e191c7ea5a928b1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-How to Construct and load a DCA from a prefab/U3-How to Construct and load a DCA from a prefab Baking Set.asset
+  uploadId: 1075310

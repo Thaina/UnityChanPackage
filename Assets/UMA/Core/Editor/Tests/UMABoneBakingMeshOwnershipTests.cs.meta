@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e7c56754db9d79f4abf14ae3c4679a0a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMABoneBakingMeshOwnershipTests.cs
+  uploadId: 1075310

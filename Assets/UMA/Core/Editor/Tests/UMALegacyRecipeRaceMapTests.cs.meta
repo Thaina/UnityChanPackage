@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b2950e0d5fa6c834bb058fd4dc30ebfe
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/UMALegacyRecipeRaceMapTests.cs
+  uploadId: 1075310

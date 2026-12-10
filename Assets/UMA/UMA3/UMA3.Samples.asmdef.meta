@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e9f0925babd1495fb95b676187ce4fe3
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/UMA3/UMA3.Samples.asmdef
+  uploadId: 1075310

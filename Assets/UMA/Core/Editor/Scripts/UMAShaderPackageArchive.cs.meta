@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bfd0bc6effaddbe4ab83c4bb0a71096d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/UMAShaderPackageArchive.cs
+  uploadId: 1075310

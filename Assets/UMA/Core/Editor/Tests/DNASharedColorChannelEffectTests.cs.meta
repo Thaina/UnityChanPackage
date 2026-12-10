@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ef5f8b989d2de934084477de29bc32d5
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Tests/DNASharedColorChannelEffectTests.cs
+  uploadId: 1075310

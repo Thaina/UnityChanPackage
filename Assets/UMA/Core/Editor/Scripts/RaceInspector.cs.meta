@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: df45baff2c1c17c488ecc88585a3a19f
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/Scripts/RaceInspector.cs
+  uploadId: 1075310

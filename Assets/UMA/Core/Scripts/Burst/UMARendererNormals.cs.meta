@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 47e4482d30c8ff9469ef25b067d8b5e9
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Scripts/Burst/UMARendererNormals.cs
+  uploadId: 1075310

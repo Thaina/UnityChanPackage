@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 9e44af206ddfc2b693bdaf7ffc32bf9e
+timeCreated: 1534115270
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Samples/Scenes/U3-Car Scene/SkyCar/Slots/SkyCarComponents/SkyCarComponents.asset
+  uploadId: 1075310

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 6e0f76e5d505adf47b5968af5944eb19
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Core/Editor/StageUtils/UMAStageLighting.cs
+  uploadId: 1075310

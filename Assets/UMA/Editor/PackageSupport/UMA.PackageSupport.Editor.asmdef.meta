@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 270a2b1433f4413fbe3998444ae4eedb
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Editor/PackageSupport/UMA.PackageSupport.Editor.asmdef
+  uploadId: 1075310

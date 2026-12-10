@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4c460c28c3098c146b94cce64f536417
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Docs/WeightTransfer.md
+  uploadId: 1075310

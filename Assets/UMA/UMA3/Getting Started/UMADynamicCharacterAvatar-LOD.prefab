@@ -1,0 +1,1531 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &153068
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 487678}
+  - component: {fileID: 11453600}
+  - component: {fileID: 114399585086637844}
+  - component: {fileID: 114169318936026688}
+  - component: {fileID: 8908717652351854637}
+  m_Layer: 0
+  m_Name: UMADynamicCharacterAvatar-LOD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &487678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153068}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000016292068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5672879580462824022}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
+--- !u!114 &11453600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcffb0a198605474c8a4d1c67c1515fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  reuseGeneratedMeshes: 0
+  reuseGeneratedTextures: 0
+  inheritGeneratorQuality: 1
+  inheritGeneratorReusePolicy: 0
+  renderers: []
+  defaultRendererAsset: {fileID: 11400000, guid: 2ffdda70ea6184d4eab8ca0976e7f37c, type: 2}
+  userInformation: 
+  alwaysAdjustBounds: 0
+  rawAvatar: 0
+  disableAnimation: 0
+  raceChanged: 1
+  hideRenderers: 0
+  OverrideTpose: {fileID: 0}
+  atlasResolutionScale: 1
+  ForceRebindAnimator: 0
+  isMeshDirty: 0
+  isShapeDirty: 0
+  isTextureDirty: 0
+  isAtlasDirty: 0
+  needsMaterialClear: 0
+  markNotReadable: 0
+  markDynamic: 0
+  force32bit: 0
+  animationController: {fileID: 9100000, guid: 7b2325c148834db0b13bb8f7dbce1542, type: 2}
+  CharacterCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterDestroyed:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterBeforeUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterBeforeDnaUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterDnaUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterBegun:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: RandomHead
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  AnimatorStateSaved:
+    m_PersistentCalls:
+      m_Calls: []
+  AnimatorStateRestored:
+    m_PersistentCalls:
+      m_Calls: []
+  PreUpdateUMABody:
+    m_PersistentCalls:
+      m_Calls: []
+  AtlasUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  umaRoot: {fileID: 0}
+  _umaRecipe:
+    raceData: {fileID: 11400000, guid: df173d6a708cd49499632fea0b0056d5, type: 2}
+    recipeName: 
+    texturePaintStageState: 
+    dnaInstanceCollection:
+      dnaInstances:
+      - Name: armLength
+        Value: 0.502
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: armWidth
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: belly
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: chestSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: feetSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: forearmLength
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: forearmWidth
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: gluteusSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: handsSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: height
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: legSeparation
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: legsSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: lowerMuscle
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: lowerWeight
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: shoulderWidth
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: upperMuscle
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: upperWeight
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: waist
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 15c4688efc612034ca4bef53794fabdc, type: 2}
+      - Name: BrowPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: cheekPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: cheekPronounced
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: cheekSize
+        Value: 0.503
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: cheekWidth
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: chinPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: chinPronounced
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: chinSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: earsPitch
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: earsPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: earsRotation
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: earsSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: earsYaw
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: ElfEars
+        Value: 0
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: EyePosition
+        Value: 1
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: eyeRotation
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: eyeSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: eyeSpacing
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: foreheadPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: foreheadSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: Happy_DNA
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: headSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: headWidth
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: jawsPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: jawsSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: lipsSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: lowCheekPosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: lowCheekPronounced
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: mandibleSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: mouthSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: neckThickness
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: noseBroken
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: noseCurve
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: noseFlatten
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: noseInclination
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: nosePosition
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: nosePronounced
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: noseSize
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+      - Name: noseWidth
+        Value: 0.5
+        enabled: 1
+        parentGroup: {fileID: 11400000, guid: 03b087bf030777547a3270b711355867, type: 2}
+    slotDataList:
+    - asset: {fileID: 0}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags:
+      - Head
+      - Face
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: 
+      skinnedMeshRenderer: 0
+      submeshIndex: 0
+      vertexOffset: 0
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 0}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags:
+      - Head
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: 
+      skinnedMeshRenderer: 0
+      submeshIndex: 1
+      vertexOffset: 3183
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 0}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags:
+      - Torso
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: 
+      skinnedMeshRenderer: 0
+      submeshIndex: 2
+      vertexOffset: 3976
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 0}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags:
+      - Legs
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: 
+      skinnedMeshRenderer: 0
+      submeshIndex: 3
+      vertexOffset: 6779
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 0}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags:
+      - Hands
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: 
+      skinnedMeshRenderer: 0
+      submeshIndex: 4
+      vertexOffset: 10191
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 11400000, guid: 203787a1f586b6047b72802c60670d58, type: 2}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags: []
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: LongHair
+      skinnedMeshRenderer: 0
+      submeshIndex: 5
+      vertexOffset: 13871
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 11400000, guid: e4faab72b5ce04e42a4267aff2548437, type: 2}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags: []
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: LongHair
+      skinnedMeshRenderer: 0
+      submeshIndex: 6
+      vertexOffset: 14031
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 11400000, guid: 8175834b41c795a4ba2069b6043902d8, type: 2}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 11400000, guid: b8160fef5a4778640b87efbc6474f34d, type: 2}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags: []
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: LongHair
+      skinnedMeshRenderer: 0
+      submeshIndex: 7
+      vertexOffset: 14609
+      uvAreaUpdateFrame: 32
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 0
+      rendererAsset: {fileID: 0}
+    - asset: {fileID: 11400000, guid: 90fdc283478c6544583ff1f461a6d26c, type: 2}
+      isPlaceholderSlot: 0
+      placeholderSlotName: 
+      overlayScale: 1
+      tags: []
+      Races: []
+      meshModifiers: []
+      blendShapeTargetSlot: 
+      BlendshapeFoldout: 0
+      ClipPlaneFoldout: 0
+      isDeleted: 0
+      slotAssetFoldout: 0
+      expandAlongNormal: 0
+      overSmoosh: 0.01
+      smooshDistance: 0.001
+      smooshInvertX: 0
+      smooshInvertY: 1
+      smooshInvertZ: 0
+      smooshInvertDist: 1
+      smooshTargetTag: 
+      smooshableTag: 
+      isSwapSlot: 0
+      swapTag: LongHair
+      skinnedMeshRenderer: 0
+      submeshIndex: 0
+      vertexOffset: 0
+      uvAreaUpdateFrame: 0
+      UVArea:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      tempHidden: 0
+      isDisabled: 0
+      UVSet: 0
+      altMaterial: {fileID: 0}
+      BlendshapeSlotNames: []
+      Suppressed: 0
+      dontSerialize: 1
+      rendererAsset: {fileID: 0}
+    sharedColors:
+    - name: Skin
+      channelMask:
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0.20392157}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 1
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+    - name: Hair
+      channelMask:
+      - {r: 0.3529412, g: 0.21568629, b: 0.14117648, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 1
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+    - name: Eyes
+      channelMask:
+      - {r: 0.28627452, g: 0.40784317, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 1
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+    - name: Sclera
+      channelMask:
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 0
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+  animator: {fileID: 8908717652351854637}
+  KeepAvatar: 0
+  characterHeight: 2
+  characterRadius: 0.25
+  characterMass: 50
+  serializedRecipe: {fileID: 11400000, guid: fe974063ddf023b4794c156e66527eaf, type: 2}
+  umaAdditionalRecipes: []
+  useNPCBuilds: 0
+  DelayUnload: 2
+  BundleCheck: 1
+  UnpackPrefabOnBuild: 1
+  KeepAnimatorController: 0
+  RecreateAnimatorOnRaceChange: 0
+  initializeAnimatorWhenAdded: 0
+  applyRootMotion: 1
+  animatePhysics: 0
+  animatorUpdateMode: 0
+  animatorCullingMode: 2
+  animatorFireEvents: 1
+  RecipeUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  WardrobeAdded:
+    m_PersistentCalls:
+      m_Calls: []
+  WardrobeRemoved:
+    m_PersistentCalls:
+      m_Calls: []
+  CharacterStart:
+    m_PersistentCalls:
+      m_Calls: []
+  BuildCharacterBegun:
+    m_PersistentCalls:
+      m_Calls: []
+  SlotsHidden:
+    m_PersistentCalls:
+      m_Calls: []
+  WardrobeSuppressed:
+    m_PersistentCalls:
+      m_Calls: []
+  hide: 0
+  leanHiding: 0
+  loadBlendShapes: 0
+  loadOnlyUsedBlendshapes: 1
+  loadBlendshapeNormals: 1
+  loadBlendshapeTangents: 1
+  loadAllFrames: 1
+  forceKeepBlendshapes: []
+  keepAvatar: 0
+  keepPredefinedDNA: 1
+  activeRace:
+    name: Human Male 3.0
+  defaultChangeRaceOptions: 8
+  cacheCurrentState: 1
+  rebuildSkeleton: 0
+  alwaysRebuildSkeleton: 0
+  forceRebindAnimator: 0
+  preloadWardrobeRecipes:
+    loadDefaultRecipes: 0
+    recipes: []
+  raceAnimationControllers:
+    defaultAnimationController: {fileID: 9100000, guid: 7b2325c148834db0b13bb8f7dbce1542, type: 2}
+    animators: []
+    dynamicallyAddFromResources: 0
+    resourcesFolderPath: 
+  characterColors:
+    _colors:
+    - name: Hair
+      channelMask:
+      - {r: 0.3529412, g: 0.21568629, b: 0.14117648, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 1
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+      _name: 
+      _color: {r: 0.3529412, g: 0.21568629, b: 0.14117648, a: 1}
+      _metallicGloss: {r: 0, g: 0, b: 0, a: 0}
+      Raw: 0
+      valuesConverted: 0
+    - name: Eyes
+      channelMask:
+      - {r: 0.28627452, g: 0.40784317, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 1
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+      _name: 
+      _color: {r: 0.28627452, g: 0.40784317, b: 1, a: 1}
+      _metallicGloss: {r: 0, g: 0, b: 0, a: 0}
+      Raw: 0
+      valuesConverted: 0
+    - name: Skin
+      channelMask:
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties:
+        - p12:
+            stringRepresentation: 
+            name: 
+            Translate: {x: 0, y: 0}
+            Rotate: 0
+            Scale: {x: 1, y: 1}
+          p11:
+            stringRepresentation: 
+            name: 
+            Value: 0
+          p10:
+            stringRepresentation: Color;#D7CDC6FF;_Base_Color
+            name: _Base_Color
+            Value: {r: 0.84313726, g: 0.80234057, b: 0.7780546, a: 1}
+          p9:
+            stringRepresentation: 
+            name: 
+            Value: {x: 0, y: 0, z: 0, w: 0}
+          p8:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p7:
+            stringRepresentation: 
+            name: 
+            Value: {fileID: 0}
+          p6:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p5:
+            stringRepresentation: 
+            name: 
+            Value: 0
+          p4:
+            stringRepresentation: 
+            name: 
+            Value:
+              e00: 0
+              e01: 0
+              e02: 0
+              e03: 0
+              e10: 0
+              e11: 0
+              e12: 0
+              e13: 0
+              e20: 0
+              e21: 0
+              e22: 0
+              e23: 0
+              e30: 0
+              e31: 0
+              e32: 0
+              e33: 0
+          p3:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p2:
+            stringRepresentation: 
+            name: 
+          p1:
+            stringRepresentation: 
+            name: 
+            offset: 0
+            size: 0
+          propertType: UMAColorProperty
+        - p12:
+            stringRepresentation: 
+            name: 
+            Translate: {x: 0, y: 0}
+            Rotate: 0
+            Scale: {x: 1, y: 1}
+          p11:
+            stringRepresentation: 
+            name: 
+            Value: 0
+          p10:
+            stringRepresentation: Color;#EC5A3400;_SubsurfaceColor
+            name: _SubsurfaceColor
+            Value: {r: 0.9245283, g: 0.3529412, b: 0.20392157, a: 0}
+          p9:
+            stringRepresentation: 
+            name: 
+            Value: {x: 0, y: 0, z: 0, w: 0}
+          p8:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p7:
+            stringRepresentation: 
+            name: 
+            Value: {fileID: 0}
+          p6:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p5:
+            stringRepresentation: 
+            name: 
+            Value: 0
+          p4:
+            stringRepresentation: 
+            name: 
+            Value:
+              e00: 0
+              e01: 0
+              e02: 0
+              e03: 0
+              e10: 0
+              e11: 0
+              e12: 0
+              e13: 0
+              e20: 0
+              e21: 0
+              e22: 0
+              e23: 0
+              e30: 0
+              e31: 0
+              e32: 0
+              e33: 0
+          p3:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p2:
+            stringRepresentation: 
+            name: 
+          p1:
+            stringRepresentation: 
+            name: 
+            offset: 0
+            size: 0
+          propertType: UMAColorProperty
+        - p12:
+            stringRepresentation: 
+            name: 
+            Translate: {x: 0, y: 0}
+            Rotate: 0
+            Scale: {x: 1, y: 1}
+          p11:
+            stringRepresentation: Float;0.4000;_SSSBlend
+            name: _SSSBlend
+            Value: 0.4
+          p10:
+            stringRepresentation: 
+            name: 
+            Value: {r: 0, g: 0, b: 0, a: 0}
+          p9:
+            stringRepresentation: 
+            name: 
+            Value: {x: 0, y: 0, z: 0, w: 0}
+          p8:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p7:
+            stringRepresentation: 
+            name: 
+            Value: {fileID: 0}
+          p6:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p5:
+            stringRepresentation: 
+            name: 
+            Value: 0
+          p4:
+            stringRepresentation: 
+            name: 
+            Value:
+              e00: 0
+              e01: 0
+              e02: 0
+              e03: 0
+              e10: 0
+              e11: 0
+              e12: 0
+              e13: 0
+              e20: 0
+              e21: 0
+              e22: 0
+              e23: 0
+              e30: 0
+              e31: 0
+              e32: 0
+              e33: 0
+          p3:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p2:
+            stringRepresentation: 
+            name: 
+          p1:
+            stringRepresentation: 
+            name: 
+            offset: 0
+            size: 0
+          propertType: UMAFloatProperty
+        - p12:
+            stringRepresentation: 
+            name: 
+            Translate: {x: 0, y: 0}
+            Rotate: 0
+            Scale: {x: 1, y: 1}
+          p11:
+            stringRepresentation: Float;1.0000;_Skinmask_Amount
+            name: _Skinmask_Amount
+            Value: 1
+          p10:
+            stringRepresentation: 
+            name: 
+            Value: {r: 0, g: 0, b: 0, a: 0}
+          p9:
+            stringRepresentation: 
+            name: 
+            Value: {x: 0, y: 0, z: 0, w: 0}
+          p8:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p7:
+            stringRepresentation: 
+            name: 
+            Value: {fileID: 0}
+          p6:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p5:
+            stringRepresentation: 
+            name: 
+            Value: 0
+          p4:
+            stringRepresentation: 
+            name: 
+            Value:
+              e00: 0
+              e01: 0
+              e02: 0
+              e03: 0
+              e10: 0
+              e11: 0
+              e12: 0
+              e13: 0
+              e20: 0
+              e21: 0
+              e22: 0
+              e23: 0
+              e30: 0
+              e31: 0
+              e32: 0
+              e33: 0
+          p3:
+            stringRepresentation: 
+            name: 
+            Value: []
+          p2:
+            stringRepresentation: 
+            name: 
+          p1:
+            stringRepresentation: 
+            name: 
+            offset: 0
+            size: 0
+          propertType: UMAFloatProperty
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 1
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 1
+      showSelectFromFoldout: 0
+      displayColor: {r: 0.68235296, g: 0.48627454, b: 0.41960788, a: 1}
+      _name: 
+      _color: {r: 1, g: 1, b: 1, a: 1}
+      _metallicGloss: {r: 0, g: 0, b: 0, a: 0}
+      Raw: 0
+      valuesConverted: 0
+    - name: Pants1
+      channelMask:
+      - {r: 0.3529412, g: 0.4156863, b: 0.6392157, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 0
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+      _name: 
+      _color: {r: 0.3529412, g: 0.4156863, b: 0.6392157, a: 1}
+      _metallicGloss: {r: 0, g: 0, b: 0, a: 0}
+      Raw: 0
+      valuesConverted: 0
+    - name: Sclera
+      channelMask:
+      - {r: 1, g: 1, b: 1, a: 1}
+      channelAdditiveMask:
+      - {r: 0, g: 0, b: 0, a: 0}
+      PropertyBlock:
+        alwaysUpdate: 0
+        alwaysUpdateParms: 0
+        serializedProperties: []
+      foldout: 0
+      showAdvanced: 0
+      isBaseColor: 0
+      deleteThis: 0
+      moveUpThis: 0
+      moveDownThis: 0
+      colorsExpanded: 0
+      propertiesExpanded: 0
+      showSelected: 0
+      isSelected: 0
+      showDisplayColor: 0
+      showSelectFromFoldout: 0
+      displayColor: {r: 1, g: 1, b: 1, a: 1}
+      _name: 
+      _color: {r: 1, g: 1, b: 1, a: 1}
+      _metallicGloss: {r: 0, g: 0, b: 0, a: 0}
+      Raw: 0
+      valuesConverted: 0
+  predefinedDNA:
+    PreloadValues:
+    - Name: MuscleTones
+      Value: 1
+  loadPathType: 2
+  loadPath: CharacterRecipes
+  loadFilename: 
+  loadString: 
+  loadFileOnStart: 1
+  forceSlotMaterials: 0
+  AtlasResolutionScale: 1
+  defaultLoadOptions: 31
+  savePathType: 0
+  savePath: CharacterRecipes
+  saveFilename: 
+  makeUniqueFilename: 0
+  ensureSharedColors: 0
+  defaultSaveOptions: 15
+  BoundsOffset: {x: 0, y: 0, z: 0}
+  visualizeRendererBounds: 0
+  editorTimeGeneration: 1
+  dontSaveGeneratedObjects: 1
+  showPlaceholder: 1
+  previewModel: 0
+  customModel: {fileID: 0}
+  customRotation: {x: 0, y: 0, z: 0}
+  previewColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  _buildCharacterEnabled: 1
+  nextBuildSlotsOnly: 0
+  lastPresetScreenshot:
+    cameraPosition: {x: 0, y: 0, z: 0}
+    cameraRotation: {x: 0, y: 0, z: 0, w: 1}
+    orthographic: 0
+    sceneSize: 0
+    projectionCrop:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  debugVertexes: 1
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &114399585086637844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: 
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: 
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: 
+          m_MethodName: SetAvatar
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: 
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: 
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+--- !u!114 &114169318936026688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53b5d39ea58489b42985b76682b492f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lodDistance: 10
+  distanceMultiplier: 2
+  swapSlots: 0
+  lodOffset: 0
+  maxLOD: 5
+  maxReduction: 8
+  useSlotDropping: 0
+  useTextureResize: 0
+  disableAutomatedProcessing: 0
+  disableBoneAnimatorsAtLOD: -1
+  disableUMAExpressionPlayerAtLOD: -1
+  disableDynamicExpressionPlayerAtLOD: -1
+  disableHairControlAtLOD: -1
+  lodTunings: []
+  UsePercentageBuffer: 1
+  BufferPercent: 0.1
+  BufferZone: 0.5
+  editorOverrideLOD: 0
+  editorForcedLOD: 0
+  MinCheck: 0.5
+  CheckRange: 0.25
+  useInternalMeshLOD: 1
+--- !u!95 &8908717652351854637
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153068}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7b2325c148834db0b13bb8f7dbce1542, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &3962808774503121115
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5672879580462824022}
+  m_Layer: 0
+  m_Name: UMA_MI_Holder
+  m_TagString: UMAIgnore
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &5672879580462824022
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3962808774503121115}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.00000016292068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487678}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

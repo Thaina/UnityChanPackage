@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0be27948fd3cb5bf8bcb920ff1fc3c1f
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/SRP/Shaders/HairCards/UMASweptHairURP.shader
+  uploadId: 1075310

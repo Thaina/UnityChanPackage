@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 5548a2893a5be704795fcd9378d15727
+AssetOrigin:
+  serializedVersion: 1
+  productId: 35611
+  packageName: UMA 3
+  packageVersion: 3.1.7
+  assetPath: Assets/UMA/Editor/PackageSupport/UMASrpPipelineClassifier.cs
+  uploadId: 1075310
