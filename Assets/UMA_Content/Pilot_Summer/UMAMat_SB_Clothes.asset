@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac718b8ce852d1445b8fbe5c323134ac, type: 3}
   m_Name: UMAMat_SB_Clothes
   m_EditorClassIdentifier: UMA_Core::UMA.UMAMaterial
-  _material: {fileID: 2100000, guid: ce9b602d55170fa409f30db6a07c102f, type: 2}
+  _material: {fileID: 2100000, guid: c7141f72d5aaaa14d8d7c093c1b21d6d, type: 2}
   _HDRPMaterial: {fileID: 0}
   _secondPass: {fileID: 0}
   _HDRPSecondPass: {fileID: 0}

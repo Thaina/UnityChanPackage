@@ -1,0 +1,23 @@
+{
+    "name": "SpringBoneToVRM.Runtime",
+    "references": [
+        "UMA_Core",
+        "VRM",
+        "VRM10",
+        "UniGLTF",
+        "UniHumanoid",
+        "SpringBoneJobs"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [ "UNIVRM_PRESENT || VRM10_PRESENT" ],
+    "versionDefines": [
+        { "name": "com.vrmc.univrm", "expression": "", "define": "UNIVRM_PRESENT" },
+        { "name": "com.vrmc.vrm", "expression": "", "define": "VRM10_PRESENT" }
+    ],
+    "noEngineReferences": false
+}

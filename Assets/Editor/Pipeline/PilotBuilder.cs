@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UMA;
@@ -11,10 +11,12 @@ namespace UnityChan.Pipeline
     // Pilot: Utc summer body -> UMA race, skin slots, one cloth slot, toon materials used as-is.
     public static class PilotBuilder
     {
-        public const string Folder = "Assets/UMA_Content/Pilot_Summer";
-        public const string FbxPath = "Assets/UnityChan/SD_Kohaku_chanz/Models/Utc_sum_humanoid.fbx";
-        public const string RaceName = "SD_Female_Pilot";
-        public const string DressRecipeName = "Utc_Summer_Dress";
+        // Shared body settings come from CharacterCatalog.body.
+        static CharacterCatalog.SharedBody Body => CharacterCatalog.Instance.body;
+        public static string Folder => Body.folder;
+        public static string FbxPath => Body.SourcePath;
+        public static string RaceName => Body.race;
+        public static string DressRecipeName => Body.dressRecipe;
 
         private class Part
         {
@@ -31,21 +33,6 @@ namespace UnityChan.Pipeline
             return "neck";
         }
 
-        private static void EnsureFolder()
-        {
-            if (!AssetDatabase.IsValidFolder("Assets/UMA_Content")) AssetDatabase.CreateFolder("Assets", "UMA_Content");
-            if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets/UMA_Content", "Pilot_Summer");
-        }
-
-        private static T Save<T>(T asset, string file) where T : UnityEngine.Object
-        {
-            string path = Folder + "/" + file;
-            var existing = AssetDatabase.LoadAssetAtPath<T>(path);
-            if (existing != null) AssetDatabase.DeleteAsset(path);
-            AssetDatabase.CreateAsset(asset, path);
-            return asset;
-        }
-
         private static UMAMaterial MakeUmaMaterial(string name, Material source)
         {
             var um = ScriptableObject.CreateInstance<UMAMaterial>();
@@ -53,7 +40,7 @@ namespace UnityChan.Pipeline
             um.material = source;
             um.materialType = UMAMaterial.MaterialType.UseExistingMaterial;
             um.channels = new UMAMaterial.MaterialChannel[0];
-            return Save(um, name + ".asset");
+            return AssetUtil.Save(um, Folder, name + ".asset");
         }
 
         private static OverlayDataAsset MakeOverlay(string name, UMAMaterial um)
@@ -65,7 +52,7 @@ namespace UnityChan.Pipeline
             o.textureList = new Texture[0];
             o.textureNames = new string[0];
             o.overlayBlend = new OverlayDataAsset.OverlayBlend[0];
-            return Save(o, name + ".asset");
+            return AssetUtil.Save(o, Folder, name + ".asset");
         }
 
         // Temp copy of the model with Global/Position roots added above the rig. Source FBX is not touched.
@@ -138,17 +125,17 @@ namespace UnityChan.Pipeline
         public static string Build()
         {
             var log = new List<string>();
-            EnsureFolder();
+            AssetUtil.EnsureFolder(Folder);
 
             // Materials come from the prefab; the FBX imports none.
-            Material skinMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/UnityChan/SD_Kohaku_chanz/Models/Materials/SB_Skin.mat");
-            Material clothMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/UnityChan/SD_Kohaku_chanz/Models/Materials/SB_Clothes.mat");
-            if (skinMat == null || clothMat == null) return "ERROR: SB_Skin / SB_Clothes material not found";
+            Material skinMat = Body.skinMaterial;
+            Material clothMat = Body.clothMaterial;
+            if (skinMat == null || clothMat == null) return "ERROR: shared body skin / cloth material not set in " + CharacterCatalog.DefaultPath;
 
-            UMAMaterial umaSkin = MakeUmaMaterial("UMAMat_SB_Skin", skinMat);
-            UMAMaterial umaCloth = MakeUmaMaterial("UMAMat_SB_Clothes", clothMat);
-            OverlayDataAsset ovSkin = MakeOverlay("Overlay_SB_Skin", umaSkin);
-            OverlayDataAsset ovCloth = MakeOverlay("Overlay_SB_Clothes", umaCloth);
+            UMAMaterial umaSkin = MakeUmaMaterial("UMAMat_" + skinMat.name, skinMat);
+            UMAMaterial umaCloth = MakeUmaMaterial("UMAMat_" + clothMat.name, clothMat);
+            OverlayDataAsset ovSkin = MakeOverlay("Overlay_" + skinMat.name, umaSkin);
+            OverlayDataAsset ovCloth = MakeOverlay("Overlay_" + clothMat.name, umaCloth);
 
             GameObject rig = MakeRigCopy(out SkinnedMeshRenderer body);
             var parts = new Dictionary<string, Part>();
@@ -188,7 +175,7 @@ namespace UnityChan.Pipeline
                 Vector3[] v = src.vertices;
 
                 // Submesh 0 and 1 are cloth (SB_Clothes); submesh 2 is skin (SB_Skin), split into connected islands.
-                var cloth = new Part { name = "Utc_Summer_Dress", materialKey = "cloth" };
+                var cloth = new Part { name = DressRecipeName, materialKey = "cloth" };
                 cloth.triangles.AddRange(src.GetTriangles(0));
                 cloth.triangles.AddRange(src.GetTriangles(1));
                 parts[cloth.name] = cloth;
@@ -236,12 +223,14 @@ namespace UnityChan.Pipeline
                 foreach (Part part in parts.Values.OrderBy(p => p.name))
                 {
                     Mesh mesh = BuildMesh(src, part.triangles, part.name + "_Mesh", allBinds);
+                    Transform global = rig.transform.Find("Global");
+                    SlotSpace.ToRootSpace(mesh, global.worldToLocalMatrix * body.transform.localToWorldMatrix);
                     var tmp = new GameObject("tmp_" + part.name);
                     tmp.transform.SetParent(rig.transform, false);
                     var smr = tmp.AddComponent<SkinnedMeshRenderer>();
                     smr.sharedMesh = mesh;
                     smr.bones = allBones;
-                    smr.rootBone = rig.transform.Find("Global");
+                    smr.rootBone = global;
 
                     var slot = ScriptableObject.CreateInstance<SlotDataAsset>();
                     slot.name = part.name + "_Slot";
@@ -253,7 +242,7 @@ namespace UnityChan.Pipeline
                     slot.UpdateMeshData(smr, "Global", false, 0, false, false);
                     EditorUtility.SetDirty(slot);
                     slotAssets[part.name] = slot;
-                    log.Add($"slot {part.name}: tris={part.triangles.Count / 3} verts={mesh.vertexCount} material={(part.materialKey == "skin" ? "SB_Skin" : "SB_Clothes")}");
+                    log.Add($"slot {part.name}: tris={part.triangles.Count / 3} verts={mesh.vertexCount} material={(part.materialKey == "skin" ? skinMat.name : clothMat.name)}");
                     UnityEngine.Object.DestroyImmediate(tmp);
                     UnityEngine.Object.DestroyImmediate(mesh);
                 }
@@ -271,7 +260,7 @@ namespace UnityChan.Pipeline
                 var baseText = ScriptableObject.CreateInstance<UMATextRecipe>();
                 baseText.name = RaceName + "_BaseRecipe";
                 baseText.Save(baseRecipe);
-                Save(baseText, baseText.name + ".asset");
+                AssetUtil.Save(baseText, Folder, baseText.name + ".asset");
 
                 var race = ScriptableObject.CreateInstance<RaceData>();
                 race.name = RaceName;
@@ -298,17 +287,17 @@ namespace UnityChan.Pipeline
                 var animator = fbxRoot != null ? fbxRoot.GetComponentInChildren<Animator>() : null;
                 // No extracted human pose: the slots are now T-pose meshes, so the skeleton's T-pose is the correct rest state.
                 tpose.name = RaceName + "_TPose";
-                Save(tpose, tpose.name + ".asset");
+                AssetUtil.Save(tpose, Folder, tpose.name + ".asset");
                 race.TPose = tpose;
                 race.umaTarget = RaceData.UMATarget.Humanoid;
                 log.Add($"tpose: humanBones={description.human.Length} skeletonBones={description.skeleton.Length} (Global+Position inserted at {refIndex}) animator={(animator != null)}");
-                Save(race, RaceName + ".asset");
+                AssetUtil.Save(race, Folder, RaceName + ".asset");
 
                 // Wardrobe: the dress as one item in Chest.
                 var wr = new UMAData.UMARecipe();
                 wr.ClearDna();
                 wr.SetRace(race);
-                var dressSlot = new SlotData(slotAssets["Utc_Summer_Dress"]);
+                var dressSlot = new SlotData(slotAssets[DressRecipeName]);
                 dressSlot.AddOverlay(new OverlayData(ovCloth));
                 wr.SetSlot(0, dressSlot);
                 var wardrobe = ScriptableObject.CreateInstance<UMAWardrobeRecipe>();
@@ -318,7 +307,7 @@ namespace UnityChan.Pipeline
                 wardrobe.wardrobeSlot = "Chest";
                 wardrobe.compatibleRaces = new List<string> { RaceName };
                 wardrobe.Save(wr);
-                Save(wardrobe, DressRecipeName + ".asset");
+                AssetUtil.Save(wardrobe, Folder, DressRecipeName + ".asset");
 
                 AssetDatabase.SaveAssets();
 
@@ -609,11 +598,11 @@ namespace UnityChan.Pipeline
         }
 
         // Puts a generated UMA avatar in the active scene, next to Utc_sum_humanoid, for a side-by-side look. Does not save the scene.
-        public static string Spawn(float x, float z)
+        public static string Spawn(float x, float z, bool withController = true)
         {
             RaceData race = AssetDatabase.LoadAssetAtPath<RaceData>(Folder + "/" + RaceName + ".asset");
             if (race == null) return "ERROR: race asset missing, run pilot_build first";
-            const string objectName = "UMA_Pilot_Utc_Summer";
+            string objectName = Body.objectName;
             GameObject old = GameObject.Find(objectName);
             if (old != null) UnityEngine.Object.DestroyImmediate(old);
 
@@ -621,6 +610,8 @@ namespace UnityChan.Pipeline
             go.transform.position = new Vector3(x, 0f, z);
             Undo.RegisterCreatedObjectUndo(go, "Spawn UMA pilot avatar");
             var avatar = go.AddComponent<DynamicCharacterAvatar>();
+            var source = go.AddComponent<CharacterSource>();
+            source.original = GameObject.Find(Body.sceneName);
             // A DCA added from code has no predefined DNA; UMA's delayed editor rebuild calls predefinedDNA.Clone() and throws.
             avatar.predefinedDNA = new UMAPredefinedDNA();
             avatar.editorTimeGeneration = true;
@@ -635,7 +626,8 @@ namespace UnityChan.Pipeline
             // Same controller the original uses, so both can be compared while animating.
             string[] guids = AssetDatabase.FindAssets("SD_Uniform_UTC_humanoid t:RuntimeAnimatorController");
             var log = new List<string> { $"created '{go.name}' at {go.transform.position}" };
-            if (guids.Length > 0)
+            if (!withController) log.Add("no animator controller (avatar stays in the race T-pose)");
+            else if (guids.Length > 0)
             {
                 var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(AssetDatabase.GUIDToAssetPath(guids[0]));
                 avatar.raceAnimationControllers.defaultAnimationController = controller;
@@ -655,6 +647,8 @@ namespace UnityChan.Pipeline
                     Bounds b = r.bounds;
                     log.Add($"  {r.name}: verts={r.sharedMesh.vertexCount} enabled={r.enabled} mats={string.Join("+", r.sharedMaterials.Select(m => m != null ? m.name + "/" + m.shader.name : "null"))} worldBounds=center({b.center.x:F2},{b.center.y:F2},{b.center.z:F2}) size({b.size.x:F2},{b.size.y:F2},{b.size.z:F2})");
                 }
+            // Tintable avatars get the original model's colours at creation.
+            OriginalTintMatcher.Match(avatar, log);
             Selection.activeGameObject = go;
             return string.Join("\n", log);
         }

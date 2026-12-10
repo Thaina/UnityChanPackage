@@ -1,0 +1,454 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78922706a69f31b44b24f1d0d587e25b, type: 3}
+  m_Name: __test_Misaki_SpringBones
+  m_EditorClassIdentifier: SpringBoneToVRM.Runtime::SpringBoneToVRM.SpringBoneSetupAsset
+  chains:
+  - name: misaki_FHair00
+    joints:
+    - bone: misaki_FHair00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_FHair01
+    tailLocalPosition: {x: -0.0000000056502745, y: 0.000000015607444, z: -0.18959144}
+    colliders: 
+  - name: misaki_FHair10_L
+    joints:
+    - bone: misaki_FHair10_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_FHair11_L
+    tailLocalPosition: {x: -0.000000014901159, y: -0.000000006744297, z: -0.18959153}
+    colliders: 
+  - name: misaki_FHair10_R
+    joints:
+    - bone: misaki_FHair10_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_FHair11_R
+    tailLocalPosition: {x: 0.0000000028251381, y: -0.00000003050861, z: -0.18959185}
+    colliders: 
+  - name: misaki_Hair00
+    joints:
+    - bone: misaki_Hair00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair02
+    tailLocalPosition: {x: -0.000000006357789, y: 0.000000052154064, z: -0.21333177}
+    colliders: 0000000001000000i
+  - name: misaki_Hair10_L
+    joints:
+    - bone: misaki_Hair10_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair11_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair12_L
+    tailLocalPosition: {x: 0.00000004354067, y: 0.00000010013581, z: -0.21153052}
+    colliders: 00000000010000000200000003000000i
+  - name: misaki_Hair10_R
+    joints:
+    - bone: misaki_Hair10_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair11_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair12_R
+    tailLocalPosition: {x: 0.00000009194278, y: -0.00000021123536, z: -0.2115303}
+    colliders: 00000000010000000400000005000000i
+  - name: misaki_Hair20_L
+    joints:
+    - bone: misaki_Hair20_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair21_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair22_L
+    tailLocalPosition: {x: 0.00000004546608, y: 0.000000044703484, z: -0.2094549}
+    colliders: 00000000010000000200000003000000i
+  - name: misaki_Hair20_R
+    joints:
+    - bone: misaki_Hair20_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair21_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair22_R
+    tailLocalPosition: {x: -0.0000007611512, y: -0.00000043078444, z: -0.20945403}
+    colliders: 00000000010000000400000005000000i
+  - name: misaki_Hair30_L
+    joints:
+    - bone: misaki_Hair30_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair31_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair32_L
+    tailLocalPosition: {x: 0.00000004354432, y: 0.000000088512905, z: -0.20961268}
+    colliders: 00000000010000000200000003000000i
+  - name: misaki_Hair30_R
+    joints:
+    - bone: misaki_Hair30_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair31_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair32_R
+    tailLocalPosition: {x: -0.00000047374078, y: -0.0000001861098, z: -0.20961334}
+    colliders: 00000000010000000400000005000000i
+  - name: misaki_Hair50_L
+    joints:
+    - bone: misaki_Hair50_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair51_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair52_L
+    tailLocalPosition: {x: -0.000000014007085, y: 0.000000012673634, z: -0.20102632}
+    colliders: 00000000010000000200000003000000i
+  - name: misaki_Hair50_R
+    joints:
+    - bone: misaki_Hair50_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair51_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair52_R
+    tailLocalPosition: {x: 0.00000013397677, y: -0.00000008583832, z: -0.20102711}
+    colliders: 00000000010000000400000005000000i
+  - name: misaki_Hair60_L
+    joints:
+    - bone: misaki_Hair60_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair61_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair62_L
+    tailLocalPosition: {x: 0, y: 0.00000007322524, z: -0.1763665}
+    colliders: 000000000200000003000000i
+  - name: misaki_Hair60_R
+    joints:
+    - bone: misaki_Hair60_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair61_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair62_R
+    tailLocalPosition: {x: -0.000000040978193, y: -0.00000041676685, z: -0.17636697}
+    colliders: 000000000400000005000000i
+  - name: misaki_Hair70
+    joints:
+    - bone: misaki_Hair70
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: misaki_Hair71
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: misaki_Hair72
+    tailLocalPosition: {x: -0.000000004583044, y: 0.000000052154064, z: -0.1734601}
+    colliders: 00000000i
+  - name: misaki_Ribbon00_L
+    joints:
+    - bone: misaki_Ribbon00_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Locator_Ribbon00_L
+    tailLocalPosition: {x: -0.15, y: 0.00000013288809, z: 0.00000025331974}
+    colliders: 00000000i
+  - name: misaki_Ribbon00_R
+    joints:
+    - bone: misaki_Ribbon00_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Locator_Ribbon00_R
+    tailLocalPosition: {x: 0.15, y: 0.000000016367995, z: 0.00000021085143}
+    colliders: 00000000i
+  - name: misaki_Ribbon10_L
+    joints:
+    - bone: misaki_Ribbon10_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Locator_Ribbon10_L
+    tailLocalPosition: {x: -0.15, y: 0.05000007, z: -0.14999998}
+    colliders: 00000000i
+  - name: misaki_Ribbon10_R
+    joints:
+    - bone: misaki_Ribbon10_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Locator_Ribbon10_R
+    tailLocalPosition: {x: 0.15, y: 0.0500001, z: -0.14999986}
+    colliders: 00000000i
+  - name: Skirt11_L
+    joints:
+    - bone: Skirt11_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt12_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt13_L
+    tailLocalPosition: {x: -0.0000000101170325, y: -0.000000055879354, z: -0.07105745}
+    colliders: 060000000700000008000000i
+  - name: Skirt11_R
+    joints:
+    - bone: Skirt11_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt12_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt13_R
+    tailLocalPosition: {x: -0.000000018434447, y: 0.000000025190165, z: -0.071057394}
+    colliders: 06000000090000000a000000i
+  - name: Skirt20_L
+    joints:
+    - bone: Skirt20_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt21_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt22_L
+    tailLocalPosition: {x: 0.00000001579523, y: 0.000000005122274, z: -0.07902612}
+    colliders: 060000000700000008000000i
+  - name: Skirt20_R
+    joints:
+    - bone: Skirt20_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt21_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt22_R
+    tailLocalPosition: {x: 0.000000065565075, y: 0.0000000062864274, z: -0.07902615}
+    colliders: 06000000090000000a000000i
+  - name: Skirt30_L
+    joints:
+    - bone: Skirt30_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    - bone: Skirt31_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    tailBone: Skirt32_L
+    tailLocalPosition: {x: -0.000000012219687, y: 0.000000037252907, z: -0.07004942}
+    colliders: 060000000700000008000000i
+  - name: Skirt30_R
+    joints:
+    - bone: Skirt30_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    - bone: Skirt31_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    tailBone: Skirt32_R
+    tailLocalPosition: {x: 0.00000006429851, y: 0.000000074951366, z: -0.07004942}
+    colliders: 06000000090000000a000000i
+  colliders:
+  - bone: Locator_AboveHead
+    shape: 0
+    radius: 0.2
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Locator_UpperBody
+    shape: 0
+    radius: 0.1
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Character1_LeftArm
+    shape: 0
+    radius: 0.05
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Character1_LeftForeArm
+    shape: 0
+    radius: 0.05
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Character1_RightArm
+    shape: 0
+    radius: 0.05
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Character1_RightForeArm
+    shape: 0
+    radius: 0.05
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Locator_Hips
+    shape: 0
+    radius: 0.08
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Character1_LeftLeg
+    shape: 0
+    radius: 0.05
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Locator_LeftUpLeg
+    shape: 0
+    radius: 0.06
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Character1_RightLeg
+    shape: 0
+    radius: 0.05
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: Locator_RightUpLeg
+    shape: 0
+    radius: 0.06
+    height: 0
+    normal: {x: 0, y: 0, z: 0}

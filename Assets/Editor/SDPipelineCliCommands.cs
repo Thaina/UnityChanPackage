@@ -47,12 +47,12 @@ public static class SDPipelineCliCommands
     public static string PilotBuild() => UnityChan.Pipeline.PilotBuilder.Build();
 
     [CliCommand("sd", "model_build", "Build UMA assets from a model FBX: Yuji or Jack (own race, body, face, eyes, hair) or Utc, Misaki, Yuko (face and hair wardrobe items on the female body race)", MainThreadRequired = true)]
-    public static string ModelBuild([CliArg("model", "Yuji, Jack, Utc, Misaki or Yuko")] string model = "Yuji")
+    public static string ModelBuild([CliArg("model", "Character name from CharacterCatalog")] string model = "Yuji")
         => UnityChan.Pipeline.ModelRaceBuilder.Build(model);
 
     [CliCommand("sd", "model_spawn", "Spawn the generated UMA avatar for a built model in the active scene (does not save the scene)", MainThreadRequired = true)]
     public static string ModelSpawn(
-        [CliArg("model", "Yuji or Jack")] string model = "Yuji",
+        [CliArg("model", "Character name from CharacterCatalog")] string model = "Yuji",
         [CliArg("x", "World X")] string x = "3.5",
         [CliArg("z", "World Z")] string z = "0.5",
         [CliArg("controller", "true to attach a humanoid animator controller, false to stay in T-pose")] string controller = "true",
@@ -75,13 +75,14 @@ public static class SDPipelineCliCommands
     [CliCommand("sd", "pilot_spawn", "Pilot: spawn a generated UMA avatar in the active scene next to the original (does not save the scene)", MainThreadRequired = true)]
     public static string PilotSpawn(
         [CliArg("x", "World X")] string x = "0",
-        [CliArg("z", "World Z")] string z = "1.5")
+        [CliArg("z", "World Z")] string z = "1.5",
+        [CliArg("controller", "true to attach a humanoid animator controller, false to stay in T-pose")] string controller = "true")
     {
         var ci = System.Globalization.CultureInfo.InvariantCulture;
         float px = 0f, pz = 1.5f;
         float.TryParse(x, System.Globalization.NumberStyles.Float, ci, out px);
         float.TryParse(z, System.Globalization.NumberStyles.Float, ci, out pz);
-        return UnityChan.Pipeline.PilotBuilder.Spawn(px, pz);
+        return UnityChan.Pipeline.PilotBuilder.Spawn(px, pz, controller != "false");
     }
 
     [CliCommand("sd", "pilot_diagnose", "Pilot: compare bone positions, bind poses and per-vertex weights between the original and UMA-generated meshes", MainThreadRequired = true)]
@@ -92,6 +93,45 @@ public static class SDPipelineCliCommands
 
     [CliCommand("sd", "pilot_test", "Pilot: generate the pilot avatar with UMA and report renderers, slots and materials", MainThreadRequired = true)]
     public static string PilotTest() => UnityChan.Pipeline.PilotBuilder.Test();
+
+    [CliCommand("sd", "tint_convert", "Convert the selected UMA avatars to Toon Tintable materials and add ToonTintAvatar (per-submesh skin/cloth tint)", MainThreadRequired = true)]
+    public static string TintConvert(
+        [CliArg("skin", "Skin colour override, e.g. #FEDCB5 (default: the original model's)")] string skin = "",
+        [CliArg("cloth", "Cloth colour override, e.g. #FFFFFF (default: the original model's)")] string cloth = "")
+        => UnityChan.Pipeline.ToonTintConverter.ConvertSelection(skin, cloth);
+
+    [CliCommand("sd", "tint_match", "Set every tinted UMA avatar in the scene (ToonTintAvatar and face skin references) to the colours of its original model", MainThreadRequired = true)]
+    public static string TintMatch() => UnityChan.Pipeline.OriginalTintMatcher.MatchAll();
+
+    [CliCommand("sd", "compare_render", "Render scene objects side by side, each alone and framed, into one PNG. Default: every avatar with a CharacterSource next to its original", MainThreadRequired = true)]
+    public static string CompareRender(
+        [CliArg("rows", "Rows separated by ';', objects in a row by ',' (e.g. 'Marie_sum,UMA_Marie;Toko_sum,UMA_Toko'). Empty: original,avatar per CharacterSource")] string rows = "",
+        [CliArg("output", "PNG path (absolute or relative to the project)")] string output = "Temp/compare_render.png",
+        [CliArg("size", "Cell width,height in pixels")] string size = "256,320")
+    {
+        var list = new List<GameObject[]>();
+        var missing = new List<string>();
+        if (string.IsNullOrEmpty(rows))
+        {
+            foreach (var s in UnityEngine.Object.FindObjectsByType<CharacterSource>(FindObjectsInactive.Exclude).OrderBy(s => s.name))
+                list.Add(new[] { s.original, s.gameObject });
+        }
+        else
+        {
+            foreach (string row in rows.Split(';'))
+                list.Add(row.Split(',').Select(n => n.Trim()).Select(n => { var g = GameObject.Find(n); if (g == null) missing.Add(n); return g; }).ToArray());
+        }
+        if (list.Count == 0) return "ERROR: nothing to render";
+        string[] wh = size.Split(',');
+        int w = wh.Length > 0 && int.TryParse(wh[0], out int pw) ? pw : 256, h = wh.Length > 1 && int.TryParse(wh[1], out int ph) ? ph : 320;
+        Texture2D sheet = UnityChan.Pipeline.IsolatedRender.Sheet(list, w, h, new Color(0.3f, 0.3f, 0.35f));
+        string path = Path.IsPathRooted(output) ? output : Path.Combine(Path.GetDirectoryName(Application.dataPath), output);
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        File.WriteAllBytes(path, sheet.EncodeToPNG());
+        UnityEngine.Object.DestroyImmediate(sheet);
+        return path + "\n" + string.Join("\n", list.Select(r => string.Join(" | ", r.Select(g => g != null ? g.name : "(none)"))))
+            + (missing.Count > 0 ? "\nnot found: " + string.Join(", ", missing) : "");
+    }
 
     [CliCommand("sd", "repack_plan", "Dry run: base body from union of visible skin, per-model hide masks, cloth islands, other meshes and textures (writes nothing)", MainThreadRequired = true)]
     public static string RepackPlan(

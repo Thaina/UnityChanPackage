@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3a16158698f444eaf47b9dd2bb491c, type: 3}
+  m_Name: CharacterCatalog
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::UnityChan.Pipeline.CharacterCatalog
+  body:
+    source: {fileID: 100244, guid: fa9a8f88311d9884698ea205e4b15297, type: 3}
+    folder: Assets/UMA_Content/Pilot_Summer
+    race: SD_Female_Pilot
+    dressRecipe: Utc_Summer_Dress
+    skinMaterial: {fileID: 2100000, guid: f0dd3d20f834ba24187b2243edf18176, type: 2}
+    clothMaterial: {fileID: 2100000, guid: ce9b602d55170fa409f30db6a07c102f, type: 2}
+    objectName: UMA_Pilot_Utc_Summer
+    sceneName: Utc_sum_humanoid
+  characters:
+  - model: Yuji
+    source: {fileID: 100146, guid: 9d7e11e24f6e95b4387ac82e1156a8b2, type: 3}
+    race: SD_Male_Yuji
+    folder: Assets/UMA_Content/Male_Yuji
+    prefix: yuji
+    head: 0
+    sceneName: 
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Jack
+    source: {fileID: 100160, guid: b0f6fed2f5acd73458822fb38a63aac1, type: 3}
+    race: SD_Male_Jack
+    folder: Assets/UMA_Content/Male_Jack
+    prefix: jack
+    head: 0
+    sceneName: 
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Utc
+    source: {fileID: 100244, guid: fa9a8f88311d9884698ea205e4b15297, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: Utc
+    head: 1
+    sceneName: Utc_sum_humanoid
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Misaki
+    source: {fileID: 100272, guid: 0ad9ae7f3d8792e4ab3bcb3f5d7175da, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: Misaki
+    head: 1
+    sceneName: Misaki_sum_humanoid
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Yuko
+    source: {fileID: 100212, guid: 2f1b1cd2ad75fdf4e8ce86a27e47c4b0, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: Yuko
+    head: 1
+    sceneName: Yuko_sum_humanoid
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Marie
+    source: {fileID: 100178, guid: 03d04e4d2097c6644b29d2135f7d53ac, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: Marie
+    head: 1
+    sceneName: Marie_sum
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Toko
+    source: {fileID: 100218, guid: b3830182df19b9e419707c4a0cdcab46, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: Toko
+    head: 1
+    sceneName: Toko_sum
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: Akaza
+    source: {fileID: 100008, guid: 1c9c62df9735d4144a5601b2eeeb41d6, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: Akaza
+    head: 1
+    sceneName: Akaza_sum
+    bodyRenderer: 
+    skinMaterial: {fileID: 0}
+  - model: SDUnitychan
+    source: {fileID: 100264, guid: dd6ec75974b69a3409711f8110698bbb, type: 3}
+    race: SD_Female_Pilot
+    folder: Assets/UMA_Content/Female_Heads
+    prefix: SDUnitychan
+    head: 1
+    sceneName: SD_unitychan_humanoid
+    bodyRenderer: 
+    skinMaterial: {fileID: 2100000, guid: b87a4da61900d68429a41bed3ea42d16, type: 2}
+  tintableFolder: Assets/Shaders/ToonTintable/Materials
+  sharedTintable:
+  - source: {fileID: 2100000, guid: f0dd3d20f834ba24187b2243edf18176, type: 2}
+    tintable: {fileID: 2100000, guid: e0016caf6adccda4bbc08f27cabc0bf5, type: 2}
+  - source: {fileID: 2100000, guid: ce9b602d55170fa409f30db6a07c102f, type: 2}
+    tintable: {fileID: 2100000, guid: c7141f72d5aaaa14d8d7c093c1b21d6d, type: 2}
+  skinUvMesh: {fileID: 4300010, guid: fa9a8f88311d9884698ea205e4b15297, type: 3}
+  skinUvSubmesh: 2
+  skinUvRenderer: _body_summer

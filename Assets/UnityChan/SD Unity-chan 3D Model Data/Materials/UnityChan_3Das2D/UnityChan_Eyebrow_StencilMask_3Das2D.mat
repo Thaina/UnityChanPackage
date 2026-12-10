@@ -20,7 +20,8 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    Keep: Keep
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
@@ -75,6 +76,9 @@ Material:
     - _Outline_UseCustomNormalMap: 0
     - _Outline_UseNormalMap: 0
     - _Specular_UseDirectionalLight: 0
+    - _StencilComp: 8
+    - _StencilOpFail: 0
+    - _StencilOpPass: 2
     - _ToonMaterialVersion: 0
     - _Use_1stAs2nd: 1
     - _Use_BaseAs1st: 0
@@ -105,6 +109,7 @@ Material:
     - _Outline_LightColorBlend: 1
     - _ShadeColor_Step: 0
     - _Specular_Intensity: 0
+    - _StencilRef: 128
     m_Colors:
     - _1st_ShadeColor: {r: 1, g: 1, b: 1, a: 1}
     - _2nd_ShadeColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}

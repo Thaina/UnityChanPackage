@@ -1,0 +1,47 @@
+{
+    "name":  "SpringBoneToVRM.Editor",
+    "references":  [
+                       "VRM",
+                       "VRM10",
+                       "UniGLTF",
+                       "UniHumanoid",
+                       "SpringBoneJobs",
+                       "UnityChan.Common",
+                       "com.unity.animations.springbone",
+                       "SpringBoneToVRM.Runtime",
+                       "UMA_Core"
+                   ],
+    "includePlatforms":  [
+                             "Editor"
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+                              "UNIVRM_PRESENT || VRM10_PRESENT"
+                          ],
+    "versionDefines":  [
+                           {
+                               "name":  "com.vrmc.univrm",
+                               "expression":  "",
+                               "define":  "UNIVRM_PRESENT"
+                           },
+                           {
+                               "name":  "com.vrmc.vrm",
+                               "expression":  "",
+                               "define":  "VRM10_PRESENT"
+                           },
+                           {
+                               "name":  "com.unity.springbone",
+                               "expression":  "",
+                               "define":  "LEGACY_SPRINGBONE_PRESENT"
+                           }
+                       ],
+    "noEngineReferences":  false
+}

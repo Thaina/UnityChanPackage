@@ -184,7 +184,7 @@ namespace UnityChan.Pipeline
                     if (newBoneWeights != null) extractedMesh.boneWeights = newBoneWeights.ToArray();
                     if (srcBindposes != null) extractedMesh.bindposes = srcBindposes;
                     extractedMesh.SetTriangles(newTriangles, 0);
-                    extractedMesh.RecalculateBounds();
+                    SlotSpace.ToRootSpace(extractedMesh, go.transform.worldToLocalMatrix * srcSmr.transform.localToWorldMatrix);
 
                     // Save Mesh Asset
                     string meshPath = Path.Combine(recipe.outputFolder, item.slotName + "_Mesh.asset").Replace("\\", "/");

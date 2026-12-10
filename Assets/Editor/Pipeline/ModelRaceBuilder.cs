@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UMA;
@@ -12,58 +12,8 @@ namespace UnityChan.Pipeline
     // Meshes are baked in the humanoid T-pose and re-bound; blend shapes are carried over. Source FBX is not modified.
     public static class ModelRaceBuilder
     {
-        public class Config
-        {
-            public string model, fbx, race, folder, prefix;
-            public bool head;          // true: only face/eyes/hair wardrobe items on an existing body race
-            public string sceneName;   // name of the original object in the scene (defaults to model)
-        }
-
-        public static Config For(string model)
-        {
-            switch (model)
-            {
-                case "Yuji":
-                    return new Config { model = "Yuji", fbx = "Assets/UnityChan/SD_EL-Birds/Yuji/Models/Yuji.FBX", race = "SD_Male_Yuji", folder = "Assets/UMA_Content/Male_Yuji", prefix = "yuji" };
-                case "Jack":
-                    return new Config { model = "Jack", fbx = "Assets/UnityChan/SD_Toko_chanz/Jack/Models/Jack.FBX", race = "SD_Male_Jack", folder = "Assets/UMA_Content/Male_Jack", prefix = "jack" };
-                case "Utc":
-                    return new Config { model = "Utc", fbx = "Assets/UnityChan/SD_Kohaku_chanz/Models/Utc_sum_humanoid.fbx", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "Utc", head = true, sceneName = "Utc_sum_humanoid" };
-                case "Misaki":
-                    return new Config { model = "Misaki", fbx = "Assets/UnityChan/SD_Kohaku_chanz/Models/Misaki_sum_humanoid.fbx", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "Misaki", head = true, sceneName = "Misaki_sum_humanoid" };
-                case "Yuko":
-                    return new Config { model = "Yuko", fbx = "Assets/UnityChan/SD_Kohaku_chanz/Models/Yuko_sum_humanoid.fbx", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "Yuko", head = true, sceneName = "Yuko_sum_humanoid" };
-                case "Marie":
-                    return new Config { model = "Marie", fbx = "Assets/UnityChan/SD_Toko_chanz/Marie/Models/Marie_sum.FBX", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "Marie", head = true, sceneName = "Marie_sum" };
-                case "Toko":
-                    return new Config { model = "Toko", fbx = "Assets/UnityChan/SD_Toko_chanz/Toko/Models/Toko_sum.FBX", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "Toko", head = true, sceneName = "Toko_sum" };
-                case "Akaza":
-                    return new Config { model = "Akaza", fbx = "Assets/UnityChan/SD_EL-Birds/Akaza/Models/Akaza_sum.FBX", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "Akaza", head = true, sceneName = "Akaza_sum" };
-                case "SDUnitychan":
-                    return new Config { model = "SDUnitychan", fbx = "Assets/UnityChan/SD Unity-chan 3D Model Data/Models/SD_unitychan_humanoid.fbx", race = "SD_Female_Pilot", folder = "Assets/UMA_Content/Female_Heads", prefix = "SDUnitychan", head = true, sceneName = "SD_unitychan_humanoid" };
-            }
-            return null;
-        }
-
-        private static void EnsureFolder(string path)
-        {
-            string[] parts = path.Split('/');
-            string cur = parts[0];
-            for (int i = 1; i < parts.Length; i++)
-            {
-                string next = cur + "/" + parts[i];
-                if (!AssetDatabase.IsValidFolder(next)) AssetDatabase.CreateFolder(cur, parts[i]);
-                cur = next;
-            }
-        }
-
-        private static T Save<T>(T asset, string folder, string file) where T : UnityEngine.Object
-        {
-            string path = folder + "/" + file;
-            if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path) != null) AssetDatabase.DeleteAsset(path);
-            AssetDatabase.CreateAsset(asset, path);
-            return asset;
-        }
+        // Character settings now live in CharacterCatalog (data); this is the lookup the builder uses.
+        public static CharacterCatalog.Character For(string model) => CharacterCatalog.Instance.Find(model);
 
         private static string Role(string meshName)
         {
@@ -77,17 +27,17 @@ namespace UnityChan.Pipeline
 
         public static string Build(string model)
         {
-            Config cfg = For(model);
-            if (cfg == null) return "ERROR: unknown model '" + model + "' (Yuji, Jack, Utc, Misaki or Yuko)";
+            CharacterCatalog.Character cfg = For(model);
+            if (cfg == null) return "ERROR: unknown model '" + model + "' (not in " + CharacterCatalog.DefaultPath + ")";
             if (cfg.head) return BuildHead(cfg);
             var log = new List<string>();
-            EnsureFolder(cfg.folder);
+            AssetUtil.EnsureFolder(cfg.folder);
 
-            GameObject src = AssetDatabase.LoadAssetAtPath<GameObject>(cfg.fbx);
-            var importer = AssetImporter.GetAtPath(cfg.fbx) as ModelImporter;
-            if (src == null || importer == null) return "ERROR: cannot load " + cfg.fbx;
+            GameObject src = AssetDatabase.LoadAssetAtPath<GameObject>(cfg.SourcePath);
+            var importer = AssetImporter.GetAtPath(cfg.SourcePath) as ModelImporter;
+            if (src == null || importer == null) return "ERROR: cannot load " + cfg.SourcePath;
             HumanDescription hd = importer.humanDescription;
-            var matMap = BodyShapeComparer.BuildMaterialMap();
+            var matMap = MaterialMap(cfg);
 
             GameObject rig = UnityEngine.Object.Instantiate(src);
             rig.name = "RigCopy";
@@ -159,6 +109,7 @@ namespace UnityChan.Pipeline
                     Transform[] allBones = boneList.ToArray();
                     mesh.boneWeights = bw;
                     mesh.bindposes = allBones.Select(b => b.worldToLocalMatrix * smr.transform.localToWorldMatrix).ToArray();
+                    SlotSpace.ToRootSpace(mesh, global.worldToLocalMatrix * smr.transform.localToWorldMatrix);
 
                     string matKey = material.name;
                     if (!umaMats.TryGetValue(matKey, out UMAMaterial um))
@@ -168,7 +119,7 @@ namespace UnityChan.Pipeline
                         um.material = material;
                         um.materialType = UMAMaterial.MaterialType.UseExistingMaterial;
                         um.channels = new UMAMaterial.MaterialChannel[0];
-                        umaMats[matKey] = Save(um, cfg.folder, um.name + ".asset");
+                        umaMats[matKey] = AssetUtil.Save(um, cfg.folder, um.name + ".asset");
                         var ov = ScriptableObject.CreateInstance<OverlayDataAsset>();
                         ov.name = "Overlay_" + matKey;
                         ov.material = um;
@@ -176,7 +127,7 @@ namespace UnityChan.Pipeline
                         ov.textureList = new Texture[0];
                         ov.textureNames = new string[0];
                         ov.overlayBlend = new OverlayDataAsset.OverlayBlend[0];
-                        overlays[matKey] = Save(ov, cfg.folder, ov.name + ".asset");
+                        overlays[matKey] = AssetUtil.Save(ov, cfg.folder, ov.name + ".asset");
                     }
 
                     var tmp = new GameObject("tmp_" + role);
@@ -216,7 +167,7 @@ namespace UnityChan.Pipeline
                 var baseText = ScriptableObject.CreateInstance<UMATextRecipe>();
                 baseText.name = cfg.race + "_BaseRecipe";
                 baseText.Save(baseRecipe);
-                Save(baseText, cfg.folder, baseText.name + ".asset");
+                AssetUtil.Save(baseText, cfg.folder, baseText.name + ".asset");
 
                 var race = ScriptableObject.CreateInstance<RaceData>();
                 race.name = cfg.race;
@@ -251,9 +202,9 @@ namespace UnityChan.Pipeline
                     log.Add($"Jaw is mapped to '{jaw.boneName}' in the source; mapJaw turned off");
                 }
                 tpose.name = cfg.race + "_TPose";
-                Save(tpose, cfg.folder, tpose.name + ".asset");
+                AssetUtil.Save(tpose, cfg.folder, tpose.name + ".asset");
                 race.TPose = tpose;
-                Save(race, cfg.folder, cfg.race + ".asset");
+                AssetUtil.Save(race, cfg.folder, cfg.race + ".asset");
                 log.Add($"race {cfg.race}: humanBones={desc.human.Length} skeletonBones={desc.skeleton.Length} entriesBeforeGlobal={desc.skeleton.ToList().FindIndex(s => s.name == "Global")}");
 
                 UMAWardrobeRecipe hairRecipe = null;
@@ -272,7 +223,7 @@ namespace UnityChan.Pipeline
                     hairRecipe.wardrobeSlot = "Hair";
                     hairRecipe.compatibleRaces = new List<string> { cfg.race };
                     hairRecipe.Save(wr);
-                    Save(hairRecipe, cfg.folder, hairRecipe.name + ".asset");
+                    AssetUtil.Save(hairRecipe, cfg.folder, hairRecipe.name + ".asset");
                 }
 
                 AssetDatabase.SaveAssets();
@@ -352,19 +303,31 @@ namespace UnityChan.Pipeline
             return m;
         }
 
+        // Materials per mesh. The scene original wins over the project prefabs: a mesh can be in several prefabs with
+        // other materials (SD Unity-chan's 3D-as-2D variant), and the avatar has to look like the original it is compared with.
+        private static Dictionary<string, Material[]> MaterialMap(CharacterCatalog.Character cfg)
+        {
+            var map = BodyShapeComparer.BuildMaterialMap();
+            GameObject original = GameObject.Find(cfg.SceneName);
+            if (original != null)
+                foreach (var smr in original.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    if (smr.sharedMesh != null) map[BodyShapeComparer.MeshKey(smr.sharedMesh)] = smr.sharedMaterials;
+            return map;
+        }
+
         // Face/eyes and hair of one character as two wardrobe items (slots "Face" and "Hair") on the existing body race.
         // One UMA slot per submesh, because the submeshes use different materials (outline on/off, culling off).
-        private static string BuildHead(Config cfg)
+        private static string BuildHead(CharacterCatalog.Character cfg)
         {
             var log = new List<string>();
-            EnsureFolder(cfg.folder);
+            AssetUtil.EnsureFolder(cfg.folder);
             RaceData race = AssetDatabase.LoadAssetAtPath<RaceData>(PilotBuilder.Folder + "/" + cfg.race + ".asset");
             if (race == null) return "ERROR: body race " + cfg.race + " missing, run pilot_build first";
-            GameObject src = AssetDatabase.LoadAssetAtPath<GameObject>(cfg.fbx);
-            var importer = AssetImporter.GetAtPath(cfg.fbx) as ModelImporter;
-            if (src == null || importer == null) return "ERROR: cannot load " + cfg.fbx;
+            GameObject src = AssetDatabase.LoadAssetAtPath<GameObject>(cfg.SourcePath);
+            var importer = AssetImporter.GetAtPath(cfg.SourcePath) as ModelImporter;
+            if (src == null || importer == null) return "ERROR: cannot load " + cfg.SourcePath;
             HumanDescription hd = importer.humanDescription;
-            var matMap = BodyShapeComparer.BuildMaterialMap();
+            var matMap = MaterialMap(cfg);
 
             GameObject rig = UnityEngine.Object.Instantiate(src);
             rig.name = "RigCopy";
@@ -445,6 +408,7 @@ namespace UnityChan.Pipeline
 
                         string slotName = cfg.prefix + "_" + PartName(smr.name) + (srcMesh.subMeshCount > 1 ? "_" + s : "");
                         Mesh mesh = Compact(srcMesh, verts, normals, tangents, bw, tris, slotName + "_Mesh", bind);
+                        SlotSpace.ToRootSpace(mesh, global.worldToLocalMatrix * smr.transform.localToWorldMatrix);
 
                         if (!umaMats.TryGetValue(material.name, out UMAMaterial um))
                         {
@@ -453,7 +417,7 @@ namespace UnityChan.Pipeline
                             um.material = material;
                             um.materialType = UMAMaterial.MaterialType.UseExistingMaterial;
                             um.channels = new UMAMaterial.MaterialChannel[0];
-                            umaMats[material.name] = um = Save(um, cfg.folder, um.name + ".asset");
+                            umaMats[material.name] = um = AssetUtil.Save(um, cfg.folder, um.name + ".asset");
                             var ov = ScriptableObject.CreateInstance<OverlayDataAsset>();
                             ov.name = "Overlay_" + material.name;
                             ov.material = um;
@@ -461,7 +425,7 @@ namespace UnityChan.Pipeline
                             ov.textureList = new Texture[0];
                             ov.textureNames = new string[0];
                             ov.overlayBlend = new OverlayDataAsset.OverlayBlend[0];
-                            overlays[material.name] = Save(ov, cfg.folder, ov.name + ".asset");
+                            overlays[material.name] = AssetUtil.Save(ov, cfg.folder, ov.name + ".asset");
                         }
 
                         var tmp = new GameObject("tmp_" + slotName);
@@ -507,7 +471,7 @@ namespace UnityChan.Pipeline
                     recipe.wardrobeSlot = kv.Key;
                     recipe.compatibleRaces = new List<string> { race.raceName };
                     recipe.Save(wr);
-                    Save(recipe, cfg.folder, recipe.name + ".asset");
+                    AssetUtil.Save(recipe, cfg.folder, recipe.name + ".asset");
                     recipes.Add(recipe);
                     log.Add($"wardrobe {recipe.name}: slot '{kv.Key}', {kv.Value.Count} slots");
                 }
@@ -534,11 +498,11 @@ namespace UnityChan.Pipeline
             return string.Join("\n", log);
         }
 
-        private static string ObjectName(Config cfg) => "UMA_" + cfg.model;
+        private static string ObjectName(CharacterCatalog.Character cfg) => "UMA_" + cfg.model;
 
         public static string Spawn(string model, float x, float z, bool withController = true, string faceFrom = null, string hairFrom = null)
         {
-            Config cfg = For(model);
+            CharacterCatalog.Character cfg = For(model);
             if (cfg == null) return "ERROR: unknown model '" + model + "'";
             string raceFolder = cfg.head ? PilotBuilder.Folder : cfg.folder;
             RaceData race = AssetDatabase.LoadAssetAtPath<RaceData>(raceFolder + "/" + cfg.race + ".asset");
@@ -575,7 +539,10 @@ namespace UnityChan.Pipeline
                 else log.Add("WARNING: wardrobe recipe missing: " + path);
             }
 
-            GameObject original = GameObject.Find(cfg.sceneName ?? cfg.model);
+            GameObject original = GameObject.Find(cfg.SceneName);
+            var source = go.AddComponent<CharacterSource>();
+            source.model = cfg.model;
+            source.original = original;
             Animator oa = original != null ? original.GetComponentInChildren<Animator>() : null;
             if (!withController) log.Add("no animator controller (avatar stays in the race T-pose)");
             else if (oa != null && oa.runtimeAnimatorController != null)
@@ -601,6 +568,8 @@ namespace UnityChan.Pipeline
             if (d == null) { log.Add("ERROR: no UMAData after generation"); return string.Join("\n", log); }
             foreach (SkinnedMeshRenderer r in d.GetRenderers())
                 log.Add($"  {r.name}: verts={r.sharedMesh.vertexCount} subs={r.sharedMesh.subMeshCount} blendShapes={r.sharedMesh.blendShapeCount} mats={string.Join("+", r.sharedMaterials.Select(m => m != null ? m.name : "null"))}");
+            // Tintable avatars get the original model's colours at creation.
+            OriginalTintMatcher.Match(avatar, log);
             Selection.activeGameObject = go;
             return string.Join("\n", log);
         }
@@ -631,7 +600,7 @@ namespace UnityChan.Pipeline
 
         public static string Compare(string model, string shape)
         {
-            Config cfg = For(model);
+            CharacterCatalog.Character cfg = For(model);
             if (cfg == null) return "ERROR: unknown model '" + model + "'";
             GameObject go = GameObject.Find(ObjectName(cfg));
             if (go == null) return "ERROR: spawn the avatar first (model_spawn)";
@@ -641,8 +610,8 @@ namespace UnityChan.Pipeline
             {
                 var avatar = go.GetComponent<DynamicCharacterAvatar>();
                 SkinnedMeshRenderer[] gens = avatar.umaData.GetRenderers();
-                posed = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(cfg.fbx));
-                PilotBuilder.PoseRig(posed, (AssetImporter.GetAtPath(cfg.fbx) as ModelImporter).humanDescription);
+                posed = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(cfg.SourcePath));
+                PilotBuilder.PoseRig(posed, (AssetImporter.GetAtPath(cfg.SourcePath) as ModelImporter).humanDescription);
                 SkinnedMeshRenderer[] origs = posed.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(s => s.sharedMesh != null).ToArray();
                 // Head models share the female body, so only the original's face/eye/hair meshes are comparable.
                 if (cfg.head) origs = origs.Where(s => !s.name.ToLowerInvariant().Contains("body")).ToArray();
