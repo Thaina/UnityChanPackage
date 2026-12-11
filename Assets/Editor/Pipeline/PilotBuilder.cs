@@ -292,6 +292,7 @@ namespace UnityChan.Pipeline
                 race.TPose = tpose;
                 race.umaTarget = RaceData.UMATarget.Humanoid;
                 FaceStyleBuilder.AttachTo(race, RaceName);
+                BodyStyleBuilder.AttachTo(race, RaceName);
                 log.Add($"tpose: humanBones={description.human.Length} skeletonBones={description.skeleton.Length} (Global+Position inserted at {refIndex}) animator={(animator != null)}");
                 AssetUtil.Save(race, Folder, RaceName + ".asset");
 

@@ -217,7 +217,10 @@ namespace UnityChan.Pipeline
             }
             var um = ScriptableObject.CreateInstance<UMAMaterial>();
             um.name = "UMAMat_" + material.name;
-            um.material = material;
+            // A rebuild keeps tint_convert's work: a UMA material already drawing the tintable twin stays on it.
+            var prior = AssetDatabase.LoadAssetAtPath<UMAMaterial>(folder + "/" + um.name + ".asset");
+            bool tinted = prior != null && TintableMaterials.IsTintable(prior.material);
+            um.material = tinted ? TintableMaterials.TintableFor(material) ?? material : material;
             um.materialType = UMAMaterial.MaterialType.UseExistingMaterial;
             um.channels = new UMAMaterial.MaterialChannel[0];
             umaMats[material.name] = um = AssetUtil.Save(um, folder, um.name + ".asset");
@@ -270,6 +273,7 @@ namespace UnityChan.Pipeline
             AssetUtil.Save(tpose, folder, tpose.name + ".asset");
             race.TPose = tpose;
             FaceStyleBuilder.AttachTo(race, raceName);
+            BodyStyleBuilder.AttachTo(race, raceName);
             race = AssetUtil.Save(race, folder, raceName + ".asset");
             log.Add($"race {raceName}: humanBones={desc.human.Length} skeletonBones={desc.skeleton.Length} entriesBeforeGlobal={desc.skeleton.ToList().FindIndex(s => s.name == "Global")}");
             return race;
@@ -444,7 +448,7 @@ namespace UnityChan.Pipeline
                     {
                         Mesh srcMesh = bodySmr.sharedMesh;
                         Material[] mats = matMap.TryGetValue(BodyShapeComparer.MeshKey(srcMesh), out Material[] pm) ? pm : bodySmr.sharedMaterials;
-                        ClothedBodyBuilder.Cut cut = ClothedBodyBuilder.CutOutfit(bodySmr, body, humanNames, matMap, log);
+                        ClothedBodyBuilder.Cut cut = ClothedBodyBuilder.CutOutfit(cfg, bodySmr, body, humanNames, log);
                         Transform[] bones = bodySmr.bones;
                         Matrix4x4[] bind = bones.Select(b => b.worldToLocalMatrix * bodySmr.transform.localToWorldMatrix).ToArray();
                         Matrix4x4 toRoot = global.worldToLocalMatrix * bodySmr.transform.localToWorldMatrix;
@@ -598,6 +602,15 @@ namespace UnityChan.Pipeline
                     log.Add($"style face of {fc.model} on {styleSet.baseModel}'s mesh: " + string.Join(" ", styleSet.dnaNames.Select((n, k) => $"{n}={preset.dna[k]:0.000}")));
                 }
             }
+            // The race's skin in this character's body shape (sd body_style_build).
+            FaceStyleSet bodySet = cfg.head ? AssetDatabase.LoadAssetAtPath<FaceStyleSet>(BodyStyleBuilder.SetPath(cfg.race)) : null;
+            FaceStyleSet.Preset bodyPreset = bodySet != null ? bodySet.Find(cfg.model) : null;
+            if (bodyPreset != null)
+            {
+                avatar.keepPredefinedDNA = true;
+                for (int k = 0; k < bodySet.dnaNames.Length; k++) avatar.predefinedDNA.PreloadValues.Add(new DnaValue(bodySet.dnaNames[k], bodyPreset.dna[k]));
+                log.Add($"body style of {cfg.model} on {bodySet.baseModel}'s skin: " + string.Join(" ", bodySet.dnaNames.Select((n, k) => $"{n}={bodyPreset.dna[k]:0.000}")));
+            }
             var wantedList = cfg.head
                 ? new List<string> { outfit, facePath, cfg.folder + "/" + hairPrefix + "_Hair.asset" }
                 : new List<string> { cfg.folder + "/" + cfg.model + "_Hair.asset" };
@@ -643,6 +656,11 @@ namespace UnityChan.Pipeline
             {
                 Dictionary<string, DnaSetter> dna = avatar.GetDNA();
                 log.Add("style DNA after build: " + string.Join(" ", styleSet.dnaNames.Select(n => dna.TryGetValue(n, out DnaSetter s) ? $"{n}={s.Get():0.000}" : n + "=MISSING")));
+            }
+            if (bodyPreset != null)
+            {
+                Dictionary<string, DnaSetter> dna = avatar.GetDNA();
+                log.Add("body DNA after build: " + string.Join(" ", bodySet.dnaNames.Select(n => dna.TryGetValue(n, out DnaSetter s) ? $"{n}={s.Get():0.000}" : n + "=MISSING")));
             }
             if (correctives != null) { correctives.Rebuild(); log.Add($"expression correctives linked: {correctives.LinkCount}"); }
             foreach (SkinnedMeshRenderer r in d.GetRenderers())

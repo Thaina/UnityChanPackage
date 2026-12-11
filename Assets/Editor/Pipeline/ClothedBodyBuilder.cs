@@ -22,8 +22,8 @@ namespace UnityChan.Pipeline
             public int baseTriangles;
         }
 
-        // Vertices closer than Weld are one point of the base skin; a character's vertex lies on it within Match.
-        const float Weld = 0.00005f, Match = 0.0005f;
+        // Vertices closer than Weld are one point (accessory islands). Radius: the union planner's same-surface distance (repack_plan).
+        const float Weld = 0.00005f, Radius = 0.008f;
 
         public static string Build(CharacterCatalog.SharedBody body)
         {
@@ -46,7 +46,10 @@ namespace UnityChan.Pipeline
                 var matMap = ModelRaceBuilder.MaterialMap(baseCfg);
                 Material material = MaterialOf(matMap, bodySmr);
                 Bake(bodySmr, out Vector3[] verts, out Vector3[] normals, out Vector4[] tangents);
-                int[] skin = SkinTriangles(rig, bodySmr, matMap, log);
+                // The race's skin is the base character's skin by the union rules, the same classification CutOutfit uses.
+                bool[] skinV = BodyStyleBuilder.SkinVertices(baseCfg, log);
+                if (skinV == null || skinV.Length != bodySmr.sharedMesh.vertexCount) return string.Join("\n", log) + "\nERROR: no skin classification of " + bodySmr.name;
+                int[] skin = BodyStyleBuilder.AllSkinTriangles(bodySmr.sharedMesh.triangles, skinV);
                 if (skin.Length == 0) return string.Join("\n", log) + "\nERROR: no skin found on the body";
 
                 // Every human bone stays in the skeleton, also those the skin does not use (legs under the outfit, eyes).
@@ -97,35 +100,54 @@ namespace UnityChan.Pipeline
             return string.Join("\n", log);
         }
 
-        // Splits a character's T-posed body into the triangles lying on the base skin, accessories and the outfit.
+        // Splits a character's T-posed body into its skin (drawn by the race), accessories and the outfit, by the union rules
+        // (BodySkinUnion / repack_plan): skin per vertex; a triangle whose corners are all skin and lie on the race's skin
+        // (morphed to this character by its body style, both skinned on the race skeleton) is the race's; the race's skin is
+        // hidden where the character has no skin of its own.
         // An accessory is a separate piece skinned to a non-human bone the main part of the body does not use (Jack's necklace).
-        public static Cut CutOutfit(SkinnedMeshRenderer bodySmr, CharacterCatalog.SharedBody body, HashSet<string> human, Dictionary<string, Material[]> matMap, List<string> log)
+        public static Cut CutOutfit(CharacterCatalog.Character cfg, SkinnedMeshRenderer bodySmr, CharacterCatalog.SharedBody body, HashSet<string> human, List<string> log)
         {
             var cut = new Cut();
             Bake(bodySmr, out cut.verts, out cut.normals, out cut.tangents);
-            SkinIndex index = BaseSkin(body, log);
-            // Sleeves can share the base skin's geometry (Yuji's elbows on Jack's bare arms); only skin-coloured triangles are skin.
-            bool[] ownSkin = SkinMask(bodySmr.transform.root.gameObject, bodySmr, matMap, log);
             Mesh m = bodySmr.sharedMesh;
             int[] tris = m.triangles;
-            Matrix4x4 l2w = bodySmr.transform.localToWorldMatrix;
-            int[] onBase = cut.verts.Select(v => index.Nearest(l2w.MultiplyPoint3x4(v), Match)).ToArray();
+            var tpose = AssetDatabase.LoadAssetAtPath<UmaTPose>(body.folder + "/" + body.race + "_TPose.asset");
+            var baseSlot = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(body.folder + "/" + body.race + "_Skin_Slot.asset");
+            bool[] skinV = BodyStyleBuilder.SkinVertices(cfg, log);
+            if (tpose == null || baseSlot == null || skinV == null || skinV.Length != m.vertexCount)
+            {
+                log.Add($"ERROR: outfit cut needs the race T-pose, {body.race}_Skin_Slot and a skin classification of {bodySmr.name}; the whole body is kept as outfit");
+                cut.outfit = tris;
+                return cut;
+            }
+            Vector3[] own = BodyStyleBuilder.BakeOnRace(bodySmr, tpose, human);
+            Vector3[] basePos = BodyStyleBuilder.Morphed(baseSlot, body.race, cfg.model, log);
+            int[] baseTris = baseSlot.meshData.submeshes[0].GetBaseTriangles();
+            var baseSurf = new BodyStyleBuilder.Surface(basePos, baseTris);
+            var ownSurf = new BodyStyleBuilder.Surface(own, BodyStyleBuilder.AllSkinTriangles(tris, skinV));
+            bool OnBase(int v) => baseSurf.Closest(own[v], Radius, Vector3.zero, out _, out _);
+            bool OnOwn(Vector3 p) => ownSurf.Closest(p, Radius, Vector3.zero, out _, out _);
+
             var outfit = new List<int>();
             var skin = new List<int>();
+            int ownSkinKept = 0;
             for (int t = 0; t < tris.Length; t += 3)
             {
-                int a = onBase[tris[t]], b = onBase[tris[t + 1]], c = onBase[tris[t + 2]];
-                bool lies = ownSkin[t / 3] && a >= 0 && b >= 0 && c >= 0 && index.tris.Contains(Key(a, b, c));
-                (lies ? skin : outfit).AddRange(new[] { tris[t], tris[t + 1], tris[t + 2] });
+                int a = tris[t], b = tris[t + 1], c = tris[t + 2];
+                bool allSkin = skinV[a] && skinV[b] && skinV[c];
+                bool race = allSkin && OnBase(a) && OnBase(b) && OnBase(c);
+                (race ? skin : outfit).AddRange(new[] { a, b, c });
+                if (allSkin && !race) ownSkinKept++;
             }
             cut.skin = skin.ToArray();
-            var shared = new HashSet<(int, int, int)>();
-            for (int t = 0; t < skin.Count; t += 3) shared.Add(Key(onBase[skin[t]], onBase[skin[t + 1]], onBase[skin[t + 2]]));
-            cut.baseTriangles = index.order.Count;
-            for (int i = 0; i < index.order.Count; i++) if (!shared.Contains(index.order[i])) cut.hiddenBase.Add(i);
+            cut.baseTriangles = baseTris.Length / 3;
+            for (int i = 0; i < cut.baseTriangles; i++)
+                if (!(OnOwn(basePos[baseTris[i * 3]]) && OnOwn(basePos[baseTris[i * 3 + 1]]) && OnOwn(basePos[baseTris[i * 3 + 2]]))) cut.hiddenBase.Add(i);
             cut.accessories = SplitAccessories(cut.verts, m.boneWeights, bodySmr.bones, human, outfit);
             cut.outfit = outfit.ToArray();
-            log.Add($"outfit cut: {skin.Count / 3} triangles on the {body.race} skin removed, {outfit.Count / 3} kept, {cut.hiddenBase.Count}/{cut.baseTriangles} skin triangles hidden under it" +
+            log.Add($"outfit cut: {skin.Count / 3} skin triangles drawn by the {body.race} skin, {outfit.Count / 3} kept as outfit" +
+                (ownSkinKept > 0 ? $" (WARNING: {ownSkinKept} of them skin off the race's skin by more than {Radius * 1000:0}mm)" : "") +
+                $", {cut.hiddenBase.Count}/{cut.baseTriangles} race skin triangles hidden under it" +
                 (cut.accessories.Count > 0 ? ", accessories: " + string.Join(", ", cut.accessories.Select(x => $"{x.name} ({x.tris.Length / 3})")) : ""));
             return cut;
         }
@@ -158,51 +180,6 @@ namespace UnityChan.Pipeline
             normals = baked.normals;
             tangents = baked.tangents;
             Object.DestroyImmediate(baked);
-        }
-
-        static int[] SkinTriangles(GameObject rig, SkinnedMeshRenderer bodySmr, Dictionary<string, Material[]> matMap, List<string> log)
-        {
-            bool[] mask = SkinMask(rig, bodySmr, matMap, log);
-            int[] tris = bodySmr.sharedMesh.triangles;
-            var skin = new List<int>();
-            for (int t = 0; t < mask.Length; t++) if (mask[t]) skin.AddRange(new[] { tris[t * 3], tris[t * 3 + 1], tris[t * 3 + 2] });
-            return skin.ToArray();
-        }
-
-        // Per triangle: its three corners and centre are painted in the face's skin colour (the face is bare skin).
-        static bool[] SkinMask(GameObject rig, SkinnedMeshRenderer bodySmr, Dictionary<string, Material[]> matMap, List<string> log)
-        {
-            SkinnedMeshRenderer face = rig.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(s => s.sharedMesh != null && s.name.ToLowerInvariant().EndsWith("_face"));
-            Material faceMat = face != null ? MaterialOf(matMap, face) : null;
-            Material bodyMat = MaterialOf(matMap, bodySmr);
-            int[] tris = bodySmr.sharedMesh.triangles;
-            var mask = new bool[tris.Length / 3];
-            if (faceMat == null || faceMat.mainTexture == null || bodyMat == null || bodyMat.mainTexture == null) { log.Add("ERROR: face or body texture missing"); return mask; }
-            Mesh fm = face.sharedMesh;
-            Color32[] fpx = TextureSampling.ReadPixels(faceMat.mainTexture, out int fw, out int fh);
-            bool[] inFace = TextureSampling.Erode(TextureSampling.Rasterize(new List<(Vector2[], int[])> { (fm.uv, fm.triangles) }, fw, fh), fw, fh, 2);
-            Color reference = TextureSampling.Median(fpx, inFace, out _);
-
-            Color32[] px = TextureSampling.ReadPixels(bodyMat.mainTexture, out int w, out int h);
-            Vector2[] uv = bodySmr.sharedMesh.uv;
-            bool At(Vector2 u) => IsSkin(px[Mathf.Clamp((int)(u.y * h), 0, h - 1) * w + Mathf.Clamp((int)(u.x * w), 0, w - 1)], reference);
-            for (int t = 0; t < mask.Length; t++)
-            {
-                Vector2 a = uv[tris[t * 3]], b = uv[tris[t * 3 + 1]], c = uv[tris[t * 3 + 2]];
-                mask[t] = At(a) && At(b) && At(c) && At((a + b + c) / 3f);
-            }
-            log.Add($"skin: reference #{ColorUtility.ToHtmlStringRGB(reference)} (face {faceMat.mainTexture.name}), {mask.Count(x => x)}/{mask.Length} body triangles on {bodyMat.mainTexture.name}");
-            return mask;
-        }
-
-        // Same hue and similar brightness as the reference.
-        static bool IsSkin(Color32 c, Color reference)
-        {
-            Vector3 Chroma(float r, float g, float b) { float s = Mathf.Max(r + g + b, 0.03f); return new Vector3(r / s, g / s, b / s); }
-            float luma = (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b) / 255f;
-            float refLuma = 0.2126f * reference.r + 0.7152f * reference.g + 0.0722f * reference.b;
-            return (Chroma(c.r / 255f, c.g / 255f, c.b / 255f) - Chroma(reference.r, reference.g, reference.b)).magnitude < 0.03f
-                && Mathf.Abs(Mathf.Log(Mathf.Max(luma, 0.01f) / Mathf.Max(refLuma, 0.01f))) < 0.3f;
         }
 
         // Weights on non-human bones (twist, elbow and skirt helpers) move to the nearest human ancestor.
@@ -286,79 +263,6 @@ namespace UnityChan.Pipeline
             outfit.Clear();
             outfit.AddRange(kept);
             return pieces.Select(kv => (kv.Key, kv.Value.ToArray())).ToList();
-        }
-
-        // The base skin of the body as welded points and triangles in T-pose world space.
-        class SkinIndex
-        {
-            public readonly List<Vector3> points = new List<Vector3>();
-            readonly Dictionary<Vector3Int, List<int>> grid = new Dictionary<Vector3Int, List<int>>();
-            public readonly HashSet<(int, int, int)> tris = new HashSet<(int, int, int)>();
-            // Skin triangles in the order of the race's skin slot.
-            public readonly List<(int, int, int)> order = new List<(int, int, int)>();
-
-            static Vector3Int Cell(Vector3 p) => Vector3Int.FloorToInt(p / Match);
-
-            public int Nearest(Vector3 p, float radius)
-            {
-                Vector3Int c = Cell(p);
-                int best = -1;
-                float bestD = radius * radius;
-                for (int x = -1; x <= 1; x++)
-                    for (int y = -1; y <= 1; y++)
-                        for (int z = -1; z <= 1; z++)
-                            if (grid.TryGetValue(c + new Vector3Int(x, y, z), out var list))
-                                foreach (int i in list)
-                                {
-                                    float d = (points[i] - p).sqrMagnitude;
-                                    if (d <= bestD) { bestD = d; best = i; }
-                                }
-                return best;
-            }
-
-            public int Add(Vector3 p)
-            {
-                int i = Nearest(p, Weld);
-                if (i >= 0) return i;
-                i = points.Count;
-                points.Add(p);
-                Vector3Int c = Cell(p);
-                if (!grid.TryGetValue(c, out var list)) grid[c] = list = new List<int>();
-                list.Add(i);
-                return i;
-            }
-        }
-
-        static (int, int, int) Key(int a, int b, int c)
-        {
-            if (a > b) (a, b) = (b, a);
-            if (b > c) (b, c) = (c, b);
-            if (a > b) (a, b) = (b, a);
-            return (a, b, c);
-        }
-
-        static SkinIndex BaseSkin(CharacterCatalog.SharedBody body, List<string> log)
-        {
-            var index = new SkinIndex();
-            var importer = AssetImporter.GetAtPath(body.SourcePath) as ModelImporter;
-            GameObject rig = ModelRaceBuilder.RigCopy(body.source, importer.humanDescription, out _, out _);
-            try
-            {
-                SkinnedMeshRenderer bodySmr = BodyRenderer(rig);
-                var sub = new List<string>();
-                int[] skin = SkinTriangles(rig, bodySmr, ModelRaceBuilder.MaterialMap(CharacterCatalog.Instance.BaseOf(body)), sub);
-                Bake(bodySmr, out Vector3[] verts, out _, out _);
-                Matrix4x4 l2w = bodySmr.transform.localToWorldMatrix;
-                int[] ids = verts.Select(v => index.Add(l2w.MultiplyPoint3x4(v))).ToArray();
-                for (int t = 0; t < skin.Length; t += 3)
-                {
-                    var k = Key(ids[skin[t]], ids[skin[t + 1]], ids[skin[t + 2]]);
-                    index.tris.Add(k);
-                    index.order.Add(k);
-                }
-            }
-            finally { Object.DestroyImmediate(rig); }
-            return index;
         }
 
         static SlotDataAsset SaveSlot(GameObject rig, Transform global, Mesh mesh, Transform[] bones, string folder, string slotName, string group)

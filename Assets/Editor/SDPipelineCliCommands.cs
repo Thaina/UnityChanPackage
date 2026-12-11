@@ -49,6 +49,10 @@ public static class SDPipelineCliCommands
     [CliCommand("sd", "body_build", "Build the male body race from CharacterCatalog.maleBody: the source body's skin is the race; each character's outfit comes from model_build", MainThreadRequired = true)]
     public static string BodyBuild() => UnityChan.Pipeline.ClothedBodyBuilder.Build(UnityChan.Pipeline.CharacterCatalog.Instance.maleBody);
 
+    [CliCommand("sd", "body_style_build", "Body style: PCA blendshapes on the race's base skin (BodyStyleN DNA) that give it each character's body shape, plus presets. Run after body_build / pilot_build and before model_build", MainThreadRequired = true)]
+    public static string BodyStyleBuild([CliArg("race", "Race (SD_Male, SD_Female_Pilot)")] string race = "SD_Male")
+        => UnityChan.Pipeline.BodyStyleBuilder.Build(race);
+
     [CliCommand("sd", "face_analyze", "Face style step 1: compare the head characters' faces (shape, expressions, texture), pick a base face and report PCA / scale parameters per group and across groups. Writes only the report", MainThreadRequired = true)]
     public static string FaceAnalyze() => UnityChan.Pipeline.FaceStyleAnalyzer.Run();
 

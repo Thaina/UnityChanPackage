@@ -210,6 +210,7 @@ namespace UnityChan.Pipeline
             if (learnedOk)
                 for (int v = 0; v < n; v++)
                     if (hasColor[v]) textureSkin[v] = ColorDistance(colors[v], learned) <= tolerance;
+            if (learnedOk) IslandMajority(mesh.triangles, n, textureSkin);
 
             var result = new SkinResult { region = region };
             result.info.name = name;
@@ -253,6 +254,33 @@ namespace UnityChan.Pipeline
 
             foreach (Texture2D c in copies.Values) UnityEngine.Object.DestroyImmediate(c);
             return result;
+        }
+
+        // Skin is a painted texture island, shading included: every UV island (triangles connected by shared vertices,
+        // which Unity splits at UV seams) whose vertices are mostly skin coloured becomes skin as a whole, any other loses it.
+        private static void IslandMajority(int[] tris, int n, bool[] skin)
+        {
+            var parent = new int[n];
+            for (int i = 0; i < n; i++) parent[i] = i;
+            int Find(int x) { while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+            for (int t = 0; t < tris.Length; t += 3)
+            {
+                int a = Find(tris[t]);
+                for (int k = 1; k < 3; k++) { int b = Find(tris[t + k]); if (a != b) parent[b] = a; }
+            }
+            var count = new Dictionary<int, int>(); var skinCount = new Dictionary<int, int>();
+            for (int v = 0; v < n; v++)
+            {
+                int r = Find(v);
+                count.TryGetValue(r, out int c); count[r] = c + 1;
+                if (skin[v]) { skinCount.TryGetValue(r, out int s); skinCount[r] = s + 1; }
+            }
+            for (int v = 0; v < n; v++)
+            {
+                int r = Find(v);
+                skinCount.TryGetValue(r, out int s);
+                skin[v] = s * 2 > count[r];
+            }
         }
 
         private static bool NearAny(Vector3 p, List<Vector3> set, float r2)
