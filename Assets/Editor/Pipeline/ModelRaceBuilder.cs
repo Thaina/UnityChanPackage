@@ -269,6 +269,7 @@ namespace UnityChan.Pipeline
             tpose.name = raceName + "_TPose";
             AssetUtil.Save(tpose, folder, tpose.name + ".asset");
             race.TPose = tpose;
+            FaceStyleBuilder.AttachTo(race, raceName);
             race = AssetUtil.Save(race, folder, raceName + ".asset");
             log.Add($"race {raceName}: humanBones={desc.human.Length} skeletonBones={desc.skeleton.Length} entriesBeforeGlobal={desc.skeleton.ToList().FindIndex(s => s.name == "Global")}");
             return race;
@@ -549,7 +550,7 @@ namespace UnityChan.Pipeline
 
         private static string ObjectName(CharacterCatalog.Character cfg) => "UMA_" + cfg.model;
 
-        public static string Spawn(string model, float x, float z, bool withController = true, string faceFrom = null, string hairFrom = null)
+        public static string Spawn(string model, float x, float z, bool withController = true, string faceFrom = null, string hairFrom = null, bool style = false)
         {
             CharacterCatalog.Character cfg = For(model);
             if (cfg == null) return "ERROR: unknown model '" + model + "'";
@@ -579,8 +580,26 @@ namespace UnityChan.Pipeline
             if (cfg.head) log.Add($"face from {facePrefix}, hair from {hairPrefix}");
             string outfit = cfg.folder + "/" + cfg.prefix + "_Outfit.asset";
             if (cfg.head && AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(outfit) == null) outfit = body.folder + "/" + body.dressRecipe + ".asset";
+            string facePath = cfg.folder + "/" + facePrefix + "_Face.asset";
+            FaceStyleSet styleSet = null;
+            if (style && cfg.head)
+            {
+                // Merged face of the race (sd face_build) with the face character's textures and DNA preset.
+                CharacterCatalog.Character fc = CharacterCatalog.Instance.characters.FirstOrDefault(c => c.head && c.prefix == facePrefix) ?? cfg;
+                styleSet = AssetDatabase.LoadAssetAtPath<FaceStyleSet>(FaceStyleBuilder.SetPath(cfg.race));
+                FaceStyleSet.Preset preset = styleSet != null ? styleSet.Find(fc.model) : null;
+                if (preset == null) { log.Add("WARNING: no face style preset for " + fc.model + " (run face_build)"); styleSet = null; }
+                else
+                {
+                    facePath = FaceStyleBuilder.RecipePath(fc);
+                    // Kept so builds that reset DNA to the race defaults (GenerateNow) apply the preset again.
+                    avatar.keepPredefinedDNA = true;
+                    for (int k = 0; k < styleSet.dnaNames.Length; k++) avatar.predefinedDNA.PreloadValues.Add(new DnaValue(styleSet.dnaNames[k], preset.dna[k]));
+                    log.Add($"style face of {fc.model} on {styleSet.baseModel}'s mesh: " + string.Join(" ", styleSet.dnaNames.Select((n, k) => $"{n}={preset.dna[k]:0.000}")));
+                }
+            }
             var wantedList = cfg.head
-                ? new List<string> { outfit, cfg.folder + "/" + facePrefix + "_Face.asset", cfg.folder + "/" + hairPrefix + "_Hair.asset" }
+                ? new List<string> { outfit, facePath, cfg.folder + "/" + hairPrefix + "_Hair.asset" }
                 : new List<string> { cfg.folder + "/" + cfg.model + "_Hair.asset" };
             string accessory = cfg.folder + "/" + cfg.prefix + "_Accessory.asset";
             if (cfg.head && AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(accessory) != null) { wantedList.Add(accessory); log.Add("wearing own accessory: " + cfg.prefix + "_Accessory"); }
@@ -616,9 +635,16 @@ namespace UnityChan.Pipeline
                 else log.Add("WARNING: no animator controller available");
             }
 
+            FaceStyleCorrectives correctives = styleSet != null ? go.AddComponent<FaceStyleCorrectives>() : null;
             avatar.GenerateNow();
             UMAData d = avatar.umaData;
             if (d == null) { log.Add("ERROR: no UMAData after generation"); return string.Join("\n", log); }
+            if (styleSet != null)
+            {
+                Dictionary<string, DnaSetter> dna = avatar.GetDNA();
+                log.Add("style DNA after build: " + string.Join(" ", styleSet.dnaNames.Select(n => dna.TryGetValue(n, out DnaSetter s) ? $"{n}={s.Get():0.000}" : n + "=MISSING")));
+            }
+            if (correctives != null) { correctives.Rebuild(); log.Add($"expression correctives linked: {correctives.LinkCount}"); }
             foreach (SkinnedMeshRenderer r in d.GetRenderers())
                 log.Add($"  {r.name}: verts={r.sharedMesh.vertexCount} subs={r.sharedMesh.subMeshCount} blendShapes={r.sharedMesh.blendShapeCount} mats={string.Join("+", r.sharedMaterials.Select(m => m != null ? m.name : "null"))}");
             // Tintable avatars get the original model's colours at creation.
@@ -652,6 +678,43 @@ namespace UnityChan.Pipeline
             return (sum / Mathf.Max(1, a.Length), max, o1, o5);
         }
 
+        // Distance from each point to the closest point of the triangles (only triangles near the points' bounds are searched).
+        // Unlike Stats this is 0 for a surface that matches with a different tessellation (the merged style face).
+        private static (float mean, float max, int over1) SurfaceStats(Vector3[] pts, Vector3[] verts, int[] tris)
+        {
+            var bounds = new Bounds(pts[0], Vector3.zero);
+            foreach (Vector3 p in pts) bounds.Encapsulate(p);
+            bounds.Expand(0.04f);
+            var near = Enumerable.Range(0, tris.Length / 3).Where(t => bounds.Contains(verts[tris[t * 3]])).ToArray();
+            float sum = 0f, max = 0f; int o1 = 0;
+            foreach (Vector3 p in pts)
+            {
+                float best = float.MaxValue;
+                foreach (int t in near)
+                {
+                    Vector3 a = verts[tris[t * 3]], b = verts[tris[t * 3 + 1]], c = verts[tris[t * 3 + 2]];
+                    Vector3 w = FaceStyleBuilder.ClosestBary(p, a, b, c);
+                    float d = (a * w.x + b * w.y + c * w.z - p).sqrMagnitude;
+                    if (d < best) best = d;
+                }
+                best = Mathf.Sqrt(best) * 1000f;
+                sum += best; if (best > max) max = best; if (best > 1f) o1++;
+            }
+            return (sum / Mathf.Max(1, pts.Length), max, o1);
+        }
+
+        private static (Vector3[] verts, int[] tris) Surface(IEnumerable<SkinnedMeshRenderer> rs, Vector3 offset)
+        {
+            var verts = new List<Vector3>(); var tris = new List<int>();
+            foreach (SkinnedMeshRenderer r in rs)
+            {
+                int o = verts.Count;
+                verts.AddRange(World(r, offset));
+                tris.AddRange(r.sharedMesh.triangles.Select(i => i + o));
+            }
+            return (verts.ToArray(), tris.ToArray());
+        }
+
         public static string Compare(string model, string shape)
         {
             CharacterCatalog.Character cfg = For(model);
@@ -678,11 +741,13 @@ namespace UnityChan.Pipeline
                 log.Add($"  original->generated mean={b.mean:F3}mm max={b.max:F2}mm >1mm={b.over1} >5mm={b.over5}");
                 if (b.over1 > 0)
                 {
+                    var surf = Surface(gens, go.transform.position);
                     foreach (SkinnedMeshRenderer r in origs)
                     {
                         Vector3[] pv = World(r, Vector3.zero);
                         var ps = Stats(pv, g0);
-                        log.Add($"    original mesh {r.name} ({pv.Length} v): to generated mean={ps.mean:F3}mm max={ps.max:F2}mm >1mm={ps.over1}");
+                        var ss = SurfaceStats(pv, surf.verts, surf.tris);
+                        log.Add($"    original mesh {r.name} ({pv.Length} v): to generated mean={ps.mean:F3}mm max={ps.max:F2}mm >1mm={ps.over1}; to generated surface mean={ss.mean:F3}mm max={ss.max:F2}mm >1mm={ss.over1}");
                     }
                 }
 
@@ -706,13 +771,19 @@ namespace UnityChan.Pipeline
                 {
                     og.SetBlendShapeWeight(og.sharedMesh.GetBlendShapeIndex(origShape), 100f);
                     gg.SetBlendShapeWeight(gg.sharedMesh.GetBlendShapeIndex(genShape), 100f);
+                    go.GetComponent<FaceStyleCorrectives>()?.Rebuild();
                     Vector3[] g1 = cloud(gens, go.transform.position), o1 = cloud(origs, Vector3.zero);
                     var same = Stats(o1, g1);
                     var moved = Stats(o1, o0);
                     log.Add($"with '{shape}'=100: original(with shape)->generated(with shape) mean={same.mean:F3}mm max={same.max:F2}mm >1mm={same.over1}");
+                    var gs = Surface(gens, go.transform.position);
+                    Vector3[] ov = World(og, Vector3.zero);
+                    var sameSurf = SurfaceStats(ov, gs.verts, gs.tris);
+                    log.Add($"  original {og.name}(with shape)->generated surface(with shape) mean={sameSurf.mean:F3}mm max={sameSurf.max:F2}mm >1mm={sameSurf.over1}");
                     log.Add($"  original(with shape)->original(neutral) mean={moved.mean:F3}mm max={moved.max:F2}mm  (larger = the shape really moved the mesh)");
                     og.SetBlendShapeWeight(og.sharedMesh.GetBlendShapeIndex(origShape), 0f);
                     gg.SetBlendShapeWeight(gg.sharedMesh.GetBlendShapeIndex(genShape), 0f);
+                    go.GetComponent<FaceStyleCorrectives>()?.Rebuild();
                 }
             }
             catch (Exception e) { log.Add("EXCEPTION " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace); }

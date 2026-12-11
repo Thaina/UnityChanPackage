@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54f49a96c88574748a61b0608cc9d13b, type: 3}
+  m_Name: SD_Female_Pilot_FaceStyleSet
+  m_EditorClassIdentifier: Assembly-CSharp::FaceStyleSet
+  race: SD_Female_Pilot
+  baseModel: Utc
+  dnaNames:
+  - FaceStyle1
+  - FaceStyle2
+  - FaceStyle3
+  - FaceStyle4
+  - FaceStyle5
+  range:
+  - 0.23849614
+  - 0.106460035
+  - 0.07275817
+  - 0.046235986
+  - 0.025179934
+  presets:
+  - model: Utc
+    prefix: Utc
+    dna:
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+  - model: Misaki
+    prefix: Misaki
+    dna:
+    - 0.004815963
+    - 0.43241742
+    - 0.25025284
+    - 0.00000000786746
+    - 0.4174866
+  - model: Yuko
+    prefix: Yuko
+    dna:
+    - 0.21955784
+    - 1
+    - 0.09064881
+    - 0.524771
+    - 0.728104
+  - model: Marie
+    prefix: Marie
+    dna:
+    - 0.08589157
+    - 0.7832163
+    - 0.79701364
+    - 0.6237371
+    - -0.000000010963088
+  - model: Toko
+    prefix: Toko
+    dna:
+    - -0.000000009230167
+    - 0.37348467
+    - 0.33147827
+    - 0.9777846
+    - 0.6781361
+  - model: Akaza
+    prefix: Akaza
+    dna:
+    - 0.11863874
+    - 0.65818053
+    - 1
+    - 0.3581995
+    - 0.999759
+  - model: SDUnitychan
+    prefix: SDUnitychan
+    dna:
+    - 0.5000006
+    - 0.4999996
+    - 0.50000346
+    - 0.49999586
+    - 0.500011

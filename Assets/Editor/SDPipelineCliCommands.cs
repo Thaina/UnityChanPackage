@@ -52,6 +52,10 @@ public static class SDPipelineCliCommands
     [CliCommand("sd", "face_analyze", "Face style step 1: compare the head characters' faces (shape, expressions, texture), pick a base face and report PCA / scale parameters per group and across groups. Writes only the report", MainThreadRequired = true)]
     public static string FaceAnalyze() => UnityChan.Pipeline.FaceStyleAnalyzer.Run();
 
+    [CliCommand("sd", "face_build", "Face style step 2: merge each race's head faces into one face (base mesh + PCA style blendshapes driven by FaceStyleN DNA + expression correctives) and write a <prefix>_StyleFace wardrobe recipe per character", MainThreadRequired = true)]
+    public static string FaceBuild([CliArg("race", "Only this race (SD_Female_Pilot, SD_Male); empty = all")] string race = "")
+        => UnityChan.Pipeline.FaceStyleBuilder.Build(race);
+
     [CliCommand("sd", "model_build", "Build a character's UMA wardrobe items on its shared body race: face, hair and accessories, plus its own outfit on the male body (Yuji, Jack); a character not on a shared body gets its own race", MainThreadRequired = true)]
     public static string ModelBuild([CliArg("model", "Character name from CharacterCatalog")] string model = "Yuji")
         => UnityChan.Pipeline.ModelRaceBuilder.Build(model);
@@ -63,13 +67,14 @@ public static class SDPipelineCliCommands
         [CliArg("z", "World Z")] string z = "0.5",
         [CliArg("controller", "true to attach a humanoid animator controller, false to stay in T-pose")] string controller = "true",
         [CliArg("face", "Female head models only: wear this character's face (Utc, Misaki, Yuko); default is the model's own")] string face = "",
-        [CliArg("hair", "Female head models only: wear this character's hair (Utc, Misaki, Yuko); default is the model's own")] string hair = "")
+        [CliArg("hair", "Female head models only: wear this character's hair (Utc, Misaki, Yuko); default is the model's own")] string hair = "",
+        [CliArg("style", "true: wear the merged style face (face_build) with the face character's DNA preset instead of its own face mesh")] string style = "false")
     {
         var ci = System.Globalization.CultureInfo.InvariantCulture;
         float px = 3.5f, pz = 0.5f;
         float.TryParse(x, System.Globalization.NumberStyles.Float, ci, out px);
         float.TryParse(z, System.Globalization.NumberStyles.Float, ci, out pz);
-        return UnityChan.Pipeline.ModelRaceBuilder.Spawn(model, px, pz, controller != "false", face, hair);
+        return UnityChan.Pipeline.ModelRaceBuilder.Spawn(model, px, pz, controller != "false", face, hair, style == "true");
     }
 
     [CliCommand("sd", "spring_extract", "Save the original's spring bones as <prefix>_SpringBones.asset (bone names matched to the spawned UMA avatar) and attach them to it", MainThreadRequired = true)]

@@ -433,7 +433,7 @@ namespace UnityChan.Pipeline
         }
 
         // Eigen decomposition of a small symmetric matrix (cyclic Jacobi).
-        static void Jacobi(double[,] a0, int n, out double[] eval, out double[,] evec)
+        internal static void Jacobi(double[,] a0, int n, out double[] eval, out double[,] evec)
         {
             var a = (double[,])a0.Clone();
             evec = new double[n, n];
