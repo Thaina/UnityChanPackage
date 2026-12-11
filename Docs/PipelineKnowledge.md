@@ -1,0 +1,86 @@
+# UnityChanPackage – pipeline knowledge base
+
+Unity 7000.0.0a16, URP, UMA 3.1.7, UniVRM (VRM10).
+
+## 1. Purpose (from README.md)
+
+- Make all 15 SD Unity-chan FBX models "easier to be managed and utilized in newer version of unity", maintained in git, eventually as a UPM package.
+- README TODO list that the pipeline works toward:
+  - "Modified fbx to split apart face mesh, head/hair mesh, body mesh, accessories mesh. Because all girls body was actually the same 2 models" (summer + winter body).
+  - "Reorganize parts in texture. Implementing system to change skin color and cloth dyed".
+  - "Making all the assets become complete modular system".
+  - "Convert UnityChanSpringBone into newer system. Such as VRM" (done: VRM10 springs).
+  - "Reconfigure spring bone collider correctly", "Find animation for SD male character", "become UPM package".
+- Consequence: **skin belongs to the shared race body** (one texture/mask, one skin colour for everyone); characters contribute **head + cloth only**; everything is swappable (UMA wardrobe).
+
+## 2. Data: `Assets/Editor/Pipeline/CharacterCatalog.asset`
+
+| Shared body | Source | Race | Folder | Mode |
+|---|---|---|---|---|
+| female `body` | `Utc_sum_humanoid.fbx` | `SD_Female_Pilot` | `UMA_Content/Pilot_Summer` | submesh split (`outfitPerCharacter=0`), dress recipe `Utc_Summer_Dress` |
+| `maleBody` | `Jack.FBX` | `SD_Male` | `UMA_Content/Male_Body` | clothed body (`outfitPerCharacter=1`) |
+
+Characters (all `head=1`): female Utc, Misaki, Yuko, Marie, Toko, Akaza, SDUnitychan → `Female_Heads`; male Yuji, Jack → `Male_Heads`.
+Shared tintable materials: `SB_Skin→TT_Skin`, `SB_Clothes→TT_Clothes`.
+
+## 3. Build flow (`sd` CLI in `Assets/Editor/SDPipelineCliCommands.cs`)
+
+Order: `pilot_build` / `body_build` → `model_build --model X` → respawn → `tint_match`.
+
+1. **Analysis (read-only, no builder consumes them):** `analyze`, `profile_mesh`, `classify_garment`, `extract_slots` (writes `ExtractedSlots/`, unused), `compare_bodies`, `body_union`, `repack_plan`, `face_analyze`.
+2. **Races:**
+   - `pilot_build` → `PilotBuilder.Build`: Utc summer body; submesh 2 = skin → `SD_Skin_arms/legs/neck` (BaseSkin), submeshes 0,1 → `Utc_Summer_Dress` (Outfit, wardrobe Chest). Own race code (not `SaveRace`). wardrobeSlots `{None, Chest}`.
+   - `body_build` → `ClothedBodyBuilder.Build`: Jack body; skin = triangles whose texture colour matches the face skin (`IsSkin`: chroma < 0.03, |log luma| < 0.3) → `SD_Male_Skin` (BaseSkin). Weights moved to human bones (`ToHumanBones`).
+3. **Characters:** `model_build --model X` → `ModelRaceBuilder.BuildHead`: Face/Eye/Hair/Accessory slots + recipes; bones resting differently from the race get `<prefix>_` names.
+   - Male only: `ClothedBodyBuilder.CutOutfit` (§4) → `<prefix>_Outfit` slot (own texture), accessories, `MeshHideAsset <prefix>_Outfit_HideSkin` on the base skin, `<prefix>_SkinUV` mesh.
+   - Female: character body meshes are **skipped** (`PartRole` returns null for "body"): every female wears `Utc_Summer_Dress`.
+4. **Spawn:** `model_spawn --model X [--style true]` → avatar `UMA_X` + `OriginalTintMatcher.Match` + `SpringBoneStep.Attach` (+ `FaceStyleCorrectives` with style).
+5. **Springs:** `spring_extract --model X` (needs original + UMA avatar in scene) → `spring_split` → registry; rebuild/respawn so collider helper bones exist.
+6. **Tint:** `tint_convert` (selection) → `TintableMaterials.Convert` + `HeadTintMaskBuilder.ApplyToAvatar` + `OriginalTintMatcher.Match`; `tint_match` resyncs colours.
+7. **Face style:** `face_analyze` → `face_build --race R` → `model_spawn --style true`.
+8. **Verify:** `model_compare`, `compare_render`, `pilot_compare/diagnose/test`.
+
+## 4. Skin vs outfit
+
+- **Female race:** skin = `PilotBuilder`'s submesh 2 of the Utc summer body.
+- **Male cut** (`ClothedBodyBuilder.CutOutfit`): skin = triangle corners + centre colour vs the face skin; same surface = all 3 corners within **0.5 mm** of welded base vertices **and** the identical base triangle; hide = base triangles the character has no matching skin on.
+- **Union planner** (`BodySkinUnion` / `RepackPlanner`, `body_union` / `repack_plan`, dry run): per vertex "skin" material, else the most common hand colour within RGB 0.12; same surface = within an **8 mm** radius; base = union of all models' skin; reports visible/hidden counts only. It is the intended decomposition ("Used to check the decomposition before any UMA asset is created"), but no builder uses it.
+
+## 5. Body shape
+
+- **No body DNA**: the only converter on either race is the face style one; no bone DNA / body blendshapes.
+- Shape differences are ignored (every female = Utc summer) or carried as outfit geometry (male).
+- `compare_bodies` measures mean shape distance and overlap between two bodies.
+
+## 6. Face style (`FaceStyleAnalyzer`, `FaceStyleBuilder`, `Assets/FaceStyle/Runtime`)
+
+- Per race: base face (female Utc, male Jack); correspondence by shared UV or closest 3D (+ weld, island matching, re-targeting); PCA → `FaceStyleN` DNA blendshapes `_pos/_neg` on merged slot `<race>_StyleFace[_i]`; expression correctives `<expr>@FaceStyleN`; converter `<race>_FaceStyleConverter` attached to the race (`AttachTo`, also called by builders).
+- Per character wardrobe `<prefix>_StyleFace`: merged slot(s) + own overlay + `<prefix>_StyleFeatures` (own feature triangles, own overlay) + own eye slot. Different UV layouts (Yuji) get textures re-baked onto base UVs (`RebakeTexture`, incl. tint mask & line mask) in `UMA_Content/FaceStyle/<race>/`.
+- `face_build` deletes/recreates slot assets → style avatars in the scene must be respawned.
+
+## 7. Tint (`Assets/Shaders/ToonTintable`, `HeadTintMaskBuilder`, `OriginalTintMatcher`)
+
+- Shader (`URP/UniversalToonInput.hlsl` `ApplyToonTint`): `skin = mask.R*_SkinWeight`, `hair = mask.G*_HairWeight*(1-skin)`; `tint = lerp(cloth, _SkinTint/_SkinReference, skin)` then `lerp(tint, _HairTint/_HairReference, hair)`; `albedo*tint` (also shade maps). `_HeadDetail` materials use `headDetailColor` as the "cloth" colour.
+- `ToonTintAvatar` (runtime): per-submesh MaterialPropertyBlock with skin/hair/cloth colours; re-applied after every UMA build.
+- Masks (`HeadTintMaskBuilder.ApplyToAvatar`): for textures drawn by Face/Hair/BaseSkin slots; R = face/BaseSkin UV ∩ colour near the median skin; G = hair UV ∩ hue near hair; eyes excluded; dilated 3 px. Shared female materials keep `TintMask_Body`.
+  - Outfit-only textures get no mask by design: skin must come from the race (§1).
+- `OriginalTintMatcher.Match`: skin colour from `<prefix>_SkinUV` / original body; sets every masked material's `_SkinReference` to it so default = painted look.
+
+## 8. Spring bones
+
+`SpringBoneStep` (extract → split into race / dress / hair / outfit setups) + `UMASpringBoneRegistry` + runtime `UMASpringBones` (re-applies VRM10 springs after each UMA build; package `com.unity.springbone` is a local package, see `Packages/manifest.json`).
+
+## 9. Known issues / risks
+
+- Male `CutOutfit` 0.5 mm identity rule keeps character skin in outfits (untintable, double geometry with the base hand).
+- Females: only the Utc summer body/dress is built; other girls' outfits and the winter bodies are not imported.
+- No body DNA (shape differences ignored or baked into outfit).
+- `tint_convert` regenerates the avatar (drops the style-face wardrobe) and `ApplyToAvatar` regenerates face masks over re-baked style-face masks.
+- `ToHumanBones` weights on male base skin vs original weights on outfit → possible seam differences (not verified).
+- Re-running `pilot_build` resets race wardrobeSlots to `{None, Chest}` until `model_build`.
+- Dead/unused: `ModelRaceBuilder` own-race path, `MeshExtractor` output, `ClothingClassifier`/`MeshTopologyProfiler` reports, `MeshSimilarityChecker`; stale help texts (`model_spawn` "Utc, Misaki, Yuko", catalog `head` tooltip).
+
+## 10. Working notes
+
+- Unity CLI: `unity command <group> <cmd> --project-path <repo>`; after C# edits run `script recompile` and poll `script recompile_status` until completed before running builders.
+- Scene `Assets/Scenes/AllCharacters.unity` holds the originals the builders read (materials, springs, tint colours).
