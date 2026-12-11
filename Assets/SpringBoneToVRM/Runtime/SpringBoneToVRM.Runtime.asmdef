@@ -1,0 +1,20 @@
+{
+    "name": "SpringBoneToVRM.Runtime",
+    "references": [
+        "UMA_Core",
+        "com.unity.animations.springbone.vrm",
+        "VRM10"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [ "UNIVRM_PRESENT || VRM10_PRESENT" ],
+    "versionDefines": [
+        { "name": "com.vrmc.univrm", "expression": "", "define": "UNIVRM_PRESENT" },
+        { "name": "com.vrmc.vrm", "expression": "", "define": "VRM10_PRESENT" }
+    ],
+    "noEngineReferences": false
+}

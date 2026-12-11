@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78922706a69f31b44b24f1d0d587e25b, type: 3}
+  m_Name: Jack_SpringBones
+  m_EditorClassIdentifier: com.unity.animations.springbone.vrm::SpringBoneToVRM.SpringBoneSetupAsset
+  chains:
+  - name: J_hairB10
+    joints:
+    - bone: J_hairB10
+      stiffness: 0.6967422
+      drag: 0.3
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_hairB11
+      stiffness: 0.65254056
+      drag: 0.3
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_hairB12
+    tailLocalPosition: {x: -2.50158e-10, y: 0.000000044703484, z: -0.11186403}
+    colliders: 00000000i
+  - name: J_hairF10
+    joints:
+    - bone: J_hairF10
+      stiffness: 2.2913167
+      drag: 0.3
+      gravityPower: 0.08333417
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.01
+    tailBone: J_hairF12
+    tailLocalPosition: {x: -0.0000000835862, y: 0.000000007450581, z: -0.18330503}
+    colliders: 01000000i
+  - name: J_hairF20
+    joints:
+    - bone: J_hairF20
+      stiffness: 1.5317727
+      drag: 0.3
+      gravityPower: 0.08333417
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_hair21
+      stiffness: 1.529459
+      drag: 0.3
+      gravityPower: 0.08333417
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_hair22
+    tailLocalPosition: {x: 0.00000013411045, y: 0.0000000011745356, z: -0.12235653}
+    colliders: 01000000i
+  - name: J_hairS10_L
+    joints:
+    - bone: J_hairS10_L
+      stiffness: 0.9447302
+      drag: 0.3
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_hairS11_L
+    tailLocalPosition: {x: 0.00000010430813, y: -0.000000011175871, z: -0.16195364}
+    colliders: 01000000i
+  - name: J_hairS10_R
+    joints:
+    - bone: J_hairS10_R
+      stiffness: 0.9447302
+      drag: 0.3
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_hairS11_R
+    tailLocalPosition: {x: -0.00000010430813, y: -0.000000011175871, z: -0.16195364}
+    colliders: 01000000i
+  - name: J_Necklace
+    joints:
+    - bone: J_Necklace
+      stiffness: 1.7164508
+      drag: 0.4
+      gravityPower: 0.08333417
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.01
+    tailBone: J_Necklace1
+    tailLocalPosition: {x: 0, y: -0.08863698, z: -0.052438572}
+    colliders: 02000000i
+  colliders:
+  - bone: head_collider2
+    shape: 0
+    radius: 0.1
+    height: 0
+    normal: {x: 0, y: 0, z: 0}
+  - bone: head_collider1
+    shape: 1
+    radius: 0.13
+    height: 0.1
+    normal: {x: 0, y: 0, z: 0}
+  - bone: chest_collider
+    shape: 2
+    radius: 0
+    height: 0
+    normal: {x: 0, y: 0, z: 1}

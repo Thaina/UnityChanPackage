@@ -1,0 +1,208 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78922706a69f31b44b24f1d0d587e25b, type: 3}
+  m_Name: Utc_Hair_SpringBones
+  m_EditorClassIdentifier: com.unity.animations.springbone.vrm::SpringBoneToVRM.SpringBoneSetupAsset
+  chains:
+  - name: J_L_HairFront_00
+    joints:
+    - bone: J_L_HairFront_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_L_HairFront_01
+    tailLocalPosition: {x: -0.0000000037252903, y: -0.000000022351745, z: -0.18115304}
+    colliders: 
+    colliderBones: []
+  - name: J_L_HairSide2_00
+    joints:
+    - bone: J_L_HairSide2_00
+      stiffness: 3
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_L_HairSide2_01
+    tailLocalPosition: {x: 0, y: 0.000000022351742, z: -0.07184101}
+    colliders: 
+    colliderBones: []
+  - name: J_L_HairSide_00
+    joints:
+    - bone: J_L_HairSide_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_L_HairSide_01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_L_HairSide_02
+    tailLocalPosition: {x: -0.17118439, y: 0.000000027008348, z: 0.00000021047887}
+    colliders: 
+    colliderBones: []
+  - name: J_L_HairTail_00
+    joints:
+    - bone: J_L_HairTail_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: J_L_HairTail_01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_L_HairTail_02
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_L_HairTail_03
+    tailLocalPosition: {x: 0.000000059448062, y: 0.00000023636747, z: -0.1719194}
+    colliders: 
+    colliderBones:
+    - Locator_AboveHead
+    - Character1_LeftArm
+    - Character1_LeftForeArm
+    - Locator_UpperBody
+    - Character1_LeftHand
+  - name: J_L_HeadRibbon_00
+    joints:
+    - bone: J_L_HeadRibbon_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_L_HeadRibbon_01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_L_HeadRibbon_02
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_L_HeadRibbon_03
+    tailLocalPosition: {x: 0.00000005401671, y: -0.00000037252917, z: 0.16675691}
+    colliders: 
+    colliderBones:
+    - Locator_AboveHead
+  - name: J_R_HairFront_00
+    joints:
+    - bone: J_R_HairFront_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_R_HairFront_01
+    tailLocalPosition: {x: -0.0000000018626451, y: -0.0000000018626454, z: -0.18115301}
+    colliders: 
+    colliderBones: []
+  - name: J_R_HairSide2_00
+    joints:
+    - bone: J_R_HairSide2_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_R_HairSide2_01
+    tailLocalPosition: {x: 0, y: 0.000000022351742, z: -0.071840994}
+    colliders: 
+    colliderBones: []
+  - name: J_R_HairSide_00
+    joints:
+    - bone: J_R_HairSide_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_R_HairSide_01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_R_HairSide_02
+    tailLocalPosition: {x: 0.17118438, y: 0.00000004656613, z: -0.0000001955777}
+    colliders: 
+    colliderBones: []
+  - name: J_R_HairTail_00
+    joints:
+    - bone: J_R_HairTail_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.42000002
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.08
+    - bone: J_R_HairTail_01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_R_HairTail_02
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_R_HairTail_03
+    tailLocalPosition: {x: -0.00000006691461, y: 0.000000084032294, z: -0.17191935}
+    colliders: 
+    colliderBones:
+    - Locator_AboveHead
+    - Locator_UpperBody
+    - Character1_RightArm
+    - Character1_RightForeArm
+    - Character1_RightHand
+  - name: J_R_HeadRibbon_00
+    joints:
+    - bone: J_R_HeadRibbon_00
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_R_HeadRibbon_01
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: J_R_HeadRibbon_02
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: J_R_HeadRibbon_03
+    tailLocalPosition: {x: -0.0000010207293, y: -0.0000012665988, z: 0.16675799}
+    colliders: 
+    colliderBones:
+    - Locator_AboveHead
+  colliders: []

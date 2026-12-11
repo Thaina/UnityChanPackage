@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be9b0cbdc9ad1e478132b2fe56040a5, type: 3}
+  m_Name: UMASpringBoneRegistry
+  m_EditorClassIdentifier: SpringBoneToVRM.Runtime::SpringBoneToVRM.UMASpringBoneRegistry
+  entries:
+  - key: SD_Female_Pilot
+    setup: {fileID: 11400000, guid: 2bca11fd09c8a12499d85ca589821325, type: 2}
+  - key: Utc_Summer_Dress
+    setup: {fileID: 11400000, guid: d674b16b98675274a8ae24bd1ac99ff4, type: 2}
+  - key: SD_Male
+    setup: {fileID: 11400000, guid: d1e2c6879a1163a42bf823b44aa2cd17, type: 2}
+  - key: Yuji_Hair
+    setup: {fileID: 11400000, guid: b58ea53d572ee3f48bb930e5fa27f6df, type: 2}
+  - key: Yuji_Outfit
+    setup: {fileID: 11400000, guid: 8737cbc6a7253d847a1b2e68724d5226, type: 2}
+  - key: Jack_Hair
+    setup: {fileID: 11400000, guid: d02ebcdca38e81a45aa84035ac9f12c0, type: 2}
+  - key: Jack_Outfit
+    setup: {fileID: 11400000, guid: e237a3711efbb6b468a39e00189cb768, type: 2}
+  - key: Utc_Hair
+    setup: {fileID: 11400000, guid: 7f7fc9343ace1e547a6e212b663fc2c3, type: 2}
+  - key: Misaki_Hair
+    setup: {fileID: 11400000, guid: c8447e0a1c915c248bcaf6199a72fccb, type: 2}
+  - key: Yuko_Hair
+    setup: {fileID: 11400000, guid: 40e8ea3cc99dffa4188986e2ef0e535d, type: 2}
+  - key: Marie_Hair
+    setup: {fileID: 11400000, guid: 1969b42b21a3fce41b95e11ac936c97f, type: 2}
+  - key: Toko_Hair
+    setup: {fileID: 11400000, guid: c91b3f824a34fa6419461fe5c143f0db, type: 2}
+  - key: Akaza_Hair
+    setup: {fileID: 11400000, guid: 614c99d08fcb61b428d0e07d21e35782, type: 2}
+  - key: SDUnitychan_Hair
+    setup: {fileID: 11400000, guid: 48550ca2b1c69c44985f8e61e321694f, type: 2}

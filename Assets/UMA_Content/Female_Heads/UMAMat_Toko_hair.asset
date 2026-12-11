@@ -12,10 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac718b8ce852d1445b8fbe5c323134ac, type: 3}
   m_Name: UMAMat_Toko_hair
   m_EditorClassIdentifier: UMA_Core::UMA.UMAMaterial
-  _material: {fileID: 2100000, guid: 4d62f95853ee44c4bb9a60a9dd255356, type: 2}
+  supportsSourceUVCropping: 0
+  parametersReplaceColorMultiplier: 0
+  _material: {fileID: 2100000, guid: 18d5f1e47ab0be4488ad9d6b2b79ef00, type: 2}
   _HDRPMaterial: {fileID: 0}
   _secondPass: {fileID: 0}
   _HDRPSecondPass: {fileID: 0}
+  _hasSpeedMaterialBackup: 0
+  _speedBackupMaterial: {fileID: 0}
+  _speedBackupSecondPass: {fileID: 0}
+  _speedBackupHDRPMaterial: {fileID: 0}
+  _speedBackupHDRPSecondPass: {fileID: 0}
+  _hasSpeedSkinBackup: 0
+  _speedBackupSkinMaterial: {fileID: 0}
   materialType: 4
   channels: []
   generateMipMaps: 1

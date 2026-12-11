@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78922706a69f31b44b24f1d0d587e25b, type: 3}
+  m_Name: Utc_Summer_Dress_SpringBones
+  m_EditorClassIdentifier: com.unity.animations.springbone.vrm::SpringBoneToVRM.SpringBoneSetupAsset
+  chains:
+  - name: Skirt11_L
+    joints:
+    - bone: Skirt11_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt12_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt13_L
+    tailLocalPosition: {x: -0.0000000101170325, y: -0.000000055879354, z: -0.07105745}
+    colliders: 
+    colliderBones:
+    - Locator_Hips
+    - Character1_LeftLeg
+    - Locator_LeftUpLeg
+  - name: Skirt11_R
+    joints:
+    - bone: Skirt11_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt12_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt13_R
+    tailLocalPosition: {x: -0.000000018434447, y: 0.000000025190165, z: -0.071057394}
+    colliders: 
+    colliderBones:
+    - Locator_Hips
+    - Character1_RightLeg
+    - Locator_RightUpLeg
+  - name: Skirt20_L
+    joints:
+    - bone: Skirt20_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt21_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt22_L
+    tailLocalPosition: {x: 0.00000001579523, y: 0.000000005122274, z: -0.07902612}
+    colliders: 
+    colliderBones:
+    - Locator_Hips
+    - Character1_LeftLeg
+    - Locator_LeftUpLeg
+  - name: Skirt20_R
+    joints:
+    - bone: Skirt20_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: Skirt21_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: Skirt22_R
+    tailLocalPosition: {x: 0.000000065565075, y: 0.0000000062864274, z: -0.07902615}
+    colliders: 
+    colliderBones:
+    - Locator_Hips
+    - Character1_RightLeg
+    - Locator_RightUpLeg
+  - name: Skirt30_L
+    joints:
+    - bone: Skirt30_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    - bone: Skirt31_L
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    tailBone: Skirt32_L
+    tailLocalPosition: {x: -0.000000012219687, y: 0.000000037252907, z: -0.07004942}
+    colliders: 
+    colliderBones:
+    - Locator_Hips
+    - Character1_LeftLeg
+    - Locator_LeftUpLeg
+  - name: Skirt30_R
+    joints:
+    - bone: Skirt30_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.59999996
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    - bone: Skirt31_R
+      stiffness: 0.59999996
+      drag: 0.4
+      gravityPower: 0.006
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.03
+    tailBone: Skirt32_R
+    tailLocalPosition: {x: 0.00000006429851, y: 0.000000074951366, z: -0.07004942}
+    colliders: 
+    colliderBones:
+    - Locator_Hips
+    - Character1_RightLeg
+    - Locator_RightUpLeg
+  colliders: []

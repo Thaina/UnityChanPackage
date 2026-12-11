@@ -100,11 +100,19 @@
       "dependencies": {}
     },
     "com.unity.ide.visualstudio": {
-      "version": "2.0.29",
+      "version": "2.0.30",
       "depth": 0,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
+    },
+    "com.unity.inputsystem": {
+      "version": "7.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
     },
     "com.unity.mathematics": {
       "version": "1.4.0",
@@ -199,6 +207,13 @@
         "com.unity.graph-authoring": "1.0.0"
       }
     },
+    "com.unity.sharp-zip-lib": {
+      "version": "1.4.2",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.springbone": {
       "version": "git@github.com:Thaina/UnityChanSpringBone.git",
       "depth": 0,
@@ -243,6 +258,16 @@
       "dependencies": {
         "com.unity.modules.ui": "1.0.0"
       }
+    },
+    "com.unity.upm-publishing-tools": {
+      "version": "0.3.3",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.sharp-zip-lib": "1.4.1",
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      },
+      "url": "https://packages.unity.com"
     },
     "com.unity.vectorgraphics": {
       "version": "3.0.0-preview.7",

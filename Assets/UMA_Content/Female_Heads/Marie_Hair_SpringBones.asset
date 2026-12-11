@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78922706a69f31b44b24f1d0d587e25b, type: 3}
+  m_Name: Marie_Hair_SpringBones
+  m_EditorClassIdentifier: com.unity.animations.springbone.vrm::SpringBoneToVRM.SpringBoneSetupAsset
+  chains:
+  - name: marie_hair00
+    joints:
+    - bone: marie_hair00
+      stiffness: 0.5464896
+      drag: 0.4
+      gravityPower: 0.08333417
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: marie_hair01
+      stiffness: 0.611326
+      drag: 0.4
+      gravityPower: 0.08333417
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: marie_hair02
+    tailLocalPosition: {x: -0.04062834, y: 0.01116725, z: -0.09595509}
+    colliders: 
+    colliderBones:
+    - head_collider1
+  - name: marie_hair03
+    joints:
+    - bone: marie_hair03
+      stiffness: 0.36671817
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: marie_hair05
+      stiffness: 0.42020336
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: marie_hair07
+    tailLocalPosition: {x: 0.028638083, y: -0.03302427, z: -0.16229777}
+    colliders: 
+    colliderBones:
+    - head_collider1
+  - name: marie_hair04
+    joints:
+    - bone: marie_hair04
+      stiffness: 0.36671817
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: marie_hair06
+      stiffness: 0.42020336
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: marie_hair08
+    tailLocalPosition: {x: -0.028638083, y: -0.03302427, z: -0.16229777}
+    colliders: 
+    colliderBones:
+    - head_collider1
+  - name: marie_hair09
+    joints:
+    - bone: marie_hair09
+      stiffness: 0.55722857
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: marie_hair11
+      stiffness: 0.6242456
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: marie_hair13
+    tailLocalPosition: {x: 0.000000085798895, y: 0.029397504, z: -0.24796157}
+    colliders: 
+    colliderBones:
+    - head_collider1
+  - name: marie_hair10
+    joints:
+    - bone: marie_hair10
+      stiffness: 0.55722857
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: marie_hair12
+      stiffness: 0.6242456
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: marie_hair14
+    tailLocalPosition: {x: -0.0000001562282, y: 0.029397488, z: -0.2479616}
+    colliders: 
+    colliderBones:
+    - head_collider1
+  - name: marie_hair15
+    joints:
+    - bone: marie_hair15
+      stiffness: 0.557229
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    - bone: marie_hair16
+      stiffness: 0.62424535
+      drag: 0.4
+      gravityPower: 0.16666667
+      gravityDir: {x: 0, y: -1, z: 0}
+      radius: 0.05
+    tailBone: marie_hair17
+    tailLocalPosition: {x: 0, y: 0.029397488, z: -0.24796157}
+    colliders: 
+    colliderBones:
+    - head_collider1
+  colliders:
+  - bone: head_collider1
+    shape: 1
+    radius: 0.1
+    height: 0.1
+    normal: {x: 0, y: 0, z: 0}
