@@ -11,7 +11,11 @@ Unity 7000.0.0a16, URP, UMA 3.1.7, UniVRM (VRM10).
   - "Making all the assets become complete modular system".
   - "Convert UnityChanSpringBone into newer system. Such as VRM" (done: VRM10 springs).
   - "Reconfigure spring bone collider correctly", "Find animation for SD male character", "become UPM package".
-- Consequence: **skin belongs to the shared race body** (one texture/mask, one skin colour for everyone); characters contribute **head + cloth only**; everything is swappable (UMA wardrobe).
+- Design rules that follow from it:
+  - **Skin belongs to the shared race body** (one texture/mask, one skin colour for everyone); characters contribute **head + cloth only**; everything is swappable (UMA wardrobe).
+  - The race skin is the **union** of every model's skin; a character's cloth is cut against it (§4, union planner rules).
+  - Shape differences of the skin go into **body DNA** (blendshapes on the race skin, like face style); never into outfit geometry.
+  - Outfits that are the same mesh/texture across characters are **shared outfits**; per-character differences that are only painted skin become a skin tint.
 
 ## 2. Data: `Assets/Editor/Pipeline/CharacterCatalog.asset`
 
@@ -80,7 +84,16 @@ Order: `pilot_build` / `body_build` → `model_build --model X` → respawn → 
 - Re-running `pilot_build` resets race wardrobeSlots to `{None, Chest}` until `model_build`.
 - Dead/unused: `ModelRaceBuilder` own-race path, `MeshExtractor` output, `ClothingClassifier`/`MeshTopologyProfiler` reports, `MeshSimilarityChecker`; stale help texts (`model_spawn` "Utc, Misaki, Yuko", catalog `head` tooltip).
 
-## 10. Working notes
+## 10. Source model facts
+
+- Utc/Misaki/Yuko: identical `_body_summer` / `_body_winter` meshes and `body_sum` / `body_win` textures.
+- Marie/Toko: own mesh assets, same surface and the **same** texture files.
+- Akaza: same surface; `akaza_bodyS/W` differ only in painted skin, clothes identical → shared outfits + skin tint (`akaza_bodyS/W` only give `OriginalTintMatcher` her skin colour).
+- SD Unity-chan (humanoid): own outfit and atlas `utc_all2`; her skin lies on Utc's surface (within 8 mm almost everywhere).
+- Winter and summer bodies of one girl have the same skin surface; by the union rules the winter dress, Marie, Toko, Misaki and Yuko add no skin beyond Utc summer.
+- Jack/Yuji: Yuji's skin lies on Jack's surface (within 8 mm almost everywhere), but their body shapes differ by a few mm.
+
+## 11. Working notes
 
 - Unity CLI: `unity command <group> <cmd> --project-path <repo>`; after C# edits run `script recompile` and poll `script recompile_status` until completed before running builders.
 - Scene `Assets/Scenes/AllCharacters.unity` holds the originals the builders read (materials, springs, tint colours).
