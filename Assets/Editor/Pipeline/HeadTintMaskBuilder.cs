@@ -33,7 +33,7 @@ namespace UnityChan.Pipeline
         {
             if (data == null || data.umaRecipe == null) return;
             var catalog = CharacterCatalog.Instance;
-            var byTexture = new Dictionary<Texture, (List<(Vector2[], int[])> face, List<(Vector2[], int[])> hair, List<(Vector2[], int[])> eye, HashSet<Material> mats)>();
+            var byTexture = new Dictionary<Texture, (List<(Vector2[], int[])> face, List<(Vector2[], int[])> hair, List<(Vector2[], int[])> eye, List<(Vector2[], int[])> skin, HashSet<Material> mats)>();
             var headMats = new Dictionary<Material, bool>();
             foreach (UMA.SlotData s in data.umaRecipe.slotDataList)
             {
@@ -44,7 +44,7 @@ namespace UnityChan.Pipeline
                 headMats[m] = headMats.TryGetValue(m, out bool h) ? h || head : head;
                 if (catalog.IsShared(m) || m.mainTexture == null) continue;
                 if (!byTexture.TryGetValue(m.mainTexture, out var entry))
-                    byTexture[m.mainTexture] = entry = (new List<(Vector2[], int[])>(), new List<(Vector2[], int[])>(), new List<(Vector2[], int[])>(), new HashSet<Material>());
+                    byTexture[m.mainTexture] = entry = (new List<(Vector2[], int[])>(), new List<(Vector2[], int[])>(), new List<(Vector2[], int[])>(), new List<(Vector2[], int[])>(), new HashSet<Material>());
                 entry.mats.Add(m);
                 string group = s.asset.slotGroup;
                 // The male body's skin shares its texture with the outfit, so it is masked like a face (shared female skin is skipped above).
@@ -52,7 +52,7 @@ namespace UnityChan.Pipeline
                 var uvTris = (s.asset.meshData.uv, s.asset.meshData.submeshes[0].GetBaseTriangles());
                 // Irises are often painted in skin-like browns; eyes keep their colour whatever the skin or hair tint.
                 if (s.asset.slotName.EndsWith(EyeSuffix)) entry.eye.Add(uvTris);
-                else (group == HairGroup ? entry.hair : entry.face).Add(uvTris);
+                else (group == HairGroup ? entry.hair : group == BaseSkinGroup ? entry.skin : entry.face).Add(uvTris);
             }
 
             // Eyes, mouth and other head details are not cloth: they take ToonTintAvatar.headDetailColor.
@@ -61,13 +61,13 @@ namespace UnityChan.Pipeline
 
             foreach (var kv in byTexture)
             {
-                if (kv.Value.face.Count == 0 && kv.Value.hair.Count == 0) continue;
-                var res = Build(kv.Key, kv.Value.face, kv.Value.hair, kv.Value.eye);
+                if (kv.Value.face.Count == 0 && kv.Value.hair.Count == 0 && kv.Value.skin.Count == 0) continue;
+                var res = Build(kv.Key, kv.Value.face, kv.Value.hair, kv.Value.eye, kv.Value.skin);
                 Texture2D mask = Save(res.mask, kv.Key.name);
                 foreach (Material m in kv.Value.mats)
                 {
                     m.SetTexture("_TintMask", mask);
-                    m.SetFloat("_SkinWeight", kv.Value.face.Count > 0 ? 1f : 0f);
+                    m.SetFloat("_SkinWeight", kv.Value.face.Count + kv.Value.skin.Count > 0 ? 1f : 0f);
                     m.SetColor("_SkinReference", res.skinReference);
                     m.SetFloat("_HairWeight", kv.Value.hair.Count > 0 ? 1f : 0f);
                     m.SetColor("_HairReference", res.hairReference);
@@ -79,10 +79,12 @@ namespace UnityChan.Pipeline
         }
 
         // faceUv/hairUv: (uv, triangles) of every face and hair slot drawn with this texture.
-        public static Result Build(Texture texture, List<(Vector2[] uv, int[] tris)> faceUv, List<(Vector2[] uv, int[] tris)> hairUv, List<(Vector2[] uv, int[] tris)> eyeUv = null)
+        // skinUv: BaseSkin slots, skin by the union classification, so wholly skin whatever their painted shading.
+        public static Result Build(Texture texture, List<(Vector2[] uv, int[] tris)> faceUv, List<(Vector2[] uv, int[] tris)> hairUv, List<(Vector2[] uv, int[] tris)> eyeUv = null, List<(Vector2[] uv, int[] tris)> skinUv = null)
         {
             Color32[] px = TextureSampling.ReadPixels(texture, out int w, out int h);
-            bool[] face = TextureSampling.Rasterize(faceUv, w, h);
+            bool[] skin = TextureSampling.Rasterize(skinUv ?? new List<(Vector2[], int[])>(), w, h);
+            bool[] face = Or(TextureSampling.Rasterize(faceUv, w, h), skin);
             bool[] hair = TextureSampling.Rasterize(hairUv, w, h);
             bool[] eye = TextureSampling.Rasterize(eyeUv ?? new List<(Vector2[], int[])>(), w, h);
             for (int i = 0; i < face.Length; i++)
@@ -95,7 +97,8 @@ namespace UnityChan.Pipeline
             var g = new float[w * h];
             for (int i = 0; i < px.Length; i++)
             {
-                if (face[i]) r[i] = SkinWeight(px[i], skinRef);
+                if (skin[i] && !eye[i]) r[i] = 1f;
+                else if (face[i]) r[i] = SkinWeight(px[i], skinRef);
                 if (hair[i]) g[i] = HairWeight(px[i], hairRef);
             }
             // Grow past island borders so bilinear and mip sampling at the seams stays inside the mask.

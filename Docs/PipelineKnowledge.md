@@ -48,7 +48,7 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 ## 4. Skin vs outfit (union rules)
 
-- **Skin test** (`BodySkinUnion.Analyze`, per vertex): a vertex with a "skin" material is skin; otherwise texture: most common hand colour within RGB 0.12 → UV-island majority (a painted skin island incl. its shading is skin).
+- **Skin test** (`BodySkinUnion.Analyze`, per vertex): a vertex with a "skin" material is skin; otherwise texture: most common hand colour within RGB 0.12 → UV-island majority → **palette** (every colour on the hand's skin islands, lit + shade, within 0.12) → UV-island majority again.
 - **Cut** (`ClothedBodyBuilder.CutOutfit`, radius **8 mm**), on the race skeleton with the race skin morphed by the character's body DNA:
   - skin = all 3 corners skin and within 8 mm of the race skin → drawn by the race;
   - outfit = the rest.
@@ -71,7 +71,7 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 - Shader (`URP/UniversalToonInput.hlsl` `ApplyToonTint`): `skin = mask.R*_SkinWeight`, `hair = mask.G*_HairWeight*(1-skin)`; `tint = lerp(cloth, _SkinTint/_SkinReference, skin)` then `lerp(tint, _HairTint/_HairReference, hair)`; `albedo*tint` (also shade maps). `_HeadDetail` materials use `headDetailColor` as the "cloth" colour.
 - `ToonTintAvatar` (runtime): per-submesh MaterialPropertyBlock with skin/hair/cloth colours; re-applied after every UMA build.
-- Masks (`HeadTintMaskBuilder.ApplyToAvatar`): for textures drawn by Face/Hair/BaseSkin slots; R = face/BaseSkin UV ∩ colour near the median skin; G = hair UV ∩ hue near hair; eyes excluded; dilated 3 px. Shared female materials keep `TintMask_Body`.
+- Masks (`HeadTintMaskBuilder.ApplyToAvatar`): for textures drawn by Face/Hair/BaseSkin slots; R = 1 on BaseSkin UVs (skin by the union rules, shading included), face UV ∩ colour near the median skin; G = hair UV ∩ hue near hair; eyes excluded; dilated 3 px. Shared female materials keep `TintMask_Body`.
   - Outfit-only textures get no mask by design: skin must come from the race (§1).
 - `OriginalTintMatcher.Match`: skin colour from `<prefix>_SkinUV` / original body; sets every masked material's `_SkinReference` to it so default = painted look.
 
@@ -100,5 +100,6 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 ## 11. Working notes
 
-- Unity CLI: `unity command <group> <cmd> --project-path <repo>`; after C# edits run `script recompile` and poll `script recompile_status` until completed before running builders.
+- Unity CLI: `unity command <group> <cmd> --project-path <repo>`; after C# edits run `script recompile` and poll `script recompile_status` until completed before running builders. If it answers `up_to_date` after an edit, Unity missed the change: `AssetDatabase.ImportAsset(path, ForceUpdate)` and wait again (check `Library/ScriptAssemblies/Assembly-CSharp-Editor.dll` is newer than the source).
+- Masks of one avatar can be rebuilt without `tint_convert`: `HeadTintMaskBuilder.ApplyToAvatar(avatar.umaData, log)`.
 - Scene `Assets/Scenes/AllCharacters.unity` holds the originals the builders read (materials, springs, tint colours).

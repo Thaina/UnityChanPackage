@@ -17,7 +17,7 @@ MonoBehaviour:
   dnaNames:
   - BodyStyle1
   range:
-  - 0.20034866
+  - 0.25492924
   presets:
   - model: Yuji
     prefix: Yuji

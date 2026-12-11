@@ -210,7 +210,18 @@ namespace UnityChan.Pipeline
             if (learnedOk)
                 for (int v = 0; v < n; v++)
                     if (hasColor[v]) textureSkin[v] = ColorDistance(colors[v], learned) <= tolerance;
-            if (learnedOk) IslandMajority(mesh.triangles, n, textureSkin);
+            if (learnedOk)
+            {
+                IslandMajority(mesh.triangles, n, textureSkin);
+                // Toon skin is painted lit and shaded: the palette is every colour on the hand's skin islands.
+                var palette = Enumerable.Range(0, n).Where(v => hasColor[v] && textureSkin[v] && region[v] == "hand").Select(v => colors[v]).ToList();
+                if (palette.Count > 0)
+                {
+                    for (int v = 0; v < n; v++)
+                        textureSkin[v] = hasColor[v] && palette.Any(p => ColorDistance(colors[v], p) <= tolerance);
+                    IslandMajority(mesh.triangles, n, textureSkin);
+                }
+            }
 
             var result = new SkinResult { region = region };
             result.info.name = name;
