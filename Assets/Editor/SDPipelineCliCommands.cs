@@ -49,6 +49,9 @@ public static class SDPipelineCliCommands
     [CliCommand("sd", "body_build", "Build the male body race from CharacterCatalog.maleBody: the source body's skin is the race; each character's outfit comes from model_build", MainThreadRequired = true)]
     public static string BodyBuild() => UnityChan.Pipeline.ClothedBodyBuilder.Build(UnityChan.Pipeline.CharacterCatalog.Instance.maleBody);
 
+    [CliCommand("sd", "face_analyze", "Face style step 1: compare the head characters' faces (shape, expressions, texture), pick a base face and report PCA / scale parameters per group and across groups. Writes only the report", MainThreadRequired = true)]
+    public static string FaceAnalyze() => UnityChan.Pipeline.FaceStyleAnalyzer.Run();
+
     [CliCommand("sd", "model_build", "Build a character's UMA wardrobe items on its shared body race: face, hair and accessories, plus its own outfit on the male body (Yuji, Jack); a character not on a shared body gets its own race", MainThreadRequired = true)]
     public static string ModelBuild([CliArg("model", "Character name from CharacterCatalog")] string model = "Yuji")
         => UnityChan.Pipeline.ModelRaceBuilder.Build(model);

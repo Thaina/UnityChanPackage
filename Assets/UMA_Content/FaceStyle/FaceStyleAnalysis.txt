@@ -1,0 +1,248 @@
+Face style analysis, 2026-12-11 18:25
+Units: mm for raw shapes; % of face size for normalized shapes.
+
+==================== GROUP SD_Male ====================
+  Yuji         verts= 1327 shapes= 26 size=(276.1, 302.7, 196.8)mm center=(0.0, 797.7, 29.2)mm
+  Jack         verts= 1266 shapes= 26 size=(276.4, 301.9, 192.0)mm center=(-0.0, 798.1, 26.8)mm
+
+Correspondence (row -> column): shared UV layout % / mean shape distance mm [U = matched by UV, P = by position]
+              Yuji            Jack            
+  Yuji        -               76%/3.5P        
+  Jack        77%/3.5P        -               
+
+Base face (smallest total distance to the others): Jack
+
+Per-axis scale/offset fit (DNA candidates) and what is left for blendshapes:
+  Yuji         scale=(0.993, 0.996, 1.014) offset=(0.0, 2.9, -1.1)mm  rms 4.20 -> 4.14mm after fit
+  Jack         scale=(1.000, 1.000, 1.000) offset=(0.0, 0.0, 0.0)mm  rms 0.00 -> 0.00mm after fit
+
+Shape PCA, full difference (components = face style blendshapes):
+  PC1: 100.0% (cum 100.0%) max move 8.1mm near middle/centre/front  coords: Yuji=+0.075 Jack=-0.075
+  -> 1 component(s) cover 95%
+
+Shape PCA after the scale/offset fit (blendshapes needed on top of DNA):
+  PC1: 100.0% (cum 100.0%) max move 7.9mm near middle/centre/front  coords: Yuji=+0.074 Jack=-0.074
+  -> 1 component(s) cover 95%
+
+Expressions: 26 shared
+  corrective size = |face's expression - base's expression| / |base's expression| (on base vertices)
+  BLW_ang                  base 78.0mm  Yuji=62%
+  BLW_rlx                  base 36.4mm  Yuji=108%
+  BLW_sad                  base 92.7mm  Yuji=83%
+  BLW_sml                  base 29.5mm  Yuji=141%
+  BLW_sup                  base 125.6mm  Yuji=67%
+  EYE_ang                  base 71.8mm  Yuji=39%
+  EYE_blk                  base 488.8mm  Yuji=32%
+  EYE_cnf                  base 41.4mm  Yuji=73%
+  EYE_dmg                  base 451.7mm  Yuji=36%
+  EYE_rlx                  base 45.1mm  Yuji=68%
+  EYE_sad                  base 73.1mm  Yuji=67%
+  EYE_sco                  base 100.6mm  Yuji=65%
+  EYE_sml                  base 451.2mm  Yuji=36%
+  EYE_sup                  base 87.9mm  Yuji=56%
+  MTH_a                    base 300.8mm  Yuji=87%
+  MTH_ang                  base 14.6mm  Yuji=65%
+  MTH_drop                 base 169.7mm  Yuji=84%
+  MTH_e                    base 85.3mm  Yuji=85%
+  MTH_i                    base 82.8mm  Yuji=76%
+  MTH_L                    base 106.1mm  Yuji=141%
+  MTH_o                    base 268.1mm  Yuji=91%
+  MTH_R                    base 106.1mm  Yuji=141%
+  MTH_sml                  base 23.6mm  Yuji=70%
+  MTH_sml2                 base 259.0mm  Yuji=96%
+  MTH_str                  base 51.9mm  Yuji=68%
+  MTH_u                    base 127.1mm  Yuji=94%
+  average corrective: Yuji=78%
+
+Texture: UV layouts differ -> PCA over texture colours sampled at corresponding vertices
+  mean colour: Yuji=#BB9784 Jack=#B99B8A
+  PC1: 100.0% (cum 100.0%)  coords: Yuji=+8.045 Jack=-8.045
+  -> 1 component(s) cover 95%
+
+==================== GROUP SD_Female_Pilot ====================
+  Utc          verts= 1459 shapes= 26 size=(281.0, 226.5, 137.5)mm center=(0.0, 755.7, 45.2)mm
+  Misaki       verts= 1526 shapes= 26 size=(281.0, 295.9, 137.5)mm center=(0.0, 790.3, 45.2)mm
+  Yuko         verts= 1504 shapes= 26 size=(281.0, 281.1, 137.5)mm center=(0.0, 782.9, 45.2)mm
+  Marie        verts= 1434 shapes= 26 size=(281.0, 296.4, 137.5)mm center=(0.0, 790.6, 45.2)mm
+  Toko         verts= 1461 shapes= 26 size=(281.0, 295.9, 137.5)mm center=(0.0, 790.3, 45.2)mm
+  Akaza        verts= 1424 shapes= 26 size=(281.0, 296.4, 137.5)mm center=(0.0, 790.6, 45.2)mm
+  SDUnitychan  verts= 1469 shapes= 26 size=(281.0, 226.5, 137.5)mm center=(0.0, 755.7, 45.2)mm
+
+Correspondence (row -> column): shared UV layout % / mean shape distance mm [U = matched by UV, P = by position]
+              Utc             Misaki          Yuko            Marie           Toko            Akaza           SDUnitychan     
+  Utc         -               98%/2.3U        98%/2.6U        100%/1.2U       98%/2.6U        100%/0.4U       100%/0.0U       
+  Misaki      97%/2.4U        -               100%/2.7U       98%/2.2U        100%/1.4U       97%/2.2U        97%/2.4U        
+  Yuko        97%/2.6U        100%/2.5U       -               97%/2.3U        100%/2.8U       97%/2.7U        97%/2.6U        
+  Marie       100%/1.6U       98%/2.1U        98%/2.4U        -               98%/2.1U        100%/1.2U       100%/1.6U       
+  Toko        98%/2.8U        100%/1.6U       100%/3.0U       98%/2.2U        -               98%/2.5U        98%/2.8U        
+  Akaza       100%/0.4U       98%/2.0U        98%/2.7U        100%/1.0U       98%/2.3U        -               100%/0.4U       
+  SDUnitychan 100%/0.0U       98%/2.3U        98%/2.6U        100%/1.2U       98%/2.6U        100%/0.4U       -               
+
+Base face (smallest total distance to the others): Akaza
+
+Per-axis scale/offset fit (DNA candidates) and what is left for blendshapes:
+  Utc          scale=(1.000, 0.973, 1.001) offset=(-0.0, 19.3, 0.0)mm  rms 5.32 -> 5.09mm after fit
+  Misaki       scale=(1.004, 0.992, 1.003) offset=(-0.2, 5.7, -0.2)mm  rms 4.06 -> 4.00mm after fit
+  Yuko         scale=(0.997, 0.968, 1.000) offset=(-0.1, 21.4, 0.0)mm  rms 4.56 -> 3.98mm after fit
+  Marie        scale=(1.000, 0.982, 0.998) offset=(0.0, 11.8, 0.0)mm  rms 1.99 -> 1.52mm after fit
+  Toko         scale=(0.997, 0.976, 1.003) offset=(-0.2, 16.2, -0.2)mm  rms 4.01 -> 3.60mm after fit
+  Akaza        scale=(1.000, 1.000, 1.000) offset=(0.0, 0.0, 0.0)mm  rms 0.00 -> 0.00mm after fit
+  SDUnitychan  scale=(1.000, 0.973, 1.001) offset=(-0.0, 19.3, 0.0)mm  rms 5.32 -> 5.09mm after fit
+
+Shape PCA, full difference (components = face style blendshapes):
+  PC1:  62.8% (cum  62.8%) max move 82.7mm near middle/centre/front  coords: Utc=+0.145 Misaki=-0.099 Yuko=-0.011 Marie=-0.049 Toko=-0.099 Akaza=-0.032 SDUnitychan=+0.145
+  PC2:  15.6% (cum  78.4%) max move 21.6mm near middle/centre/front  coords: Utc=-0.008 Misaki=+0.010 Yuko=+0.106 Marie=-0.026 Toko=-0.012 Akaza=-0.062 SDUnitychan=-0.008
+  PC3:  14.5% (cum  92.8%) max move 30.1mm near middle/centre/front  coords: Utc=-0.021 Misaki=-0.058 Yuko=+0.041 Marie=+0.063 Toko=-0.054 Akaza=+0.049 SDUnitychan=-0.021
+  PC4:   5.5% (cum  98.3%) max move 11.2mm near middle/centre/front  coords: Utc=+0.001 Misaki=-0.051 Yuko=+0.003 Marie=+0.010 Toko=+0.053 Akaza=-0.017 SDUnitychan=+0.001
+  PC5:   1.7% (cum 100.0%) max move 4.7mm near middle/centre/front  coords: Utc=-0.002 Misaki=-0.008 Yuko=+0.009 Marie=-0.030 Toko=+0.006 Akaza=+0.026 SDUnitychan=-0.002
+  -> 4 component(s) cover 95%
+
+Shape PCA after the scale/offset fit (blendshapes needed on top of DNA):
+  PC1:  65.4% (cum  65.4%) max move 80.1mm near middle/centre/front  coords: Utc=+0.144 Misaki=-0.098 Yuko=-0.013 Marie=-0.048 Toko=-0.100 Akaza=-0.029 SDUnitychan=+0.144
+  PC2:  15.2% (cum  80.6%) max move 28.8mm near middle/centre/front  coords: Utc=-0.022 Misaki=-0.050 Yuko=+0.067 Marie=+0.052 Toko=-0.057 Akaza=+0.032 SDUnitychan=-0.022
+  PC3:  14.4% (cum  95.0%) max move 20.1mm near middle/centre/front  coords: Utc=+0.001 Misaki=-0.038 Yuko=-0.083 Marie=+0.047 Toko=+0.011 Akaza=+0.059 SDUnitychan=+0.001
+  PC4:   3.8% (cum  98.8%) max move 9.7mm near middle/centre/front  coords: Utc=-0.001 Misaki=-0.041 Yuko=+0.015 Marie=-0.008 Toko=+0.042 Akaza=-0.007 SDUnitychan=-0.001
+  PC5:   1.2% (cum 100.0%) max move 4.4mm near middle/centre/front  coords: Utc=-0.002 Misaki=+0.000 Yuko=+0.004 Marie=-0.024 Toko=-0.002 Akaza=+0.025 SDUnitychan=-0.002
+  -> 4 component(s) cover 95%
+
+Expressions: 25 shared, not on every face: MTH_o, MTH_0
+  corrective size = |face's expression - base's expression| / |base's expression| (on base vertices)
+  BLW_ang                  base 112.9mm  Utc=0% Misaki=41% Yuko=42% Marie=0% Toko=41% SDUnitychan=0%
+  BLW_rlx                  base 42.5mm  Utc=0% Misaki=50% Yuko=59% Marie=0% Toko=50% SDUnitychan=0%
+  BLW_sad                  base 130.3mm  Utc=0% Misaki=37% Yuko=77% Marie=0% Toko=37% SDUnitychan=0%
+  BLW_sml                  base 52.0mm  Utc=0% Misaki=126% Yuko=86% Marie=0% Toko=126% SDUnitychan=0%
+  BLW_sup                  base 44.0mm  Utc=0% Misaki=49% Yuko=54% Marie=0% Toko=49% SDUnitychan=0%
+  EYE_ang                  base 164.4mm  Utc=0% Misaki=37% Yuko=37% Marie=0% Toko=37% SDUnitychan=0%
+  EYE_blk                  base 840.2mm  Utc=0% Misaki=14% Yuko=19% Marie=8% Toko=14% SDUnitychan=0%
+  EYE_cnf                  base 144.7mm  Utc=0% Misaki=68% Yuko=63% Marie=0% Toko=68% SDUnitychan=0%
+  EYE_dmg                  base 730.9mm  Utc=0% Misaki=20% Yuko=22% Marie=9% Toko=16% SDUnitychan=0%
+  EYE_rlx                  base 115.4mm  Utc=0% Misaki=58% Yuko=76% Marie=0% Toko=58% SDUnitychan=0%
+  EYE_sad                  base 203.6mm  Utc=0% Misaki=50% Yuko=46% Marie=0% Toko=50% SDUnitychan=0%
+  EYE_sco                  base 253.1mm  Utc=0% Misaki=46% Yuko=28% Marie=2% Toko=46% SDUnitychan=0%
+  EYE_sml                  base 716.8mm  Utc=0% Misaki=19% Yuko=15% Marie=10% Toko=17% SDUnitychan=0%
+  EYE_sup                  base 80.3mm  Utc=0% Misaki=26% Yuko=67% Marie=0% Toko=26% SDUnitychan=0%
+  MTH_a                    base 245.2mm  Utc=0% Misaki=56% Yuko=57% Marie=0% Toko=56% SDUnitychan=0%
+  MTH_ang                  base 27.4mm  Utc=0% Misaki=106% Yuko=99% Marie=0% Toko=106% SDUnitychan=0%
+  MTH_drop                 base 192.8mm  Utc=0% Misaki=59% Yuko=60% Marie=0% Toko=59% SDUnitychan=0%
+  MTH_e                    base 105.3mm  Utc=0% Misaki=78% Yuko=74% Marie=0% Toko=78% SDUnitychan=0%
+  MTH_i                    base 87.7mm  Utc=0% Misaki=54% Yuko=55% Marie=0% Toko=54% SDUnitychan=0%
+  MTH_L                    base 252.9mm  Utc=0% Misaki=166% Yuko=143% Marie=0% Toko=166% SDUnitychan=0%
+  MTH_R                    base 252.9mm  Utc=0% Misaki=163% Yuko=141% Marie=0% Toko=163% SDUnitychan=0%
+  MTH_sml                  base 53.4mm  Utc=0% Misaki=84% Yuko=85% Marie=0% Toko=84% SDUnitychan=0%
+  MTH_sml2                 base 266.4mm  Utc=0% Misaki=43% Yuko=41% Marie=0% Toko=43% SDUnitychan=0%
+  MTH_str                  base 100.1mm  Utc=0% Misaki=65% Yuko=65% Marie=0% Toko=65% SDUnitychan=0%
+  MTH_u                    base 82.1mm  Utc=0% Misaki=73% Yuko=69% Marie=0% Toko=73% SDUnitychan=0%
+  average corrective: Utc=0% Misaki=63% Yuko=63% Marie=1% Toko=63% SDUnitychan=0%
+
+Texture: all faces share a UV layout -> PCA over the face-UV image (pixels inside every face's islands)
+  1509 shared texels of 128x128
+  mean colour: Utc=#EBCDB1 Misaki=#EACCB1 Yuko=#EBCDB1 Marie=#E9CBB1 Toko=#EACCB0 Akaza=#A17E76 SDUnitychan=#EBCDB1
+  PC1:  98.6% (cum  98.6%)  coords: Utc=-3.253 Misaki=-3.337 Yuko=-3.258 Marie=-3.105 Toko=-3.083 Akaza=+19.291 SDUnitychan=-3.255
+  PC2:   1.0% (cum  99.6%)  coords: Utc=-1.025 Misaki=+0.569 Yuko=-0.274 Marie=+1.275 Toko=+0.540 Akaza=-0.010 SDUnitychan=-1.075
+  PC3:   0.3% (cum  99.9%)  coords: Utc=+0.105 Misaki=-0.865 Yuko=-0.164 Marie=+0.282 Toko=+0.554 Akaza=-0.009 SDUnitychan=+0.096
+  PC4:   0.1% (cum  99.9%)  coords: Utc=-0.062 Misaki=-0.064 Yuko=+0.367 Marie=-0.180 Toko=+0.147 Akaza=-+0.000 SDUnitychan=-0.208
+  PC5:   0.0% (cum 100.0%)  coords: Utc=+0.015 Misaki=+0.154 Yuko=-0.216 Marie=-0.241 Toko=+0.299 Akaza=-+0.000 SDUnitychan=-0.012
+  PC6:   0.0% (cum 100.0%)  coords: Utc=-0.211 Misaki=-0.004 Yuko=+0.039 Marie=-0.025 Toko=+0.028 Akaza=-+0.000 SDUnitychan=+0.174
+  -> 1 component(s) cover 95%
+
+==================== ALL FACES (normalized: centred and scaled to unit face size) ====================
+  Yuji         verts= 1327 shapes= 26 size=(276.1, 302.7, 196.8)mm center=(0.0, 797.7, 29.2)mm
+  Jack         verts= 1266 shapes= 26 size=(276.4, 301.9, 192.0)mm center=(-0.0, 798.1, 26.8)mm
+  Utc          verts= 1459 shapes= 26 size=(281.0, 226.5, 137.5)mm center=(0.0, 755.7, 45.2)mm
+  Misaki       verts= 1526 shapes= 26 size=(281.0, 295.9, 137.5)mm center=(0.0, 790.3, 45.2)mm
+  Yuko         verts= 1504 shapes= 26 size=(281.0, 281.1, 137.5)mm center=(0.0, 782.9, 45.2)mm
+  Marie        verts= 1434 shapes= 26 size=(281.0, 296.4, 137.5)mm center=(0.0, 790.6, 45.2)mm
+  Toko         verts= 1461 shapes= 26 size=(281.0, 295.9, 137.5)mm center=(0.0, 790.3, 45.2)mm
+  Akaza        verts= 1424 shapes= 26 size=(281.0, 296.4, 137.5)mm center=(0.0, 790.6, 45.2)mm
+  SDUnitychan  verts= 1469 shapes= 26 size=(281.0, 226.5, 137.5)mm center=(0.0, 755.7, 45.2)mm
+
+Correspondence (row -> column): shared UV layout % / mean shape distance % [U = matched by UV, P = by position]
+              Yuji            Jack            Utc             Misaki          Yuko            Marie           Toko            Akaza           SDUnitychan     
+  Yuji        -               76%/1.2P        20%/5.9P        20%/3.9P        20%/3.7P        21%/3.9P        20%/3.8P        20%/4.0P        20%/5.9P        
+  Jack        77%/1.2P        -               22%/6.1P        22%/4.1P        22%/3.9P        22%/4.2P        22%/4.1P        22%/4.3P        22%/6.1P        
+  Utc         31%/4.7P        31%/5.4P        -               98%/11.3U       98%/10.1U       100%/11.4U      98%/11.5U       100%/11.1U      100%/0.0U       
+  Misaki      30%/4.0P        31%/4.0P        97%/11.3U       -               100%/2.0U       98%/0.8U        100%/0.5U       97%/0.8U        97%/11.3U       
+  Yuko        31%/3.9P        31%/3.9P        97%/10.1U       100%/1.9U       -               97%/2.0U        100%/2.1U       97%/1.9U        97%/10.1U       
+  Marie       29%/4.1P        30%/4.2P        100%/11.5U      98%/0.8U        98%/2.1U        -               98%/0.7U        100%/0.4U       100%/11.5U      
+  Toko        29%/4.0P        30%/4.1P        98%/11.6U       100%/0.5U       100%/2.2U       98%/0.8U        -               98%/0.9U        98%/11.6U       
+  Akaza       29%/4.1P        29%/4.1P        100%/11.2U      98%/0.7U        98%/1.9U        100%/0.3U       98%/0.8U        -               100%/11.2U      
+  SDUnitychan 31%/4.7P        32%/5.4P        100%/0.0U       98%/11.3U       98%/10.1U       100%/11.4U      98%/11.5U       100%/11.1U      -               
+
+Base face (smallest total distance to the others): Yuji
+
+Per-axis scale/offset fit (DNA candidates) and what is left for blendshapes:
+  Yuji         scale=(1.000, 1.000, 1.000) offset=(0.0, 0.0, 0.0)%  rms 0.00 -> 0.00% after fit
+  Jack         scale=(1.005, 1.001, 0.971) offset=(0.0, -0.1, 0.6)%  rms 1.42 -> 1.35% after fit
+  Utc          scale=(0.969, 0.928, 0.818) offset=(0.0, 0.7, -1.1)%  rms 6.43 -> 4.33% after fit
+  Misaki       scale=(0.993, 1.001, 0.887) offset=(-0.0, -0.3, -0.5)%  rms 4.44 -> 3.76% after fit
+  Yuko         scale=(1.014, 1.008, 0.902) offset=(-0.0, -0.1, -0.3)%  rms 4.21 -> 3.73% after fit
+  Marie        scale=(0.993, 1.007, 0.885) offset=(0.0, 0.0, -0.5)%  rms 4.47 -> 3.80% after fit
+  Toko         scale=(0.991, 1.002, 0.893) offset=(-0.0, -0.2, -0.5)%  rms 4.36 -> 3.73% after fit
+  Akaza        scale=(0.992, 1.013, 0.884) offset=(0.0, 0.0, -0.5)%  rms 4.55 -> 3.85% after fit
+  SDUnitychan  scale=(0.969, 0.928, 0.818) offset=(0.0, 0.7, -1.1)%  rms 6.43 -> 4.33% after fit
+
+Shape PCA, full difference (components = face style blendshapes):
+  PC1:  57.9% (cum  57.9%) max move 15.6% near middle/centre/front  coords: Yuji=+0.427 Jack=+0.477 Utc=-1.649 Misaki=+0.504 Yuko=+0.488 Marie=+0.455 Toko=+0.466 Akaza=+0.481 SDUnitychan=-1.649
+  PC2:  27.7% (cum  85.6%) max move 19.6% near lower/centre/front  coords: Yuji=+1.040 Jack=+1.132 Utc=-0.013 Misaki=-0.498 Yuko=-0.213 Marie=-0.468 Toko=-0.463 Akaza=-0.503 SDUnitychan=-0.013
+  PC3:   5.7% (cum  91.3%) max move 10.5% near middle/centre/mid-depth  coords: Yuji=-0.084 Jack=-0.047 Utc=+0.004 Misaki=-0.049 Yuko=+0.742 Marie=-0.254 Toko=-0.082 Akaza=-0.232 SDUnitychan=+0.004
+  PC4:   4.5% (cum  95.8%) max move 15.9% near middle/centre/front  coords: Yuji=-0.035 Jack=+0.014 Utc=-0.002 Misaki=-0.363 Yuko=+0.142 Marie=+0.304 Toko=-0.410 Akaza=+0.353 SDUnitychan=-0.002
+  PC5:   2.3% (cum  98.1%) max move 13.0% near middle/centre/front  coords: Yuji=+0.022 Jack=-0.010 Utc=+0.002 Misaki=+0.055 Yuko=-0.016 Marie=-0.384 Toko=-0.031 Akaza=+0.360 SDUnitychan=+0.002
+  PC6:   1.1% (cum  99.2%) max move 3.0% near middle/centre/front  coords: Yuji=+0.254 Jack=-0.241 Utc=-0.003 Misaki=-0.057 Yuko=+0.015 Marie=+0.008 Toko=+0.030 Akaza=-0.002 SDUnitychan=-0.003
+  PC7:   0.8% (cum 100.0%) max move 5.1% near middle/centre/front  coords: Yuji=-0.043 Jack=+0.035 Utc=-0.001 Misaki=-0.225 Yuko=+0.009 Marie=-0.023 Toko=+0.217 Akaza=+0.032 SDUnitychan=-0.001
+  -> 4 component(s) cover 95%
+
+Shape PCA after the scale/offset fit (blendshapes needed on top of DNA):
+  PC1:  57.3% (cum  57.3%) max move 13.5% near middle/centre/front  coords: Yuji=+0.169 Jack=+0.178 Utc=+1.237 Misaki=-0.630 Yuko=-0.432 Marie=-0.580 Toko=-0.578 Akaza=-0.601 SDUnitychan=+1.237
+  PC2:  22.3% (cum  79.6%) max move 14.7% near lower/centre/mid-depth  coords: Yuji=-0.785 Jack=-0.886 Utc=+0.347 Misaki=+0.221 Yuko=+0.099 Marie=+0.205 Toko=+0.231 Akaza=+0.222 SDUnitychan=+0.347
+  PC3:   8.0% (cum  87.6%) max move 10.4% near middle/centre/mid-depth  coords: Yuji=-0.058 Jack=-0.027 Utc=-0.014 Misaki=-0.031 Yuko=+0.721 Marie=-0.268 Toko=-0.064 Akaza=-0.247 SDUnitychan=-0.014
+  PC4:   6.4% (cum  94.0%) max move 15.6% near middle/centre/front  coords: Yuji=-0.037 Jack=+0.006 Utc=-0.003 Misaki=-0.360 Yuko=+0.172 Marie=+0.294 Toko=-0.410 Akaza=+0.341 SDUnitychan=-0.003
+  PC5:   3.4% (cum  97.4%) max move 12.9% near middle/centre/front  coords: Yuji=+0.019 Jack=-0.009 Utc=+0.002 Misaki=+0.056 Yuko=-0.017 Marie=-0.381 Toko=-0.031 Akaza=+0.361 SDUnitychan=+0.002
+  PC6:   1.4% (cum  98.8%) max move 2.7% near middle/centre/front  coords: Yuji=+0.244 Jack=-0.224 Utc=-0.005 Misaki=-0.060 Yuko=+0.012 Marie=+0.004 Toko=+0.035 Akaza=-0.001 SDUnitychan=-0.005
+  PC7:   1.2% (cum 100.0%) max move 5.1% near middle/centre/front  coords: Yuji=-0.047 Jack=+0.043 Utc=-0.003 Misaki=-0.223 Yuko=+0.009 Marie=-0.024 Toko=+0.215 Akaza=+0.032 SDUnitychan=-0.003
+  -> 5 component(s) cover 95%
+
+Expressions: 25 shared, not on every face: MTH_o, MTH_0
+  corrective size = |face's expression - base's expression| / |base's expression| (on base vertices)
+  BLW_ang                  base 55.5mm  Jack=77% Utc=122% Misaki=100% Yuko=101% Marie=145% Toko=101% Akaza=124% SDUnitychan=122%
+  BLW_rlx                  base 24.6mm  Jack=98% Utc=108% Misaki=135% Yuko=109% Marie=136% Toko=143% Akaza=124% SDUnitychan=108%
+  BLW_sad                  base 71.8mm  Jack=79% Utc=110% Misaki=136% Yuko=115% Marie=140% Toko=136% Akaza=128% SDUnitychan=110%
+  BLW_sml                  base 48.3mm  Jack=96% Utc=104% Misaki=97% Yuko=103% Marie=134% Toko=93% Akaza=126% SDUnitychan=104%
+  BLW_sup                  base 91.4mm  Jack=100% Utc=101% Misaki=100% Yuko=104% Marie=91% Toko=95% Akaza=94% SDUnitychan=101%
+  EYE_ang                  base 85.3mm  Jack=42% Utc=154% Misaki=103% Yuko=100% Marie=117% Toko=105% Akaza=119% SDUnitychan=154%
+  EYE_blk                  base 465.6mm  Jack=58% Utc=129% Misaki=107% Yuko=84% Marie=97% Toko=97% Akaza=119% SDUnitychan=129%
+  EYE_cnf                  base 64.2mm  Jack=56% Utc=181% Misaki=64% Yuko=82% Marie=166% Toko=60% Akaza=181% SDUnitychan=181%
+  EYE_dmg                  base 393.3mm  Jack=65% Utc=136% Misaki=126% Yuko=96% Marie=113% Toko=114% Akaza=130% SDUnitychan=136%
+  EYE_rlx                  base 45.3mm  Jack=91% Utc=157% Misaki=102% Yuko=139% Marie=203% Toko=101% Akaza=213% SDUnitychan=157%
+  EYE_sad                  base 104.6mm  Jack=84% Utc=125% Misaki=120% Yuko=90% Marie=145% Toko=122% Akaza=155% SDUnitychan=125%
+  EYE_sco                  base 113.4mm  Jack=56% Utc=159% Misaki=103% Yuko=141% Marie=169% Toko=95% Akaza=177% SDUnitychan=159%
+  EYE_sml                  base 408.0mm  Jack=67% Utc=129% Misaki=119% Yuko=97% Marie=103% Toko=108% Akaza=120% SDUnitychan=129%
+  EYE_sup                  base 114.2mm  Jack=46% Utc=98% Misaki=56% Yuko=74% Marie=57% Toko=53% Akaza=57% SDUnitychan=98%
+  MTH_a                    base 284.5mm  Jack=95% Utc=119% Misaki=126% Yuko=130% Marie=115% Toko=126% Akaza=115% SDUnitychan=119%
+  MTH_ang                  base 18.8mm  Jack=55% Utc=121% Misaki=143% Yuko=149% Marie=185% Toko=145% Akaza=185% SDUnitychan=121%
+  MTH_drop                 base 137.3mm  Jack=110% Utc=148% Misaki=151% Yuko=160% Marie=131% Toko=150% Akaza=131% SDUnitychan=148%
+  MTH_e                    base 68.5mm  Jack=111% Utc=147% Misaki=172% Yuko=183% Marie=153% Toko=171% Akaza=153% SDUnitychan=147%
+  MTH_i                    base 34.8mm  Jack=185% Utc=145% Misaki=128% Yuko=129% Marie=206% Toko=131% Akaza=206% SDUnitychan=145%
+  MTH_L                    base 186.7mm  Jack=82% Utc=187% Misaki=49% Yuko=87% Marie=190% Toko=49% Akaza=190% SDUnitychan=187%
+  MTH_R                    base 186.6mm  Jack=82% Utc=187% Misaki=49% Yuko=87% Marie=190% Toko=49% Akaza=190% SDUnitychan=187%
+  MTH_sml                  base 42.6mm  Jack=53% Utc=75% Misaki=102% Yuko=111% Marie=141% Toko=102% Akaza=141% SDUnitychan=75%
+  MTH_sml2                 base 285.6mm  Jack=87% Utc=119% Misaki=118% Yuko=120% Marie=118% Toko=117% Akaza=118% SDUnitychan=119%
+  MTH_str                  base 44.6mm  Jack=40% Utc=108% Misaki=111% Yuko=114% Marie=186% Toko=112% Akaza=186% SDUnitychan=108%
+  MTH_u                    base 128.5mm  Jack=81% Utc=97% Misaki=111% Yuko=112% Marie=109% Toko=111% Akaza=109% SDUnitychan=97%
+  average corrective: Jack=80% Utc=131% Misaki=109% Yuko=113% Marie=142% Toko=107% Akaza=144% SDUnitychan=131%
+
+Texture: UV layouts differ -> PCA over texture colours sampled at corresponding vertices
+  mean colour: Yuji=#B79B89 Jack=#C4A490 Utc=#EED2AF Misaki=#DCBF9D Yuko=#DFC2A0 Marie=#D4B99B Toko=#D5B897 Akaza=#7E584C SDUnitychan=#EFD2AF
+  PC1:  47.2% (cum  47.2%)  coords: Yuji=+5.932 Jack=+4.731 Utc=-10.478 Misaki=-2.947 Yuko=-3.688 Marie=-1.171 Toko=-0.654 Akaza=+18.813 SDUnitychan=-10.537
+  PC2:  19.6% (cum  66.9%)  coords: Yuji=+6.978 Jack=+3.444 Utc=+5.840 Misaki=-5.450 Yuko=-4.160 Marie=-7.000 Toko=-6.769 Akaza=+1.175 SDUnitychan=+5.943
+  PC3:  15.2% (cum  82.0%)  coords: Yuji=+4.161 Jack=+9.960 Utc=-3.875 Misaki=-0.168 Yuko=+0.932 Marie=+0.315 Toko=+0.481 Akaza=-7.945 SDUnitychan=-3.862
+  PC4:  10.4% (cum  92.5%)  coords: Yuji=+9.105 Jack=-6.950 Utc=-1.397 Misaki=+1.091 Yuko=+0.072 Marie=+0.434 Toko=+1.563 Akaza=-2.455 SDUnitychan=-1.463
+  PC5:   4.6% (cum  97.1%)  coords: Yuji=-0.050 Jack=-0.403 Utc=-0.717 Misaki=+2.302 Yuko=+5.848 Marie=-3.883 Toko=-2.857 Akaza=+0.480 SDUnitychan=-0.721
+  PC6:   1.8% (cum  98.9%)  coords: Yuji=-0.296 Jack=+0.302 Utc=+0.079 Misaki=+1.816 Yuko=-1.492 Marie=-3.372 Toko=+2.914 Akaza=-0.018 SDUnitychan=+0.066
+  PC7:   1.1% (cum 100.0%)  coords: Yuji=+0.065 Jack=+0.168 Utc=-0.046 Misaki=+2.865 Yuko=-1.646 Marie=+0.626 Toko=-1.911 Akaza=-0.037 SDUnitychan=-0.085
+  PC8:   0.0% (cum 100.0%)  coords: Yuji=+0.000 Jack=-0.001 Utc=-0.254 Misaki=+0.003 Yuko=-0.001 Marie=+0.001 Toko=-+0.000 Akaza=+0.000 SDUnitychan=+0.252
+  -> 5 component(s) cover 95%
+
+Group separation (can female and male share one face set?):
+  PC1: 8% of it is between groups; mixes the groups  group means: SD_Male=+0.452 SD_Female_Pilot=-0.129
+  PC2: 91% of it is between groups; splits the groups cleanly (a 'gender' parameter candidate)  group means: SD_Male=+1.086 SD_Female_Pilot=-0.310
+  PC3: 2% of it is between groups; mixes the groups  group means: SD_Male=-0.066 SD_Female_Pilot=+0.019
