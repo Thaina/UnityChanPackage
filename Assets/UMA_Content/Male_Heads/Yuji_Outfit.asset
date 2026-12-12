@@ -33,7 +33,7 @@ MonoBehaviour:
   suppressWardrobeSlots: []
   activeWardrobeSet: []
   MeshHideAssets:
-  - {fileID: 11400000, guid: 474da9e3b68a33348b504f9a02287f27, type: 2}
+  - {fileID: 11400000, guid: 7b403286442359244b6a7bfd5c145a9f, type: 2}
   MeshHideAssetCollections: []
   MeshModifiers: []
   OverrideDNA:

@@ -43,6 +43,7 @@ MonoBehaviour:
     bodyRenderer: yuji_body
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 4300000, guid: 951b6511432e8f24e807873a7ea899a5, type: 2}
+    ownOutfit: 0
   - model: Jack
     source: {fileID: 100160, guid: b0f6fed2f5acd73458822fb38a63aac1, type: 3}
     race: SD_Male
@@ -53,6 +54,7 @@ MonoBehaviour:
     bodyRenderer: jack_body
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 4300000, guid: d185ea63b3a7bc245aa640d3719ae4d2, type: 2}
+    ownOutfit: 0
   - model: Utc
     source: {fileID: 100244, guid: fa9a8f88311d9884698ea205e4b15297, type: 3}
     race: SD_Female_Pilot
@@ -63,6 +65,7 @@ MonoBehaviour:
     bodyRenderer: 
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 0}
+    ownOutfit: 0
   - model: Misaki
     source: {fileID: 100272, guid: 0ad9ae7f3d8792e4ab3bcb3f5d7175da, type: 3}
     race: SD_Female_Pilot
@@ -73,6 +76,7 @@ MonoBehaviour:
     bodyRenderer: 
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 0}
+    ownOutfit: 0
   - model: Yuko
     source: {fileID: 100212, guid: 2f1b1cd2ad75fdf4e8ce86a27e47c4b0, type: 3}
     race: SD_Female_Pilot
@@ -83,6 +87,7 @@ MonoBehaviour:
     bodyRenderer: 
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 0}
+    ownOutfit: 0
   - model: Marie
     source: {fileID: 100178, guid: 03d04e4d2097c6644b29d2135f7d53ac, type: 3}
     race: SD_Female_Pilot
@@ -93,6 +98,7 @@ MonoBehaviour:
     bodyRenderer: 
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 0}
+    ownOutfit: 0
   - model: Toko
     source: {fileID: 100218, guid: b3830182df19b9e419707c4a0cdcab46, type: 3}
     race: SD_Female_Pilot
@@ -103,6 +109,7 @@ MonoBehaviour:
     bodyRenderer: 
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 0}
+    ownOutfit: 0
   - model: Akaza
     source: {fileID: 100008, guid: 1c9c62df9735d4144a5601b2eeeb41d6, type: 3}
     race: SD_Female_Pilot
@@ -113,6 +120,7 @@ MonoBehaviour:
     bodyRenderer: 
     skinMaterial: {fileID: 0}
     skinUv: {fileID: 0}
+    ownOutfit: 0
   - model: SDUnitychan
     source: {fileID: 100264, guid: dd6ec75974b69a3409711f8110698bbb, type: 3}
     race: SD_Female_Pilot
@@ -122,7 +130,8 @@ MonoBehaviour:
     sceneName: SD_unitychan_humanoid
     bodyRenderer: 
     skinMaterial: {fileID: 2100000, guid: b87a4da61900d68429a41bed3ea42d16, type: 2}
-    skinUv: {fileID: 0}
+    skinUv: {fileID: 4300000, guid: ff99d794870f37a4ebf5d1e4bbd3b32f, type: 2}
+    ownOutfit: 1
   tintableFolder: Assets/Shaders/ToonTintable/Materials
   sharedTintable:
   - source: {fileID: 2100000, guid: f0dd3d20f834ba24187b2243edf18176, type: 2}

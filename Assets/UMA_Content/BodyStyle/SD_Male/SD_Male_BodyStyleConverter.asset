@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UMA_Core::UMA.DynamicDNAConverterController
   _dnaAsset: {fileID: 11400000, guid: aa2d840be10415a47a6c5c6546bc4a56, type: 2}
   _plugins:
-  - {fileID: 8822841349235380865}
+  - {fileID: 4184793136177455980}
   _overallModifiers:
     _adjustScale: 0
     _adjustHeight: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
     _boundsAdjust: {x: 0, y: 0, z: 0}
     _manualSetBounds: {x: 0, y: 0, z: 0}
   _displayValue: 
---- !u!114 &8822841349235380865
+--- !u!114 &4184793136177455980
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

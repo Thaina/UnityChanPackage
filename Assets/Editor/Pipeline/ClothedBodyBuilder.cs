@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UMA;
+using UMA.CharacterSystem;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,15 +16,16 @@ namespace UnityChan.Pipeline
         {
             public Vector3[] verts, normals;
             public Vector4[] tangents;
-            public int[] outfit = new int[0], skin = new int[0];
+            // skin: drawn by the race's skin. ownSkin: skin where the race has none (becomes a union slot, skin_union).
+            public int[] outfit = new int[0], skin = new int[0], ownSkin = new int[0];
             public List<(string name, int[] tris)> accessories = new List<(string, int[])>();
-            // Triangles of the race's skin slot this character has no skin on (under its sleeves): hidden while the outfit is worn.
-            public List<int> hiddenBase = new List<int>();
-            public int baseTriangles;
+            // Per base skin slot of the race: the triangles this character has no skin on (under its sleeves), hidden while the outfit is worn.
+            public List<(SlotDataAsset slot, List<int> hidden, int triangles)> hiddenBase = new List<(SlotDataAsset, List<int>, int)>();
         }
 
         // Vertices closer than Weld are one point (accessory islands). Radius: the union planner's same-surface distance (repack_plan).
-        const float Weld = 0.00005f, Radius = 0.008f;
+        const float Weld = 0.00005f;
+        internal const float Radius = 0.008f;
 
         public static string Build(CharacterCatalog.SharedBody body)
         {
@@ -105,24 +107,38 @@ namespace UnityChan.Pipeline
         // (morphed to this character by its body style, both skinned on the race skeleton) is the race's; the race's skin is
         // hidden where the character has no skin of its own.
         // An accessory is a separate piece skinned to a non-human bone the main part of the body does not use (Jack's necklace).
-        public static Cut CutOutfit(CharacterCatalog.Character cfg, SkinnedMeshRenderer bodySmr, CharacterCatalog.SharedBody body, HashSet<string> human, List<string> log)
+        // raceOnly: against the race base character's skin only, without the union slots (skin_union).
+        public static Cut CutOutfit(CharacterCatalog.Character cfg, SkinnedMeshRenderer bodySmr, CharacterCatalog.SharedBody body, HashSet<string> human, List<string> log, bool raceOnly = false)
         {
             var cut = new Cut();
             Bake(bodySmr, out cut.verts, out cut.normals, out cut.tangents);
             Mesh m = bodySmr.sharedMesh;
             int[] tris = m.triangles;
             var tpose = AssetDatabase.LoadAssetAtPath<UmaTPose>(body.folder + "/" + body.race + "_TPose.asset");
-            var baseSlot = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(body.folder + "/" + body.race + "_Skin_Slot.asset");
+            var raceData = AssetDatabase.LoadAssetAtPath<RaceData>(body.folder + "/" + body.race + ".asset");
+            List<SlotDataAsset> baseSlots = raceData != null ? BodyStyleBuilder.BaseSkinSlots(raceData) : new List<SlotDataAsset>();
+            if (raceOnly) baseSlots = baseSlots.Where(s => !IsUnion(s, body.race)).ToList();
             bool[] skinV = BodyStyleBuilder.SkinVertices(cfg, log);
-            if (tpose == null || baseSlot == null || skinV == null || skinV.Length != m.vertexCount)
+            if (tpose == null || baseSlots.Count == 0 || skinV == null || skinV.Length != m.vertexCount)
             {
-                log.Add($"ERROR: outfit cut needs the race T-pose, {body.race}_Skin_Slot and a skin classification of {bodySmr.name}; the whole body is kept as outfit");
+                log.Add($"ERROR: outfit cut needs the race T-pose, the race's BaseSkin slots and a skin classification of {bodySmr.name}; the whole body is kept as outfit");
                 cut.outfit = tris;
                 return cut;
             }
             Vector3[] own = BodyStyleBuilder.BakeOnRace(bodySmr, tpose, human);
-            Vector3[] basePos = BodyStyleBuilder.Morphed(baseSlot, body.race, cfg.model, log);
-            int[] baseTris = baseSlot.meshData.submeshes[0].GetBaseTriangles();
+            // All base skin slots as one surface.
+            var basePosList = new List<Vector3>();
+            var baseTrisList = new List<int>();
+            var slotRange = new List<(SlotDataAsset slot, int firstTri, int count)>();
+            foreach (SlotDataAsset s in baseSlots)
+            {
+                int[] st = s.meshData.submeshes[0].GetBaseTriangles();
+                slotRange.Add((s, baseTrisList.Count / 3, st.Length / 3));
+                baseTrisList.AddRange(st.Select(i => i + basePosList.Count));
+                basePosList.AddRange(BodyStyleBuilder.Morphed(s, body.race, cfg.model, log));
+            }
+            Vector3[] basePos = basePosList.ToArray();
+            int[] baseTris = baseTrisList.ToArray();
             var baseSurf = new BodyStyleBuilder.Surface(basePos, baseTris);
             var ownSurf = new BodyStyleBuilder.Surface(own, BodyStyleBuilder.AllSkinTriangles(tris, skinV));
             bool OnBase(int v) => baseSurf.Closest(own[v], Radius, Vector3.zero, out _, out _);
@@ -130,26 +146,193 @@ namespace UnityChan.Pipeline
 
             var outfit = new List<int>();
             var skin = new List<int>();
-            int ownSkinKept = 0;
+            var ownSkin = new List<int>();
             for (int t = 0; t < tris.Length; t += 3)
             {
                 int a = tris[t], b = tris[t + 1], c = tris[t + 2];
                 bool allSkin = skinV[a] && skinV[b] && skinV[c];
                 bool race = allSkin && OnBase(a) && OnBase(b) && OnBase(c);
-                (race ? skin : outfit).AddRange(new[] { a, b, c });
-                if (allSkin && !race) ownSkinKept++;
+                (race ? skin : allSkin ? ownSkin : outfit).AddRange(new[] { a, b, c });
             }
             cut.skin = skin.ToArray();
-            cut.baseTriangles = baseTris.Length / 3;
-            for (int i = 0; i < cut.baseTriangles; i++)
-                if (!(OnOwn(basePos[baseTris[i * 3]]) && OnOwn(basePos[baseTris[i * 3 + 1]]) && OnOwn(basePos[baseTris[i * 3 + 2]]))) cut.hiddenBase.Add(i);
-            cut.accessories = SplitAccessories(cut.verts, m.boneWeights, bodySmr.bones, human, outfit);
+            cut.ownSkin = ownSkin.ToArray();
+            foreach (var (slot, first, count) in slotRange)
+            {
+                var hidden = new List<int>();
+                for (int i = 0; i < count; i++)
+                {
+                    int t = (first + i) * 3;
+                    if (!(OnOwn(basePos[baseTris[t]]) && OnOwn(basePos[baseTris[t + 1]]) && OnOwn(basePos[baseTris[t + 2]]))) hidden.Add(i);
+                }
+                cut.hiddenBase.Add((slot, hidden, count));
+            }
+            cut.accessories = SplitAccessories(cut.verts, m.boneWeights, bodySmr.bones, human, outfit, tris, skinV);
             cut.outfit = outfit.ToArray();
             log.Add($"outfit cut: {skin.Count / 3} skin triangles drawn by the {body.race} skin, {outfit.Count / 3} kept as outfit" +
-                (ownSkinKept > 0 ? $" (WARNING: {ownSkinKept} of them skin off the race's skin by more than {Radius * 1000:0}mm)" : "") +
-                $", {cut.hiddenBase.Count}/{cut.baseTriangles} race skin triangles hidden under it" +
+                (ownSkin.Count > 0 ? $", {ownSkin.Count / 3} skin off the race's skin by more than {Radius * 1000:0}mm" : "") +
+                ", race skin hidden under it: " + string.Join(", ", cut.hiddenBase.Select(h => $"{h.slot.slotName} {h.hidden.Count}/{h.triangles}")) +
                 (cut.accessories.Count > 0 ? ", accessories: " + string.Join(", ", cut.accessories.Select(x => $"{x.name} ({x.tris.Length / 3})")) : ""));
             return cut;
+        }
+
+        public const string UnionInfix = "_SkinUnion_";
+        public static bool IsUnion(SlotDataAsset s, string race) => s != null && s.slotName.StartsWith(race + UnionInfix);
+        const int PlainSkinTolerance = 8;   // summed RGB (0-255) difference of a plainly painted texel
+
+        // The race skin is the union of every character's skin (union planner): skin of an own-outfit character that the race's
+        // base character does not have becomes a BaseSkin slot <race>_SkinUnion_<model>, built on the race skeleton, drawn by
+        // the race's skin material at its plainest lit skin texel. The base character's dress hides it (its wearers have cloth there).
+        public static string BuildUnion(string raceName)
+        {
+            var log = new List<string>();
+            try { return BuildUnion(raceName, log); }
+            catch (System.Exception e) { log.Add($"EXCEPTION: {e.GetType().Name}: {e.Message}\n{e.StackTrace}"); return string.Join("\n", log); }
+        }
+
+        static string BuildUnion(string raceName, List<string> log)
+        {
+            var cat = CharacterCatalog.Instance;
+            CharacterCatalog.SharedBody body = cat.Bodies.FirstOrDefault(b => b.race == raceName);
+            if (body == null) return "ERROR: no shared body with race " + raceName;
+            RaceData race = AssetDatabase.LoadAssetAtPath<RaceData>(body.folder + "/" + raceName + ".asset");
+            var tpose = AssetDatabase.LoadAssetAtPath<UmaTPose>(body.folder + "/" + raceName + "_TPose.asset");
+            if (race == null || tpose == null || !(race.baseRaceRecipe is UMATextRecipe text)) return "ERROR: race, T-pose or base recipe missing in " + body.folder;
+
+            var recipe = new UMAData.UMARecipe();
+            text.Load(recipe, race);
+            recipe.SetRace(race);
+            var raceSlots = recipe.slotDataList.Where(s => s != null && s.asset != null && s.asset.slotGroup == HeadTintMaskBuilder.BaseSkinGroup && !IsUnion(s.asset, raceName)).ToList();
+            if (raceSlots.Count == 0) return "ERROR: no BaseSkin slot in the base recipe of " + raceName;
+            OverlayDataAsset overlay = raceSlots[0].GetOverlay(0)?.asset;
+            Texture texture = overlay?.material?.material?.mainTexture;
+            if (texture == null) return "ERROR: no skin texture on the race's skin overlay";
+            Vector2 plain = PlainSkinUv(texture, raceSlots.Select(s => s.asset).ToList(), log);
+
+            var made = new List<SlotDataAsset>();
+            foreach (CharacterCatalog.Character c in cat.characters.Where(c => c.race == raceName && cat.OwnOutfit(c)))
+            {
+                var importer = AssetImporter.GetAtPath(c.SourcePath) as ModelImporter;
+                if (importer == null) { log.Add("WARNING: cannot load " + c.SourcePath); continue; }
+                HumanDescription hd = importer.humanDescription;
+                GameObject rig = ModelRaceBuilder.RigCopy(c.source, hd, out Transform global, out _);
+                if (rig == null) { log.Add("WARNING: no skeleton root under " + c.SourcePath); continue; }
+                try
+                {
+                    SkinnedMeshRenderer smr = BodyRenderer(rig);
+                    if (smr == null) { log.Add("WARNING: no *_body mesh in " + c.SourcePath); continue; }
+                    var human = new HashSet<string>(hd.human.Where(h => h.humanName != "Jaw").Select(h => h.boneName));
+                    Cut cut = CutOutfit(c, smr, body, human, log, raceOnly: true);
+                    if (cut.ownSkin.Length == 0) { log.Add($"  {c.model}: no skin beyond the race's"); continue; }
+
+                    System.Action restore = BodyStyleBuilder.PoseOnRace(rig.transform, tpose, human);
+                    try
+                    {
+                        Bake(smr, out Vector3[] verts, out Vector3[] normals, out Vector4[] tangents);
+                        Transform[] bones = smr.bones;
+                        BoneWeight[] weights = ToHumanBones(smr.sharedMesh.boneWeights, bones, human, new List<string>());
+                        Matrix4x4[] bind = bones.Select(b => b.worldToLocalMatrix * smr.transform.localToWorldMatrix).ToArray();
+                        string name = raceName + UnionInfix + c.model;
+                        Mesh mesh = ModelRaceBuilder.Compact(smr.sharedMesh, verts, normals, tangents, weights, cut.ownSkin, name + "_Mesh", bind);
+                        mesh.uv = Enumerable.Repeat(plain, mesh.vertexCount).ToArray();
+                        SlotSpace.ToRootSpace(mesh, global.worldToLocalMatrix * smr.transform.localToWorldMatrix);
+                        SlotDataAsset slot = SaveSlot(rig, global, mesh, bones, body.folder, name, HeadTintMaskBuilder.BaseSkinGroup);
+                        made.Add(slot);
+                        log.Add($"  {c.model}: {cut.ownSkin.Length / 3} skin triangles beyond the race's -> slot {slot.name}");
+                        Object.DestroyImmediate(mesh);
+                    }
+                    finally { restore(); }
+                }
+                finally { Object.DestroyImmediate(rig); }
+            }
+
+            // Base recipe: the race's own skin slots, then the union slots of this build; earlier union slots are deleted.
+            var slots = raceSlots.ToList();
+            foreach (SlotDataAsset s in made) { var sd = new SlotData(s); sd.AddOverlay(new OverlayData(overlay)); slots.Add(sd); }
+            recipe.slotDataList = slots.ToArray();
+            text.Save(recipe);
+            EditorUtility.SetDirty(text);
+            UMAAssetIndexer indexer = UMAAssetIndexer.Instance;
+            var keep = new HashSet<string>(made.Select(AssetDatabase.GetAssetPath));
+            foreach (string guid in AssetDatabase.FindAssets("t:SlotDataAsset " + raceName + UnionInfix, new[] { body.folder }))
+            {
+                string p = AssetDatabase.GUIDToAssetPath(guid);
+                var old = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(p);
+                if (old == null || keep.Contains(p) || !IsUnion(old, raceName)) continue;
+                if (indexer.HasAsset<SlotDataAsset>(old.slotName)) indexer.RemoveAsset(typeof(SlotDataAsset), old.slotName);
+                log.Add("removed earlier union slot " + old.name);
+                AssetDatabase.DeleteAsset(p);
+            }
+
+            // The base character's dress: its wearers have the base character's skin, cloth over every union slot.
+            var dress = string.IsNullOrEmpty(body.dressRecipe) ? null : AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(body.folder + "/" + body.dressRecipe + ".asset");
+            var hides = new List<MeshHideAsset>();
+            foreach (SlotDataAsset s in made)
+            {
+                if (dress == null) break;
+                var hide = ScriptableObject.CreateInstance<MeshHideAsset>();
+                hide.name = body.dressRecipe + "_Hide_" + s.slotName;
+                hide.asset = s;
+                hide.Initialize();
+                int n = s.meshData.submeshes[0].GetBaseTriangles().Length / 3;
+                var bits = new System.Collections.BitArray(n, true);
+                hide.SaveSelection(bits);
+                hides.Add(AssetUtil.Save(hide, body.folder, hide.name + ".asset"));
+            }
+            if (dress != null)
+            {
+                foreach (var old in (dress.MeshHideAssets ?? new List<MeshHideAsset>()).Where(h => h != null && !hides.Any(x => x.name == h.name)))
+                {
+                    string p = AssetDatabase.GetAssetPath(old);
+                    if (indexer.HasAsset<MeshHideAsset>(old.name)) indexer.RemoveAsset(typeof(MeshHideAsset), old.name);
+                    if (!string.IsNullOrEmpty(p)) AssetDatabase.DeleteAsset(p);
+                }
+                dress.MeshHideAssets = hides;
+                EditorUtility.SetDirty(dress);
+                log.Add($"{dress.name} hides {hides.Count} union slot(s)");
+            }
+
+            AssetDatabase.SaveAssets();
+            foreach (var s in made) indexer.EvilAddAsset(typeof(SlotDataAsset), s);
+            foreach (var h in hides) indexer.EvilAddAsset(typeof(MeshHideAsset), h);
+            indexer.ForceSave();
+            AssetDatabase.SaveAssets();
+            log.Add($"race {raceName}: {raceSlots.Count} own skin slot(s) + {made.Count} union slot(s); next: body_style_build, model_build");
+            return string.Join("\n", log);
+        }
+
+        // The centre of the largest plainly painted spot of the race skin on its texture: lit skin without shading or detail.
+        static Vector2 PlainSkinUv(Texture texture, List<SlotDataAsset> slots, List<string> log)
+        {
+            Color32[] px = TextureSampling.ReadPixels(texture, out int w, out int h);
+            bool[] mask = TextureSampling.Rasterize(slots.Select(s => (s.meshData.uv, s.meshData.submeshes[0].GetBaseTriangles())).ToList(), w, h);
+            int best = 0, bi = -1;
+            for (int y = 0; y < h; y += 4)
+                for (int x = 0; x < w; x += 4)
+                {
+                    int i = y * w + x;
+                    if (!mask[i]) continue;
+                    Color32 c = px[i];
+                    int r = 1;
+                    for (; r < Mathf.Min(w, h) / 2; r++)
+                    {
+                        bool ok = true;
+                        for (int a = 0; a < 16 && ok; a++)
+                        {
+                            int xx = x + (int)(r * Mathf.Cos(a * Mathf.PI / 8)), yy = y + (int)(r * Mathf.Sin(a * Mathf.PI / 8));
+                            if (xx < 0 || yy < 0 || xx >= w || yy >= h) { ok = false; break; }
+                            int j = yy * w + xx;
+                            Color32 d = px[j];
+                            ok = mask[j] && Mathf.Abs(d.r - c.r) + Mathf.Abs(d.g - c.g) + Mathf.Abs(d.b - c.b) <= PlainSkinTolerance;
+                        }
+                        if (!ok) break;
+                    }
+                    if (r > best) { best = r; bi = i; }
+                }
+            if (bi < 0) { log.Add("WARNING: no plain skin on " + texture.name); return Vector2.zero; }
+            Color32 col = px[bi];
+            var uv = new Vector2((bi % w + 0.5f) / w, (bi / w + 0.5f) / h);
+            log.Add($"plain skin of {texture.name}: uv ({uv.x:0.000},{uv.y:0.000}), radius {best}px, #{col.r:X2}{col.g:X2}{col.b:X2}");
+            return uv;
         }
 
         // Mesh with the original body's UVs and only the given triangles: where the skin colour is measured on its texture.
@@ -217,9 +400,11 @@ namespace UnityChan.Pipeline
             return result;
         }
 
-        // Pieces of the outfit (position-welded islands other than the largest) skinned to a non-human bone the largest
-        // island does not use. Removed from outfit; pieces on the same bones form one accessory named after the bone.
-        static List<(string, int[])> SplitAccessories(Vector3[] verts, BoneWeight[] weights, Transform[] bones, HashSet<string> human, List<int> outfit)
+        // Pieces of the body (position-welded islands of the whole mesh, other than the one with the most outfit) that have no
+        // skin and are skinned to a non-human bone the main piece does not use: worn on the body, not part of it (Jack's necklace;
+        // not SD Unity-chan's stockings, which hold her thigh skin, on the J_L_knee helpers). Removed from outfit; pieces on the
+        // same bones form one accessory named after the bone.
+        static List<(string, int[])> SplitAccessories(Vector3[] verts, BoneWeight[] weights, Transform[] bones, HashSet<string> human, List<int> outfit, int[] allTris, bool[] skinV)
         {
             var parent = Enumerable.Range(0, verts.Length).ToArray();
             int Find(int i) { while (parent[i] != i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
@@ -229,7 +414,9 @@ namespace UnityChan.Pipeline
                 var k = Vector3Int.RoundToInt(verts[i] / Weld);
                 if (byPos.TryGetValue(k, out int o)) parent[Find(i)] = Find(o); else byPos[k] = i;
             }
-            for (int t = 0; t < outfit.Count; t += 3) { parent[Find(outfit[t])] = Find(outfit[t + 1]); parent[Find(outfit[t + 1])] = Find(outfit[t + 2]); }
+            for (int t = 0; t < allTris.Length; t += 3) { parent[Find(allTris[t])] = Find(allTris[t + 1]); parent[Find(allTris[t + 1])] = Find(allTris[t + 2]); }
+            var withSkin = new HashSet<int>();
+            for (int v = 0; v < verts.Length; v++) if (skinV[v]) withSkin.Add(Find(v));
             var islands = Enumerable.Range(0, outfit.Count / 3).GroupBy(t => Find(outfit[t * 3])).OrderByDescending(g => g.Count()).ToList();
             if (islands.Count < 2) return new List<(string, int[])>();
 
@@ -253,7 +440,7 @@ namespace UnityChan.Pipeline
             foreach (var island in islands.Skip(1))
             {
                 var own = BonesOf(island).Where(b => !human.Contains(b) && !main.Contains(b)).OrderBy(b => b).ToList();
-                if (own.Count == 0) continue;
+                if (own.Count == 0 || withSkin.Contains(island.Key)) continue;
                 string name = own[0].StartsWith("J_") ? own[0].Substring(2) : own[0];
                 if (!pieces.TryGetValue(name, out var list)) pieces[name] = list = new List<int>();
                 foreach (int t in island) { removed.Add(t); list.AddRange(new[] { outfit[t * 3], outfit[t * 3 + 1], outfit[t * 3 + 2] }); }

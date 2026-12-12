@@ -24,21 +24,23 @@ Unity 7000.0.0a16, URP, UMA 3.1.7, UniVRM (VRM10).
 | female `body` | `Utc_sum_humanoid.fbx` | `SD_Female_Pilot` | `UMA_Content/Pilot_Summer` | submesh split (`outfitPerCharacter=0`), dress recipe `Utc_Summer_Dress` |
 | `maleBody` | `Jack.FBX` | `SD_Male` | `UMA_Content/Male_Body` | clothed body (`outfitPerCharacter=1`) |
 
-Characters (all `head=1`): female Utc, Misaki, Yuko, Marie, Toko, Akaza, SDUnitychan → `Female_Heads`; male Yuji, Jack → `Male_Heads`.
+Characters (all `head=1`): female Utc, Misaki, Yuko, Marie, Toko, Akaza, SDUnitychan (`ownOutfit`) → `Female_Heads`; male Yuji, Jack → `Male_Heads`.
 Shared tintable materials: `SB_Skin→TT_Skin`, `SB_Clothes→TT_Clothes`.
 
 ## 3. Build flow (`sd` CLI in `Assets/Editor/SDPipelineCliCommands.cs`)
 
-Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_build --model X` → respawn → `tint_match`. Race builders reset the base recipe, so every later step must be re-run after them.
+Order: `pilot_build` / `body_build` → `skin_union --race R` → `body_style_build --race R` → `model_build --model X` → respawn → `tint_match`. Race builders reset the base recipe, so every later step must be re-run after them.
 
 1. **Analysis (read-only, no builder consumes them):** `analyze`, `profile_mesh`, `classify_garment`, `extract_slots` (writes `ExtractedSlots/`, unused), `compare_bodies`, `body_union`, `repack_plan`, `face_analyze`.
 2. **Races:**
    - `pilot_build` → `PilotBuilder.Build`: Utc summer body; submesh 2 = skin → `SD_Skin_arms/legs/neck` (BaseSkin), submeshes 0,1 → `Utc_Summer_Dress` (Outfit, wardrobe Chest). Own race code (not `SaveRace`). wardrobeSlots `{None, Chest}`.
    - `body_build` → `ClothedBodyBuilder.Build`: Jack body; skin = Jack's skin by the union rules (`BodyStyleBuilder.SkinVertices` = `BodySkinUnion.Analyze`, all-skin triangles) → `SD_Male_Skin` (BaseSkin). Weights moved to human bones (`ToHumanBones`).
+   - `skin_union --race R` → `ClothedBodyBuilder.BuildUnion`: skin an own-outfit character has beyond the race's own slots (`CutOutfit raceOnly`) → BaseSkin slot `<race>_SkinUnion_<model>`, built at the race rest pose (`PoseOnRace`), weights on human bones, race skin overlay, every UV at the plainest lit skin texel of the race texture (`PlainSkinUv`). The base character's dress (`body.dressRecipe`) hides each union slot fully (`<dress>_Hide_<slot>`).
    - `body_style_build --race R` → `BodyStyleBuilder.Build`: body DNA (§5).
 3. **Characters:** `model_build --model X` → `ModelRaceBuilder.BuildHead`: Face/Eye/Hair/Accessory slots + recipes; bones resting differently from the race get `<prefix>_` names.
-   - Male only: `ClothedBodyBuilder.CutOutfit` (§4) → `<prefix>_Outfit` slot (own texture), accessories, `MeshHideAsset <prefix>_Outfit_HideSkin` on the base skin, `<prefix>_SkinUV` mesh.
-   - Female: character body meshes are **skipped** (`PartRole` returns null for "body"): every female wears `Utc_Summer_Dress`.
+   - Own outfit (`CharacterCatalog.OwnOutfit`: every character on a clothed shared body, plus characters with `Character.ownOutfit`): `ClothedBodyBuilder.CutOutfit` (§4) against **all** BaseSkin slots of the race → `<prefix>_Outfit` (one slot per source submesh/material; skin beyond the race stays in it with a WARNING to run `skin_union`), accessories, one `MeshHideAsset <prefix>_Outfit_Hide_<baseSlot>` per base skin slot, `<prefix>_SkinUV` mesh. Outfit/accessory slots of an earlier build that are not made again are deleted and unindexed.
+   - Accessory = a separate piece (position-welded island of the whole body) with **no skin**, skinned to a non-human bone the main piece does not use (e.g. Jack's Necklace and wrist band, SD Unity-chan's acce_00; SD Unity-chan's stockings are not, they hold thigh skin).
+   - Other female characters' body meshes are **skipped** (`PartRole` returns null for "body"): they wear `Utc_Summer_Dress`.
    - Builders keep tint conversion: `ModelRaceBuilder.Overlay` leaves an existing `UMAMat_*` on its tintable twin.
 4. **Spawn:** `model_spawn --model X [--style true]` → avatar `UMA_X` + `OriginalTintMatcher.Match` + `SpringBoneStep.Attach` (+ `FaceStyleCorrectives` with style).
 5. **Springs:** `spring_extract --model X` (needs original + UMA avatar in scene) → `spring_split` → registry; rebuild/respawn so collider helper bones exist.
@@ -48,12 +50,15 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 ## 4. Skin vs outfit (union rules)
 
-- **Skin test** (`BodySkinUnion.Analyze`, per vertex): a vertex with a "skin" material is skin; otherwise texture: most common hand colour within RGB 0.12 → UV-island majority → **palette** (every colour on the hand's skin islands, lit + shade, within 0.12) → UV-island majority again.
-- **Cut** (`ClothedBodyBuilder.CutOutfit`, radius **8 mm**), on the race skeleton with the race skin morphed by the character's body DNA:
+- **Skin test** (`BodySkinUnion.Analyze`, per vertex): a vertex of any triangle with a "skin" material is skin; otherwise texture: most common hand colour within RGB 0.12 → UV-island majority → **palette** (every colour on the hand's skin islands, lit + shade, within 0.12) → UV-island majority again.
+  - Materials come from the **original** in the scene (`ModelRaceBuilder.MaterialMap`, scene object over prefabs): prefabs may use a variant material (e.g. SD Unity-chan's single-material 3D-as-2D one).
+- **Cut** (`ClothedBodyBuilder.CutOutfit`, radius **8 mm**, `Radius`), on the race skeleton with the race skin morphed by the character's body DNA:
   - skin = all 3 corners skin and within 8 mm of the race skin → drawn by the race;
+  - own skin = all corners skin but off the race skin → belongs in the race union (`skin_union`);
   - outfit = the rest.
-- **Hide:** base triangles not within 8 mm of the character's own skin.
-- The female race skin is still `PilotBuilder`'s submesh 2; the cut is used by the male race.
+- **Hide:** per base slot, base triangles not within 8 mm of the character's own skin.
+- The female race skin itself is `PilotBuilder`'s submesh 2; characters are cut against it like on the male race.
+- Union slots draw with the race skin material (tint mask R = 1) and carry no painted detail (one plain texel, toon lighting only).
 - `body_union` / `repack_plan` (`RepackPlanner`) report the same rules as a dry run (visible/hidden counts).
 
 ## 5. Body shape
@@ -61,9 +66,9 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 - **Body DNA** (`BodyStyleBuilder`, `body_style_build`): every other character's skin (baked on the race skeleton) → per base-skin vertex closest own-skin point (30 mm, facing normals; harmonic fill elsewhere) → PCA → `BodyStyleN_pos/_neg` blendshapes on the BaseSkin slots, DNA `BodyStyle` + `<race>_BodyStyleConverter`, presets in `UMA_Content/BodyStyle/<race>/<race>_BodyStyleSet.asset`; `model_spawn` preloads the preset (`keepPredefinedDNA`). A race whose characters all match the base gets no body style (any earlier one is removed). SD_Male has one; SD_Female_Pilot has none (every girl's skin is Utc's).
 - Correspondence rules:
   - own body baked with human bones **and the frame above them** at the race rest (`PoseOnRace`; models rotate different root bones);
-  - a base vertex follows the character only if its closest point on the **whole** body is skin (else it is under cloth and filled from neighbours);
+  - a base vertex follows the character only where the character shows it (on a base triangle with all corners within 8 mm of its own skin, the cut's hide rule) and its closest point on the **whole** body is skin (else filled from neighbours);
   - a point within 0.5 mm is accepted whatever the normals (finger tips);
-  - a body within **1 mm** (`SameShape`) of the base everywhere is the base shape.
+  - a body within **2 mm** (`SameShape`) of the base everywhere is the base shape (above seam noise, below the smallest real difference).
 - `PilotBuilder.PoseRig` (used by `RigCopy`) applies the importer's stored skeleton to human bones and the frame above them only; helper bones below them keep the FBX rest the mesh is bound to (some models store helper bones under a different parent, e.g. Marie/Toko's `J_L_knee`, and applying them moves the mesh).
 - `compare_bodies` measures mean shape distance and overlap between two bodies (bind pose).
 
@@ -78,7 +83,7 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 - Shader (`URP/UniversalToonInput.hlsl` `ApplyToonTint`): `skin = mask.R*_SkinWeight`, `hair = mask.G*_HairWeight*(1-skin)`; `tint = lerp(cloth, _SkinTint/_SkinReference, skin)` then `lerp(tint, _HairTint/_HairReference, hair)`; `albedo*tint` (also shade maps). `_HeadDetail` materials use `headDetailColor` as the "cloth" colour.
 - `ToonTintAvatar` (runtime): per-submesh MaterialPropertyBlock with skin/hair/cloth colours; re-applied after every UMA build.
 - Masks (`HeadTintMaskBuilder.ApplyToAvatar`): for textures drawn by Face/Hair/BaseSkin slots; R = 1 on BaseSkin UVs (skin by the union rules, shading included), face UV ∩ colour near the median skin; G = hair UV ∩ hue near hair; eyes excluded; dilated 3 px. Shared female materials keep `TintMask_Body`.
-  - Outfit-only textures get no mask by design: skin must come from the race (§1).
+  - Outfit-only textures get no colour-based mask by design: skin must come from the race (§1); skin a character has beyond the race goes into the race (`skin_union`), not into an outfit mask.
 - `OriginalTintMatcher.Match`: skin colour from `<prefix>_SkinUV` / original body; sets every masked material's `_SkinReference` to it so default = painted look.
 
 ## 8. Spring bones
@@ -87,8 +92,7 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 ## 9. Known issues / risks
 
-- Skin a character has more than 8 mm off the race skin stays in its outfit (own texture, untintable).
-- Females: only the Utc summer body/dress is built; other girls' outfits and the winter bodies are not imported.
+- Females: the Utc summer dress is the only shared outfit; the winter bodies are not imported. Another shared dress would need its own hides of the union slots (`BuildUnion` adds them only to `body.dressRecipe`).
 - `tint_convert` regenerates the avatar (drops the style-face wardrobe) and `ApplyToAvatar` regenerates face masks over re-baked style-face masks.
 - `ToHumanBones` weights on male base skin vs original weights on outfit → possible seam differences (not verified).
 - Re-running `pilot_build` resets race wardrobeSlots to `{None, Chest}` until `model_build`.
@@ -99,9 +103,9 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 - Utc/Misaki/Yuko: identical `_body_summer` / `_body_winter` meshes and `body_sum` / `body_win` textures.
 - Marie/Toko: own mesh assets, same surface and the **same** texture files.
 - Akaza: same surface; `akaza_bodyS/W` differ only in painted skin, clothes identical → shared outfits + skin tint (`akaza_bodyS/W` only give `OriginalTintMatcher` her skin colour).
-- SD Unity-chan (humanoid): own outfit and atlas `utc_all2`; her skin lies on Utc's surface (within 8 mm almost everywhere).
+- SD Unity-chan (humanoid): own outfit and atlas `utc_all2` (`def_mat` cloth + `skin_mat` skin); her body surface matches Utc's, but her bare shoulders/upper arms/thigh tops are where Utc is clothed → race skin union, hidden under the other girls' dresses.
 - Winter and summer bodies of one girl have the same skin surface; by the union rules the winter dress, Marie, Toko, Misaki and Yuko add no skin beyond Utc summer.
-- Jack/Yuji: Yuji's skin lies on Jack's surface (within 8 mm almost everywhere), but their body shapes differ by a few mm.
+- Jack/Yuji: Yuji's skin matches Jack's except a small union part; their shapes differ (male body DNA).
 
 ## 11. Working notes
 

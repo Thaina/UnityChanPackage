@@ -229,9 +229,11 @@ namespace UnityChan.Pipeline
             result.info.handSamples = handColors.Count;
             result.info.learnedColor = learnedOk ? "#" + ColorUtility.ToHtmlStringRGB(learned) : "none";
 
+            // A vertex of any skin-material triangle is skin (SD Unity-chan's skin_mat shares its border vertices with the cloth).
             var truth = new bool[n];
             if (hasTruth)
-                for (int v = 0; v < n; v++) truth[v] = sub[v] >= 0 && skinMaterial[sub[v]];
+                for (int s = 0; s < mesh.subMeshCount; s++)
+                    if (skinMaterial[s]) foreach (int idx in mesh.GetTriangles(s)) truth[idx] = true;
 
             if (hasTruth && learnedOk)
             {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UMA;
@@ -365,6 +365,7 @@ namespace UnityChan.Pipeline
             if (src == null || importer == null) return "ERROR: cannot load " + cfg.SourcePath;
             HumanDescription hd = importer.humanDescription;
             var matMap = MaterialMap(cfg);
+            bool ownOutfit = CharacterCatalog.Instance.OwnOutfit(cfg);
 
             GameObject rig = RigCopy(src, hd, out Transform global, out Transform reference);
             if (rig == null) return "ERROR: no skeleton root under the model";
@@ -383,7 +384,7 @@ namespace UnityChan.Pipeline
                 // Jaw is left out on purpose: some files map it to a hair bone (Akaza: J_L_HairFront_00) and the race has no jaw.
                 var humanNames = new HashSet<string>(hd.human.Where(h => h.humanName != "Jaw").Select(h => h.boneName));
                 var headBones = new HashSet<Transform>(rig.GetComponentsInChildren<SkinnedMeshRenderer>(true)
-                    .Where(s => s.sharedMesh != null && (PartRole(s.name) != null || body.outfitPerCharacter)).SelectMany(s => s.bones).Where(b => b != null));
+                    .Where(s => s.sharedMesh != null && (PartRole(s.name) != null || ownOutfit)).SelectMany(s => s.bones).Where(b => b != null));
                 var toRename = new HashSet<Transform>();
                 foreach (Transform t in headBones)
                 {
@@ -440,7 +441,7 @@ namespace UnityChan.Pipeline
                     }
                 }
 
-                if (body.outfitPerCharacter)
+                if (ownOutfit)
                 {
                     SkinnedMeshRenderer bodySmr = rig.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(s => s.sharedMesh != null && Role(s.name) == "Body");
                     if (bodySmr == null) log.Add("WARNING: no *_body mesh, no outfit built");
@@ -452,30 +453,70 @@ namespace UnityChan.Pipeline
                         Transform[] bones = bodySmr.bones;
                         Matrix4x4[] bind = bones.Select(b => b.worldToLocalMatrix * bodySmr.transform.localToWorldMatrix).ToArray();
                         Matrix4x4 toRoot = global.worldToLocalMatrix * bodySmr.transform.localToWorldMatrix;
+                        // Submesh of every triangle: a part keeps the original's material per submesh (SD Unity-chan: cloth and skin).
+                        var subOf = new int[srcMesh.triangles.Length / 3];
+                        var subKey = new Dictionary<(int, int, int), int>();
+                        for (int s = 0; s < srcMesh.subMeshCount; s++)
+                        {
+                            int[] st = srcMesh.GetTriangles(s);
+                            for (int t = 0; t < st.Length; t += 3) subKey[(st[t], st[t + 1], st[t + 2])] = s;
+                        }
                         void Part(string role, string slotName, int[] tris)
                         {
                             if (tris.Length == 0) return;
-                            Mesh mesh = Compact(srcMesh, cut.verts, cut.normals, cut.tangents, srcMesh.boneWeights, tris, slotName + "_Mesh", bind);
-                            SlotSpace.ToRootSpace(mesh, toRoot);
-                            AddSlot(role, slotName, mesh, bones, mats[0]);
+                            var bySub = new SortedDictionary<int, List<int>>();
+                            for (int t = 0; t < tris.Length; t += 3)
+                            {
+                                int s = subKey.TryGetValue((tris[t], tris[t + 1], tris[t + 2]), out int k) ? k : 0;
+                                if (!bySub.TryGetValue(s, out var l)) bySub[s] = l = new List<int>();
+                                l.AddRange(new[] { tris[t], tris[t + 1], tris[t + 2] });
+                            }
+                            foreach (var kv in bySub)
+                            {
+                                string name = slotName + (bySub.Count > 1 ? "_" + kv.Key : "");
+                                Mesh mesh = Compact(srcMesh, cut.verts, cut.normals, cut.tangents, srcMesh.boneWeights, kv.Value.ToArray(), name + "_Mesh", bind);
+                                SlotSpace.ToRootSpace(mesh, toRoot);
+                                AddSlot(role, name, mesh, bones, mats[Mathf.Min(kv.Key, mats.Length - 1)]);
+                            }
                         }
-                        Part("Outfit", cfg.prefix + "_Outfit", cut.outfit);
-                        if (cut.hiddenBase.Count > 0)
+                        if (cut.ownSkin.Length > 0) log.Add($"WARNING: {cut.ownSkin.Length / 3} skin triangles beyond the race's skin kept in the outfit; run skin_union --race {body.race}, then model_build again");
+                        Part("Outfit", cfg.prefix + "_Outfit", cut.outfit.Concat(cut.ownSkin).ToArray());
+                        var hideList = new List<MeshHideAsset>();
+                        foreach (var (baseSlot, hidden, count) in cut.hiddenBase)
                         {
-                            var baseSlot = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(body.folder + "/" + body.race + "_Skin_Slot.asset");
+                            string hideName = cfg.prefix + "_Outfit_Hide_" + baseSlot.slotName;
+                            string hidePath = cfg.folder + "/" + hideName + ".asset";
+                            if (hidden.Count == 0) { DeleteHide(hidePath); continue; }
                             var hide = ScriptableObject.CreateInstance<MeshHideAsset>();
-                            hide.name = cfg.prefix + "_Outfit_HideSkin";
+                            hide.name = hideName;
                             hide.asset = baseSlot;
                             hide.Initialize();
-                            var bits = new System.Collections.BitArray(cut.baseTriangles);
-                            foreach (int i in cut.hiddenBase) bits[i] = true;
+                            var bits = new System.Collections.BitArray(count);
+                            foreach (int i in hidden) bits[i] = true;
                             hide.SaveSelection(bits);
-                            hides["Outfit"] = new List<MeshHideAsset> { AssetUtil.Save(hide, cfg.folder, hide.name + ".asset") };
+                            hideList.Add(AssetUtil.Save(hide, cfg.folder, hide.name + ".asset"));
                         }
+                        // Earlier single-slot hide (before one hide per base skin slot).
+                        string oldHide = cfg.folder + "/" + cfg.prefix + "_Outfit_HideSkin.asset";
+                        DeleteHide(oldHide);
+                        if (hideList.Count > 0) hides["Outfit"] = hideList;
                         foreach (var (name, tris) in cut.accessories) Part("Accessory", cfg.prefix + "_" + name, tris);
                         cfg.skinUv = ClothedBodyBuilder.SaveSkinUv(srcMesh, cut.skin, cfg.folder + "/" + cfg.prefix + "_SkinUV.asset");
                         EditorUtility.SetDirty(CharacterCatalog.Instance);
                     }
+                }
+
+                // Outfit and accessory slots of an earlier build this one did not make again.
+                var made = new HashSet<string>(slotsByRole.Values.SelectMany(l => l).Select(x => AssetDatabase.GetAssetPath(x.slot)));
+                foreach (string guid in AssetDatabase.FindAssets("t:SlotDataAsset " + cfg.prefix + "_", new[] { cfg.folder }))
+                {
+                    string p = AssetDatabase.GUIDToAssetPath(guid);
+                    var old = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(p);
+                    if (old == null || made.Contains(p) || !old.name.StartsWith(cfg.prefix + "_")) continue;
+                    if (old.slotGroup != "Outfit" && old.slotGroup != "Accessory") continue;
+                    if (UMAAssetIndexer.Instance.HasAsset<SlotDataAsset>(old.slotName)) UMAAssetIndexer.Instance.RemoveAsset(typeof(SlotDataAsset), old.slotName);
+                    log.Add("removed stale slot " + old.name);
+                    AssetDatabase.DeleteAsset(p);
                 }
 
                 void AddSlot(string role, string slotName, Mesh mesh, Transform[] bones, Material material)
@@ -550,6 +591,15 @@ namespace UnityChan.Pipeline
                 UnityEngine.Object.DestroyImmediate(rig);
             }
             return string.Join("\n", log);
+        }
+
+        // Deletes a mesh hide asset left from an earlier build, and its index entry.
+        static void DeleteHide(string path)
+        {
+            var hide = AssetDatabase.LoadAssetAtPath<MeshHideAsset>(path);
+            if (hide == null) return;
+            if (UMAAssetIndexer.Instance.HasAsset<MeshHideAsset>(hide.name)) UMAAssetIndexer.Instance.RemoveAsset(typeof(MeshHideAsset), hide.name);
+            AssetDatabase.DeleteAsset(path);
         }
 
         private static string ObjectName(CharacterCatalog.Character cfg) => "UMA_" + cfg.model;

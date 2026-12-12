@@ -49,6 +49,10 @@ public static class SDPipelineCliCommands
     [CliCommand("sd", "body_build", "Build the male body race from CharacterCatalog.maleBody: the source body's skin is the race; each character's outfit comes from model_build", MainThreadRequired = true)]
     public static string BodyBuild() => UnityChan.Pipeline.ClothedBodyBuilder.Build(UnityChan.Pipeline.CharacterCatalog.Instance.maleBody);
 
+    [CliCommand("sd", "skin_union", "Race skin = union of every own-outfit character's skin: skin the race lacks becomes <race>_SkinUnion_<model> BaseSkin slots, hidden under the base dress. Run after body_build / pilot_build, before body_style_build and model_build", MainThreadRequired = true)]
+    public static string SkinUnion([CliArg("race", "Race (SD_Male, SD_Female_Pilot)")] string race = "SD_Female_Pilot")
+        => UnityChan.Pipeline.ClothedBodyBuilder.BuildUnion(race);
+
     [CliCommand("sd", "body_style_build", "Body style: PCA blendshapes on the race's base skin (BodyStyleN DNA) that give it each character's body shape, plus presets. Run after body_build / pilot_build and before model_build", MainThreadRequired = true)]
     public static string BodyStyleBuild([CliArg("race", "Race (SD_Male, SD_Female_Pilot)")] string race = "SD_Male")
         => UnityChan.Pipeline.BodyStyleBuilder.Build(race);

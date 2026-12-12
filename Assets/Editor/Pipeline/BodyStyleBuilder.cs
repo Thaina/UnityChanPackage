@@ -23,7 +23,9 @@ namespace UnityChan.Pipeline
         const float Reach = 0.03f;                  // farthest own-skin point a base vertex maps to
         const float MinFacing = 0.3f;               // normals must agree (no snapping to the other side of a finger)
         const float OnSurface = 0.0005f;            // closer than this a point is on the surface, whatever the normals
-        const float SameShape = 0.001f;             // a body within this of the base everywhere is the base shape
+        // A body within this of the base everywhere is the base shape: above seam noise (SD Unity-chan 1.0mm at the neck back,
+        // under the hair), below the smallest real body difference (Yuji 3.2mm).
+        const float SameShape = 0.002f;
 
         public static string Folder(string race) => Root + "/" + race;
         static string DnaPath(string race) => Folder(race) + "/" + race + "_BodyStyleDNA.asset";
@@ -59,21 +61,9 @@ namespace UnityChan.Pipeline
         // (non-human bones that rest differently are renamed by the head builder and keep their own pose).
         internal static Vector3[] BakeOnRace(SkinnedMeshRenderer smr, UmaTPose raceTPose, HashSet<string> human)
         {
-            raceTPose.DeSerialize();
-            var rest = new Dictionary<string, SkeletonBone>();
-            foreach (SkeletonBone sb in raceTPose.boneInfo) if (!rest.ContainsKey(sb.name)) rest[sb.name] = sb;
-            var all = smr.transform.root.GetComponentsInChildren<Transform>(true);
-            var saved = all.Select(t => (t, t.localPosition, t.localRotation, t.localScale)).ToList();
-            // The frame above the human bones is the race's too (SD Unity-chan rotates its Hips where Utc rotates its Reference).
-            var frame = new HashSet<Transform>();
-            foreach (Transform t in all)
-                if (human.Contains(t.name))
-                    for (Transform p = t.parent; p != null && !human.Contains(p.name); p = p.parent) frame.Add(p);
+            Action restore = PoseOnRace(smr.transform.root, raceTPose, human);
             try
             {
-                foreach (Transform t in all)
-                    if ((human.Contains(t.name) || frame.Contains(t)) && rest.TryGetValue(t.name, out SkeletonBone sb))
-                    { t.localPosition = sb.position; t.localRotation = sb.rotation; t.localScale = sb.scale; }
                 var baked = new Mesh();
                 smr.BakeMesh(baked, true);
                 Matrix4x4 l2w = smr.transform.localToWorldMatrix;
@@ -81,16 +71,33 @@ namespace UnityChan.Pipeline
                 UnityEngine.Object.DestroyImmediate(baked);
                 return v;
             }
-            finally
-            {
-                foreach (var (t, p, r, s) in saved) { t.localPosition = p; t.localRotation = r; t.localScale = s; }
-            }
+            finally { restore(); }
+        }
+
+        // Puts the human bones and the frame above them at the race's rest pose; returns the action that restores the rig.
+        internal static Action PoseOnRace(Transform root, UmaTPose raceTPose, HashSet<string> human)
+        {
+            raceTPose.DeSerialize();
+            var rest = new Dictionary<string, SkeletonBone>();
+            foreach (SkeletonBone sb in raceTPose.boneInfo) if (!rest.ContainsKey(sb.name)) rest[sb.name] = sb;
+            var all = root.GetComponentsInChildren<Transform>(true);
+            var saved = all.Select(t => (t, t.localPosition, t.localRotation, t.localScale)).ToList();
+            // The frame above the human bones is the race's too (SD Unity-chan rotates its Hips where Utc rotates its Reference).
+            var frame = new HashSet<Transform>();
+            foreach (Transform t in all)
+                if (human.Contains(t.name))
+                    for (Transform p = t.parent; p != null && !human.Contains(p.name); p = p.parent) frame.Add(p);
+            foreach (Transform t in all)
+                if ((human.Contains(t.name) || frame.Contains(t)) && rest.TryGetValue(t.name, out SkeletonBone sb))
+                { t.localPosition = sb.position; t.localRotation = sb.rotation; t.localScale = sb.scale; }
+            return () => { foreach (var (t, p, r, s) in saved) { t.localPosition = p; t.localRotation = r; t.localScale = s; } };
         }
 
         // Per vertex: skin, classified as in BodySkinUnion (a "skin" material, else the most common hand colour).
         internal static bool[] SkinVertices(CharacterCatalog.Character c, List<string> log)
         {
-            var r = BodySkinUnion.Analyze(c.SourcePath, c.model, BodyShapeComparer.BuildMaterialMap(), SkinTolerance);
+            // The original's materials, as the avatar is built and compared with (ModelRaceBuilder.MaterialMap).
+            var r = BodySkinUnion.Analyze(c.SourcePath, c.model, ModelRaceBuilder.MaterialMap(c), SkinTolerance);
             if (r == null) { log.Add($"WARNING: {c.model}: no body mesh for skin classification"); return null; }
             log.Add($"  {c.model}: skin by {r.info.skinSource} ({r.info.learnedColor}), {r.info.skinVerts}/{r.info.bodyVerts} vertices");
             return r.skin;
@@ -178,7 +185,8 @@ namespace UnityChan.Pipeline
             UMAMeshData md = slot.meshData;
             var v = (Vector3[])md.vertices.Clone();
             var set = AssetDatabase.LoadAssetAtPath<FaceStyleSet>(SetPath(race));
-            FaceStyleSet.Preset preset = set != null ? set.Find(model) : null;
+            if (set == null) return v;   // no body style: every body is the base shape
+            FaceStyleSet.Preset preset = set.Find(model);
             if (preset == null) { log?.Add($"WARNING: no body style preset for {model} (run body_style_build), base skin unmorphed"); return v; }
             for (int k = 0; k < set.dnaNames.Length; k++)
             {
@@ -259,7 +267,7 @@ namespace UnityChan.Pipeline
             for (int j = 0; j < n; j++)
             {
                 if (j == bi) { target[j] = b0; continue; }
-                target[j] = Target(chars[j], cat, tpose, b0, bn, nbr, log);
+                target[j] = Target(chars[j], cat, tpose, b0, bn, bt, nbr, log);
                 if (target[j] == null) return;
                 float dev = Enumerable.Range(0, nv).Max(v => (target[j][v] - b0[v]).magnitude);
                 if (dev < SameShape) { log.Add($"  {chars[j].model}: within {dev * 1000:0.0}mm of the base everywhere, base shape"); target[j] = b0; }
@@ -444,7 +452,7 @@ namespace UnityChan.Pipeline
 
         // Each base skin vertex on the character's own skin (skinned on the race skeleton); unmatched vertices (under its
         // cloth) take the average offset of their neighbours.
-        static Vector3[] Target(CharacterCatalog.Character c, CharacterCatalog cat, UmaTPose tpose, Vector3[] b0, Vector3[] bn, HashSet<int>[] nbr, List<string> log)
+        static Vector3[] Target(CharacterCatalog.Character c, CharacterCatalog cat, UmaTPose tpose, Vector3[] b0, Vector3[] bn, int[] bt, HashSet<int>[] nbr, List<string> log)
         {
             var importer = AssetImporter.GetAtPath(c.SourcePath) as ModelImporter;
             if (c.source == null || importer == null) { log.Add("ERROR: cannot load " + c.SourcePath); return null; }
@@ -468,12 +476,19 @@ namespace UnityChan.Pipeline
                 for (int t = 0; t < skinTri.Length; t++) skinTri[t] = skin[tris[t * 3]] && skin[tris[t * 3 + 1]] && skin[tris[t * 3 + 2]];
 
                 int nv = b0.Length;
+                // Only base skin the character shows (the outfit cut's hide rule): union skin of another character lies under its cloth.
+                var ownSkin = new Surface(pos, AllSkinTriangles(tris, skin));
+                var shown = new bool[nv];
+                for (int t = 0; t < bt.Length; t += 3)
+                    if (Enumerable.Range(0, 3).All(k => ownSkin.Closest(b0[bt[t + k]], ClothedBodyBuilder.Radius, Vector3.zero, out _, out _)))
+                        for (int k = 0; k < 3; k++) shown[bt[t + k]] = true;
                 var off = new Vector3[nv];
                 var known = new bool[nv];
                 int matched = 0;
                 float sum = 0f, max = 0f;
                 for (int v = 0; v < nv; v++)
                 {
+                    if (!shown[v]) continue;
                     if (!surf.Closest(b0[v], OnSurface, Vector3.zero, out Vector3 q, out float d, out int t)
                         && !surf.Closest(b0[v], Reach, bn[v], out q, out d, out t)) continue;
                     if (!skinTri[t]) continue;

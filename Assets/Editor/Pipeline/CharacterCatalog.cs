@@ -34,6 +34,8 @@ namespace UnityChan.Pipeline
             public Material skinMaterial;
             [Tooltip("Skin triangles of the original's body mesh (written by the outfit build): the avatar's skin colour is measured under them.")]
             public Mesh skinUv;
+            [Tooltip("Wears its own body minus the race's skin as its outfit (always so on a clothed shared body).")]
+            public bool ownOutfit;
 
             public string SourcePath => source != null ? AssetDatabase.GetAssetPath(source) : null;
             public string SceneName => string.IsNullOrEmpty(sceneName) ? model : sceneName;
@@ -72,6 +74,8 @@ namespace UnityChan.Pipeline
 
         public IEnumerable<SharedBody> Bodies => new[] { body, maleBody }.Where(b => b != null && b.source != null);
         public SharedBody BodyFor(Character c) => c != null && c.head ? Bodies.FirstOrDefault(b => b.race == c.race) : null;
+        // The character's outfit is its own body cut against the race's skin (ClothedBodyBuilder.CutOutfit).
+        public bool OwnOutfit(Character c) { SharedBody b = BodyFor(c); return b != null && (b.outfitPerCharacter || c.ownOutfit); }
         // The character whose original the body is built from.
         public Character BaseOf(SharedBody b) => b != null ? characters.FirstOrDefault(c => c.SceneName == b.sceneName) : null;
 
@@ -150,6 +154,7 @@ namespace UnityChan.Pipeline
                 Head("SDUnitychan", "Assets/UnityChan/SD Unity-chan 3D Model Data/Models/SD_unitychan_humanoid.fbx", "SD_unitychan_humanoid"),
             };
             c.Find("SDUnitychan").skinMaterial = Load<Material>("Assets/UnityChan/SD Unity-chan 3D Model Data/Materials/UnityChan/skin_mat.mat");
+            c.Find("SDUnitychan").ownOutfit = true;
             c.sharedTintable = new List<MaterialPair>
             {
                 new MaterialPair { source = c.body.skinMaterial, tintable = Load<Material>(c.tintableFolder + "/TT_Skin.mat") },
