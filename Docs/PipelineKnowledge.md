@@ -58,8 +58,14 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 ## 5. Body shape
 
-- **Body DNA** (`BodyStyleBuilder`, `body_style_build`): every other character's skin (baked on the race skeleton) → per base-skin vertex closest own-skin point (30 mm, facing normals; harmonic fill elsewhere) → PCA → `BodyStyleN_pos/_neg` blendshapes on the BaseSkin slots, DNA `BodyStyle` + `<race>_BodyStyleConverter`, presets in `UMA_Content/BodyStyle/<race>/<race>_BodyStyleSet.asset`; `model_spawn` preloads the preset (`keepPredefinedDNA`). SD_Male has one.
-- `compare_bodies` measures mean shape distance and overlap between two bodies.
+- **Body DNA** (`BodyStyleBuilder`, `body_style_build`): every other character's skin (baked on the race skeleton) → per base-skin vertex closest own-skin point (30 mm, facing normals; harmonic fill elsewhere) → PCA → `BodyStyleN_pos/_neg` blendshapes on the BaseSkin slots, DNA `BodyStyle` + `<race>_BodyStyleConverter`, presets in `UMA_Content/BodyStyle/<race>/<race>_BodyStyleSet.asset`; `model_spawn` preloads the preset (`keepPredefinedDNA`). A race whose characters all match the base gets no body style (any earlier one is removed). SD_Male has one; SD_Female_Pilot has none (every girl's skin is Utc's).
+- Correspondence rules:
+  - own body baked with human bones **and the frame above them** at the race rest (`PoseOnRace`; models rotate different root bones);
+  - a base vertex follows the character only if its closest point on the **whole** body is skin (else it is under cloth and filled from neighbours);
+  - a point within 0.5 mm is accepted whatever the normals (finger tips);
+  - a body within **1 mm** (`SameShape`) of the base everywhere is the base shape.
+- `PilotBuilder.PoseRig` (used by `RigCopy`) applies the importer's stored skeleton to human bones and the frame above them only; helper bones below them keep the FBX rest the mesh is bound to (some models store helper bones under a different parent, e.g. Marie/Toko's `J_L_knee`, and applying them moves the mesh).
+- `compare_bodies` measures mean shape distance and overlap between two bodies (bind pose).
 
 ## 6. Face style (`FaceStyleAnalyzer`, `FaceStyleBuilder`, `Assets/FaceStyle/Runtime`)
 
@@ -83,7 +89,6 @@ Order: `pilot_build` / `body_build` → `body_style_build --race R` → `model_b
 
 - Skin a character has more than 8 mm off the race skin stays in its outfit (own texture, untintable).
 - Females: only the Utc summer body/dress is built; other girls' outfits and the winter bodies are not imported.
-- No female body DNA (female shape differences ignored).
 - `tint_convert` regenerates the avatar (drops the style-face wardrobe) and `ApplyToAvatar` regenerates face masks over re-baked style-face masks.
 - `ToHumanBones` weights on male base skin vs original weights on outfit → possible seam differences (not verified).
 - Re-running `pilot_build` resets race wardrobeSlots to `{None, Chest}` until `model_build`.

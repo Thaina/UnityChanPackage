@@ -22,6 +22,8 @@ namespace UnityChan.Pipeline
         public const float SkinTolerance = 0.12f;   // BodySkinUnion / repack_plan colour tolerance
         const float Reach = 0.03f;                  // farthest own-skin point a base vertex maps to
         const float MinFacing = 0.3f;               // normals must agree (no snapping to the other side of a finger)
+        const float OnSurface = 0.0005f;            // closer than this a point is on the surface, whatever the normals
+        const float SameShape = 0.001f;             // a body within this of the base everywhere is the base shape
 
         public static string Folder(string race) => Root + "/" + race;
         static string DnaPath(string race) => Folder(race) + "/" + race + "_BodyStyleDNA.asset";
@@ -62,10 +64,15 @@ namespace UnityChan.Pipeline
             foreach (SkeletonBone sb in raceTPose.boneInfo) if (!rest.ContainsKey(sb.name)) rest[sb.name] = sb;
             var all = smr.transform.root.GetComponentsInChildren<Transform>(true);
             var saved = all.Select(t => (t, t.localPosition, t.localRotation, t.localScale)).ToList();
+            // The frame above the human bones is the race's too (SD Unity-chan rotates its Hips where Utc rotates its Reference).
+            var frame = new HashSet<Transform>();
+            foreach (Transform t in all)
+                if (human.Contains(t.name))
+                    for (Transform p = t.parent; p != null && !human.Contains(p.name); p = p.parent) frame.Add(p);
             try
             {
                 foreach (Transform t in all)
-                    if (human.Contains(t.name) && rest.TryGetValue(t.name, out SkeletonBone sb))
+                    if ((human.Contains(t.name) || frame.Contains(t)) && rest.TryGetValue(t.name, out SkeletonBone sb))
                     { t.localPosition = sb.position; t.localRotation = sb.rotation; t.localScale = sb.scale; }
                 var baked = new Mesh();
                 smr.BakeMesh(baked, true);
@@ -125,9 +132,11 @@ namespace UnityChan.Pipeline
             }
 
             // Closest point within reach; facing: only triangles whose normal agrees with it (zero: any).
-            public bool Closest(Vector3 p, float reach, Vector3 facing, out Vector3 point, out float dist)
+            public bool Closest(Vector3 p, float reach, Vector3 facing, out Vector3 point, out float dist) => Closest(p, reach, facing, out point, out dist, out _);
+
+            public bool Closest(Vector3 p, float reach, Vector3 facing, out Vector3 point, out float dist, out int tri)
             {
-                point = p; dist = float.MaxValue;
+                point = p; dist = float.MaxValue; tri = -1;
                 int r = Mathf.CeilToInt(reach / Cell);
                 Vector3Int c0 = Vector3Int.FloorToInt(p / Cell);
                 var seen = new HashSet<int>();
@@ -148,7 +157,7 @@ namespace UnityChan.Pipeline
                                 Vector3 w = FaceStyleBuilder.ClosestBary(p, a, b, c);
                                 Vector3 q = a * w.x + b * w.y + c * w.z;
                                 float d = (q - p).magnitude;
-                                if (d < dist) { dist = d; point = q; }
+                                if (d < dist) { dist = d; point = q; tri = t; }
                             }
                         }
                 return dist <= reach;
@@ -252,6 +261,8 @@ namespace UnityChan.Pipeline
                 if (j == bi) { target[j] = b0; continue; }
                 target[j] = Target(chars[j], cat, tpose, b0, bn, nbr, log);
                 if (target[j] == null) return;
+                float dev = Enumerable.Range(0, nv).Max(v => (target[j][v] - b0[v]).magnitude);
+                if (dev < SameShape) { log.Add($"  {chars[j].model}: within {dev * 1000:0.0}mm of the base everywhere, base shape"); target[j] = b0; }
             }
 
             // PCA over the characters' offsets from the base (as face style).
@@ -276,7 +287,7 @@ namespace UnityChan.Pipeline
             double total = Math.Max(eval.Where(e => e > 0).Sum(), 1e-20);
             var order = Enumerable.Range(0, n).OrderByDescending(i => eval[i]).Where(i => eval[i] > total * 1e-6).ToArray();
             int m = order.Length;
-            if (m == 0) { log.Add("bodies are identical: no body style component"); return; }
+            if (m == 0) { Remove(race, raceName, slots, log); return; }
             var A = new double[n, m];
             for (int k = 0; k < m; k++)
             {
@@ -393,6 +404,44 @@ namespace UnityChan.Pipeline
             log.Add($"race {raceName}: converter {conv.name} attached, DNA {string.Join(",", dnaNames)}; next: model_build for every character on it");
         }
 
+        // All bodies are the base shape: blendshapes, converter, DNA and presets of an earlier build go.
+        static void Remove(RaceData race, string raceName, List<SlotDataAsset> slots, List<string> log)
+        {
+            foreach (var slot in slots)
+            {
+                var md = slot.meshData;
+                if (md.blendShapes == null || !md.blendShapes.Any(s => s.shapeName.StartsWith(DnaPrefix))) continue;
+                md.blendShapes = md.blendShapes.Where(s => !s.shapeName.StartsWith(DnaPrefix)).ToArray();
+                EditorUtility.SetDirty(slot);
+                UMAAssetIndexer.Instance.EvilAddAsset(typeof(SlotDataAsset), slot);
+            }
+            var conv = AssetDatabase.LoadAssetAtPath<DynamicDNAConverterController>(ConverterPath(raceName));
+            var dna = AssetDatabase.LoadAssetAtPath<DynamicUMADnaAsset>(DnaPath(raceName));
+            if (race.dnaConverterList != null && conv != null)
+            {
+                race.dnaConverterList = race.dnaConverterList.Where(x => x != null && x != conv).ToArray();
+                EditorUtility.SetDirty(race);
+            }
+            if (dna != null && race.baseRaceRecipe is UMATextRecipe text)
+            {
+                var recipe = new UMAData.UMARecipe();
+                text.Load(recipe, race);
+                recipe.SetRace(race);
+                if (recipe.GetDna(dna.dnaTypeHash) != null) { recipe.RemoveDna(dna.dnaTypeHash); text.Save(recipe); EditorUtility.SetDirty(text); }
+            }
+            AssetDatabase.SaveAssets();
+            if (AssetDatabase.IsValidFolder(Folder(raceName)))
+            {
+                // Only the DNA asset is indexed (see the build path).
+                if (dna != null && UMAAssetIndexer.Instance.HasAsset<DynamicUMADnaAsset>(dna.name)) UMAAssetIndexer.Instance.RemoveAsset(typeof(DynamicUMADnaAsset), dna.name);
+                foreach (string p in new[] { SetPath(raceName), ConverterPath(raceName), DnaPath(raceName) }) AssetDatabase.DeleteAsset(p);
+                AssetDatabase.DeleteAsset(Folder(raceName));
+            }
+            UMAAssetIndexer.Instance.ForceSave();
+            AssetDatabase.SaveAssets();
+            log.Add($"race {raceName}: every body is the base shape; no body style (earlier blendshapes, converter, DNA and presets removed)");
+        }
+
         // Each base skin vertex on the character's own skin (skinned on the race skeleton); unmatched vertices (under its
         // cloth) take the average offset of their neighbours.
         static Vector3[] Target(CharacterCatalog.Character c, CharacterCatalog cat, UmaTPose tpose, Vector3[] b0, Vector3[] bn, HashSet<int>[] nbr, List<string> log)
@@ -412,7 +461,11 @@ namespace UnityChan.Pipeline
                 if (skin == null || skin.Length != smr.sharedMesh.vertexCount) { log.Add($"ERROR: {c.model}: skin classification does not match {smr.name}"); return null; }
                 var human = new HashSet<string>(hd.human.Select(h => h.boneName));
                 Vector3[] pos = BakeOnRace(smr, tpose, human);
-                var surf = new Surface(pos, AllSkinTriangles(smr.sharedMesh.triangles, skin));
+                // Whole body: a base vertex whose closest point is cloth lies under the cloth and follows its neighbours.
+                int[] tris = smr.sharedMesh.triangles;
+                var surf = new Surface(pos, tris);
+                var skinTri = new bool[tris.Length / 3];
+                for (int t = 0; t < skinTri.Length; t++) skinTri[t] = skin[tris[t * 3]] && skin[tris[t * 3 + 1]] && skin[tris[t * 3 + 2]];
 
                 int nv = b0.Length;
                 var off = new Vector3[nv];
@@ -421,7 +474,9 @@ namespace UnityChan.Pipeline
                 float sum = 0f, max = 0f;
                 for (int v = 0; v < nv; v++)
                 {
-                    if (!surf.Closest(b0[v], Reach, bn[v], out Vector3 q, out float d)) continue;
+                    if (!surf.Closest(b0[v], OnSurface, Vector3.zero, out Vector3 q, out float d, out int t)
+                        && !surf.Closest(b0[v], Reach, bn[v], out q, out d, out t)) continue;
+                    if (!skinTri[t]) continue;
                     off[v] = q - b0[v]; known[v] = true; matched++;
                     sum += d; max = Mathf.Max(max, d);
                 }
@@ -442,7 +497,7 @@ namespace UnityChan.Pipeline
                     off = next;
                     if (!changed) break;
                 }
-                log.Add($"  {c.model}: {matched}/{nv} base skin vertices on its skin (mean {sum / Mathf.Max(matched, 1) * 1000:0.0}mm, max {max * 1000:0.0}mm), {surf.Count} skin triangles");
+                log.Add($"  {c.model}: {matched}/{nv} base skin vertices on its skin (mean {sum / Mathf.Max(matched, 1) * 1000:0.0}mm, max {max * 1000:0.0}mm), {skinTri.Count(x => x)} skin triangles");
                 return b0.Select((p, v) => p + off[v]).ToArray();
             }
             finally { UnityEngine.Object.DestroyImmediate(rig); }

@@ -71,15 +71,25 @@ namespace UnityChan.Pipeline
             return copy;
         }
 
-        // Sets every bone listed in the Mecanim human description to its stored (T-pose) local transform.
+        // Sets the human bones and the frame above them to their stored (T-pose) local transform. Helper bones below a
+        // human bone keep the FBX rest the mesh is bound to: a stored entry may come from another avatar's hierarchy
+        // (Marie/Toko store Utc's J_L_knee, parented under LeftLeg there but under LeftUpLeg in their FBX).
         internal static void PoseRig(GameObject root, HumanDescription hd)
         {
+            var human = new HashSet<string>(hd.human.Select(h => h.boneName));
             var map = root.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
             foreach (SkeletonBone sb in hd.skeleton)
             {
                 if (!map.TryGetValue(sb.name, out Transform t) || t == root.transform) continue;
+                if (!human.Contains(t.name) && HasHumanAncestor(t, human)) continue;
                 t.localPosition = sb.position; t.localRotation = sb.rotation; t.localScale = sb.scale;
             }
+        }
+
+        static bool HasHumanAncestor(Transform t, HashSet<string> human)
+        {
+            for (Transform p = t.parent; p != null; p = p.parent) if (human.Contains(p.name)) return true;
+            return false;
         }
 
         private static Mesh BuildMesh(Mesh src, List<int> tris, string name, Matrix4x4[] bindposes)
