@@ -21,28 +21,29 @@ Unity 7000.0.0a16, URP, UMA 3.1.7, UniVRM (VRM10).
 
 | Shared body | Source | Race | Folder | Mode |
 |---|---|---|---|---|
-| female `body` | `Utc_sum_humanoid.fbx` | `SD_Female_Pilot` | `UMA_Content/Pilot_Summer` | submesh split (`outfitPerCharacter=0`), dress recipe `Utc_Summer_Dress` |
+| female `body` | `Utc_sum_humanoid.fbx` | `SD_Female_Pilot` | `UMA_Content/Pilot_Summer` | submesh split (`outfitPerCharacter=0`), dress recipe `Utc_Summer_Dress`, shared outfit `Utc_Winter_Dress` (`Utc_win_humanoid.fbx`) |
 | `maleBody` | `Jack.FBX` | `SD_Male` | `UMA_Content/Male_Body` | clothed body (`outfitPerCharacter=1`) |
 
 Characters (all `head=1`): female Utc, Misaki, Yuko, Marie, Toko, Akaza, SDUnitychan (`ownOutfit`) → `Female_Heads`; male Yuji, Jack → `Male_Heads`.
-Shared tintable materials: `SB_Skin→TT_Skin`, `SB_Clothes→TT_Clothes`.
+Shared tintable materials: `SB_Skin→TT_Skin`, `SB_Clothes→TT_Clothes` (plus `WB_Clothes→TT_WB_Clothes` for the winter dress).
 
 ## 3. Build flow (`sd` CLI in `Assets/Editor/SDPipelineCliCommands.cs`)
 
-Order: `pilot_build` / `body_build` → `skin_union --race R` → `body_style_build --race R` → `model_build --model X` → respawn → `tint_match`. Race builders reset the base recipe, so every later step must be re-run after them.
+Order: `pilot_build` / `body_build` → `skin_union --race R` → `outfit_build --race R` → `body_style_build --race R` → `model_build --model X` → respawn → `tint_match`. Race builders reset the base recipe, so every later step must be re-run after them.
 
 1. **Analysis (read-only, no builder consumes them):** `analyze`, `profile_mesh`, `classify_garment`, `extract_slots` (writes `ExtractedSlots/`, unused), `compare_bodies`, `body_union`, `repack_plan`, `face_analyze`.
 2. **Races:**
    - `pilot_build` → `PilotBuilder.Build`: Utc summer body; submesh 2 = skin → `SD_Skin_arms/legs/neck` (BaseSkin), submeshes 0,1 → `Utc_Summer_Dress` (Outfit, wardrobe Chest). Own race code (not `SaveRace`). wardrobeSlots `{None, Chest}`.
    - `body_build` → `ClothedBodyBuilder.Build`: Jack body; skin = Jack's skin by the union rules (`BodyStyleBuilder.SkinVertices` = `BodySkinUnion.Analyze`, all-skin triangles) → `SD_Male_Skin` (BaseSkin). Weights moved to human bones (`ToHumanBones`).
-   - `skin_union --race R` → `ClothedBodyBuilder.BuildUnion`: skin an own-outfit character has beyond the race's own slots (`CutOutfit raceOnly`) → BaseSkin slot `<race>_SkinUnion_<model>`, built at the race rest pose (`PoseOnRace`), weights on human bones, race skin overlay, every UV at the plainest lit skin texel of the race texture (`PlainSkinUv`). The base character's dress (`body.dressRecipe`) hides each union slot fully (`<dress>_Hide_<slot>`).
+   - `skin_union --race R` → `ClothedBodyBuilder.BuildUnion`: skin an own-outfit character or shared outfit has beyond the race's own slots (`CutOutfit raceOnly`) → BaseSkin slot `<race>_SkinUnion_<model>`, built at the race rest pose (`PoseOnRace`), weights on human bones, race skin overlay, every UV at the plainest lit skin texel of the race texture (`PlainSkinUv`). The base character's dress (`body.dressRecipe`) hides each union slot fully (`<dress>_Hide_<slot>`).
+   - `outfit_build --race R` → `ClothedBodyBuilder.BuildOutfits`: shared outfits (`SharedBody.outfits`, same skeleton as the race) cut against all race skin slots like an own outfit → one slot per material, one hide per base slot, Chest wardrobe recipe. `model_spawn --outfit <name>` wears one; the default stays the dress recipe.
    - `body_style_build --race R` → `BodyStyleBuilder.Build`: body DNA (§5).
 3. **Characters:** `model_build --model X` → `ModelRaceBuilder.BuildHead`: Face/Eye/Hair/Accessory slots + recipes; bones resting differently from the race get `<prefix>_` names.
    - Own outfit (`CharacterCatalog.OwnOutfit`: every character on a clothed shared body, plus characters with `Character.ownOutfit`): `ClothedBodyBuilder.CutOutfit` (§4) against **all** BaseSkin slots of the race → `<prefix>_Outfit` (one slot per source submesh/material; skin beyond the race stays in it with a WARNING to run `skin_union`), accessories, one `MeshHideAsset <prefix>_Outfit_Hide_<baseSlot>` per base skin slot, `<prefix>_SkinUV` mesh. Outfit/accessory slots of an earlier build that are not made again are deleted and unindexed.
    - Accessory = a separate piece (position-welded island of the whole body) with **no skin**, skinned to a non-human bone the main piece does not use (e.g. Jack's Necklace and wrist band, SD Unity-chan's acce_00; SD Unity-chan's stockings are not, they hold thigh skin).
-   - Other female characters' body meshes are **skipped** (`PartRole` returns null for "body"): they wear `Utc_Summer_Dress`.
+   - Other female characters' body meshes are **skipped** (`PartRole` returns null for "body"): they wear the shared outfits.
    - Builders keep tint conversion: `ModelRaceBuilder.Overlay` leaves an existing `UMAMat_*` on its tintable twin.
-4. **Spawn:** `model_spawn --model X [--style true]` → avatar `UMA_X` + `OriginalTintMatcher.Match` + `SpringBoneStep.Attach` (+ `FaceStyleCorrectives` with style).
+4. **Spawn:** `model_spawn --model X [--style true] [--outfit <name>]` → avatar `UMA_X` + `OriginalTintMatcher.Match` + `SpringBoneStep.Attach` (+ `FaceStyleCorrectives` with style).
 5. **Springs:** `spring_extract --model X` (needs original + UMA avatar in scene) → `spring_split` → registry; rebuild/respawn so collider helper bones exist.
 6. **Tint:** `tint_convert` (selection) → `TintableMaterials.Convert` + `HeadTintMaskBuilder.ApplyToAvatar` + `OriginalTintMatcher.Match`; `tint_match` resyncs colours.
 7. **Face style:** `face_analyze` → `face_build --race R` → `model_spawn --style true`.
@@ -92,7 +93,7 @@ Order: `pilot_build` / `body_build` → `skin_union --race R` → `body_style_bu
 
 ## 9. Known issues / risks
 
-- Females: the Utc summer dress is the only shared outfit; the winter bodies are not imported. Another shared dress would need its own hides of the union slots (`BuildUnion` adds them only to `body.dressRecipe`).
+- Shared outfits other than the summer dress have no spring setup yet (`spring_extract` needs an avatar wearing them).
 - `tint_convert` regenerates the avatar (drops the style-face wardrobe) and `ApplyToAvatar` regenerates face masks over re-baked style-face masks.
 - `ToHumanBones` weights on male base skin vs original weights on outfit → possible seam differences (not verified).
 - Re-running `pilot_build` resets race wardrobeSlots to `{None, Chest}` until `model_build`.

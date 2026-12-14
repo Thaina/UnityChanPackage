@@ -57,8 +57,24 @@ namespace UnityChan.Pipeline
             public string objectName;
             [Tooltip("Name of the original object in the scene that the body-only avatar is compared with.")]
             public string sceneName;
+            [Tooltip("Further outfits every character on this body can wear, each cut from a model on the same body (sd outfit_build).")]
+            public List<SharedOutfit> outfits = new List<SharedOutfit>();
 
             public string SourcePath => source != null ? AssetDatabase.GetAssetPath(source) : null;
+        }
+
+        [Serializable]
+        public class SharedOutfit
+        {
+            [Tooltip("Wardrobe recipe name (wardrobe slot Chest).")]
+            public string name;
+            [Tooltip("Model wearing the outfit on the shared body; its body minus the race's skin is the outfit.")]
+            public GameObject source;
+            [Tooltip("Name of the model's original object in the scene (materials).")]
+            public string sceneName;
+
+            // The outfit's model as a catalog character, for the skin classification and the outfit cut.
+            public Character AsCharacter(SharedBody body) => new Character { model = name, source = source, race = body.race, folder = body.folder, prefix = name, sceneName = sceneName };
         }
 
         [Serializable]
@@ -129,6 +145,7 @@ namespace UnityChan.Pipeline
                 clothMaterial = Load<Material>(K + "Models/Materials/SB_Clothes.mat"),
                 objectName = "UMA_Pilot_Utc_Summer",
                 sceneName = "Utc_sum_humanoid",
+                outfits = new List<SharedOutfit> { new SharedOutfit { name = "Utc_Winter_Dress", source = Load<GameObject>(K + "Models/Utc_win_humanoid.fbx"), sceneName = "Utc_win_humanoid" } },
             };
             const string MaleHeads = "Assets/UMA_Content/Male_Heads", MaleBody = "SD_Male";
             c.maleBody = new SharedBody

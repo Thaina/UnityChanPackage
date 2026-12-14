@@ -209,7 +209,8 @@ namespace UnityChan.Pipeline
             Vector2 plain = PlainSkinUv(texture, raceSlots.Select(s => s.asset).ToList(), log);
 
             var made = new List<SlotDataAsset>();
-            foreach (CharacterCatalog.Character c in cat.characters.Where(c => c.race == raceName && cat.OwnOutfit(c)))
+            var sources = cat.characters.Where(c => c.race == raceName && cat.OwnOutfit(c)).Concat(body.outfits.Where(o => o.source != null).Select(o => o.AsCharacter(body)));
+            foreach (CharacterCatalog.Character c in sources)
             {
                 var importer = AssetImporter.GetAtPath(c.SourcePath) as ModelImporter;
                 if (importer == null) { log.Add("WARNING: cannot load " + c.SourcePath); continue; }
@@ -218,8 +219,8 @@ namespace UnityChan.Pipeline
                 if (rig == null) { log.Add("WARNING: no skeleton root under " + c.SourcePath); continue; }
                 try
                 {
-                    SkinnedMeshRenderer smr = BodyRenderer(rig);
-                    if (smr == null) { log.Add("WARNING: no *_body mesh in " + c.SourcePath); continue; }
+                    SkinnedMeshRenderer smr = AnyBodyRenderer(rig);
+                    if (smr == null) { log.Add("WARNING: no body mesh in " + c.SourcePath); continue; }
                     var human = new HashSet<string>(hd.human.Where(h => h.humanName != "Jaw").Select(h => h.boneName));
                     Cut cut = CutOutfit(c, smr, body, human, log, raceOnly: true);
                     if (cut.ownSkin.Length == 0) { log.Add($"  {c.model}: no skin beyond the race's"); continue; }
@@ -348,6 +349,157 @@ namespace UnityChan.Pipeline
 
         static SkinnedMeshRenderer BodyRenderer(GameObject rig) =>
             rig.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(s => s.sharedMesh != null && s.name.ToLowerInvariant().EndsWith("_body"));
+
+        // The body mesh as the skin classification finds it (BodySkinUnion: largest mesh named *body*, e.g. _body_winter).
+        static SkinnedMeshRenderer AnyBodyRenderer(GameObject rig) =>
+            rig.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(s => s.sharedMesh != null && s.name.ToLowerInvariant().Contains("body")).OrderByDescending(s => s.sharedMesh.vertexCount).FirstOrDefault();
+
+        // Shared outfits (SharedBody.outfits): each model's body cut against the race skin like a character's own outfit
+        // (skin on the race is the race's, race skin under its cloth hidden), as a Chest wardrobe recipe every character can wear.
+        public static string BuildOutfits(string raceName)
+        {
+            var log = new List<string>();
+            try { BuildOutfits(raceName, log); }
+            catch (System.Exception e) { log.Add($"EXCEPTION: {e.GetType().Name}: {e.Message}\n{e.StackTrace}"); }
+            return string.Join("\n", log);
+        }
+
+        static void BuildOutfits(string raceName, List<string> log)
+        {
+            var cat = CharacterCatalog.Instance;
+            CharacterCatalog.SharedBody body = cat.Bodies.FirstOrDefault(b => b.race == raceName);
+            if (body == null) { log.Add("ERROR: no shared body with race " + raceName); return; }
+            RaceData race = AssetDatabase.LoadAssetAtPath<RaceData>(body.folder + "/" + raceName + ".asset");
+            var tpose = AssetDatabase.LoadAssetAtPath<UmaTPose>(body.folder + "/" + raceName + "_TPose.asset");
+            if (race == null || tpose == null) { log.Add("ERROR: race or T-pose missing in " + body.folder); return; }
+            if (body.outfits.Count == 0) { log.Add("no shared outfits for " + raceName); return; }
+            tpose.DeSerialize();
+            var rest = new Dictionary<string, SkeletonBone>();
+            foreach (SkeletonBone sb in tpose.boneInfo) rest[sb.name] = sb;
+            UMAAssetIndexer indexer = UMAAssetIndexer.Instance;
+
+            foreach (CharacterCatalog.SharedOutfit o in body.outfits)
+            {
+                var importer = o.source != null ? AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(o.source)) as ModelImporter : null;
+                if (importer == null) { log.Add($"WARNING: {o.name}: cannot load its source model"); continue; }
+                CharacterCatalog.Character c = o.AsCharacter(body);
+                HumanDescription hd = importer.humanDescription;
+                GameObject rig = ModelRaceBuilder.RigCopy(o.source, hd, out Transform global, out _);
+                if (rig == null) { log.Add($"WARNING: {o.name}: no skeleton root"); continue; }
+                try
+                {
+                    SkinnedMeshRenderer smr = AnyBodyRenderer(rig);
+                    if (smr == null) { log.Add($"WARNING: {o.name}: no body mesh"); continue; }
+                    var human = new HashSet<string>(hd.human.Where(h => h.humanName != "Jaw").Select(h => h.boneName));
+                    // One shared skeleton: the outfit's helper bones must rest where the race's do (no per-outfit renaming).
+                    var moved = smr.bones.Where(b => b != null && !human.Contains(b.name) && rest.TryGetValue(b.name, out SkeletonBone r)
+                        && ((b.localPosition - r.position).magnitude > 0.0005f || Quaternion.Angle(b.localRotation, r.rotation) > 0.1f)).Select(b => b.name).ToList();
+                    if (moved.Count > 0) log.Add($"WARNING: {o.name}: {moved.Count} bones rest differently from the race: {string.Join(", ", moved.Take(8))}");
+
+                    Cut cut = CutOutfit(c, smr, body, human, log);
+                    if (cut.ownSkin.Length > 0) log.Add($"WARNING: {o.name}: {cut.ownSkin.Length / 3} skin triangles beyond the race's skin kept in the outfit; run skin_union --race {raceName}, then outfit_build again");
+                    if (cut.accessories.Count > 0) log.Add($"{o.name}: accessories kept in the outfit: {string.Join(", ", cut.accessories.Select(a => a.name))}");
+                    int[] outfitTris = cut.outfit.Concat(cut.ownSkin).Concat(cut.accessories.SelectMany(a => a.tris)).ToArray();
+
+                    Mesh src = smr.sharedMesh;
+                    var matMap = ModelRaceBuilder.MaterialMap(c);
+                    Material[] mats = matMap.TryGetValue(BodyShapeComparer.MeshKey(src), out Material[] pm) ? pm : smr.sharedMaterials;
+                    var subKey = new Dictionary<(int, int, int), int>();
+                    for (int s = 0; s < src.subMeshCount; s++)
+                    {
+                        int[] st = src.GetTriangles(s);
+                        for (int t = 0; t < st.Length; t += 3) subKey[(st[t], st[t + 1], st[t + 2])] = s;
+                    }
+                    // One slot per material (submeshes drawn with the same material share a slot).
+                    int MatIndex(int s) { Material m = mats[Mathf.Min(s, mats.Length - 1)]; return System.Array.IndexOf(mats, m); }
+                    var bySub = new SortedDictionary<int, List<int>>();
+                    for (int t = 0; t < outfitTris.Length; t += 3)
+                    {
+                        int s = MatIndex(subKey.TryGetValue((outfitTris[t], outfitTris[t + 1], outfitTris[t + 2]), out int k) ? k : 0);
+                        if (!bySub.TryGetValue(s, out var l)) bySub[s] = l = new List<int>();
+                        l.AddRange(new[] { outfitTris[t], outfitTris[t + 1], outfitTris[t + 2] });
+                    }
+
+                    Transform[] bones = smr.bones;
+                    Matrix4x4[] bind = bones.Select(b => b.worldToLocalMatrix * smr.transform.localToWorldMatrix).ToArray();
+                    var umaMats = new Dictionary<string, UMAMaterial>();
+                    var overlays = new Dictionary<string, OverlayDataAsset>();
+                    var wr = new UMAData.UMARecipe();
+                    wr.ClearDna();
+                    wr.SetRace(race);
+                    var made = new List<SlotDataAsset>();
+                    foreach (var kv in bySub)
+                    {
+                        Material material = mats[Mathf.Min(kv.Key, mats.Length - 1)];
+                        string name = o.name + (bySub.Count > 1 ? "_" + kv.Key : "");
+                        Mesh mesh = ModelRaceBuilder.Compact(src, cut.verts, cut.normals, cut.tangents, src.boneWeights, kv.Value.ToArray(), name + "_Mesh", bind);
+                        SlotSpace.ToRootSpace(mesh, global.worldToLocalMatrix * smr.transform.localToWorldMatrix);
+                        SlotDataAsset slot = SaveSlot(rig, global, mesh, bones, body.folder, name, "Outfit");
+                        Object.DestroyImmediate(mesh);
+                        var sd = new SlotData(slot);
+                        sd.AddOverlay(new OverlayData(ModelRaceBuilder.Overlay(material, body.folder, umaMats, overlays)));
+                        wr.SetSlot(made.Count, sd);
+                        made.Add(slot);
+                        log.Add($"slot {slot.name}: tris={kv.Value.Count / 3} material={material.name}");
+                    }
+
+                    var hides = new List<MeshHideAsset>();
+                    foreach (var (baseSlot, hidden, count) in cut.hiddenBase)
+                    {
+                        string hideName = o.name + "_Hide_" + baseSlot.slotName;
+                        string hidePath = body.folder + "/" + hideName + ".asset";
+                        var prior = AssetDatabase.LoadAssetAtPath<MeshHideAsset>(hidePath);
+                        if (hidden.Count == 0)
+                        {
+                            if (prior == null) continue;
+                            if (indexer.HasAsset<MeshHideAsset>(prior.name)) indexer.RemoveAsset(typeof(MeshHideAsset), prior.name);
+                            AssetDatabase.DeleteAsset(hidePath);
+                            continue;
+                        }
+                        var hide = ScriptableObject.CreateInstance<MeshHideAsset>();
+                        hide.name = hideName;
+                        hide.asset = baseSlot;
+                        hide.Initialize();
+                        var bits = new System.Collections.BitArray(count);
+                        foreach (int i in hidden) bits[i] = true;
+                        hide.SaveSelection(bits);
+                        hides.Add(AssetUtil.Save(hide, body.folder, hide.name + ".asset"));
+                    }
+
+                    var recipe = ScriptableObject.CreateInstance<UMAWardrobeRecipe>();
+                    recipe.name = o.name;
+                    recipe.recipeType = "Wardrobe";
+                    recipe.DisplayValue = o.name;
+                    recipe.wardrobeSlot = "Chest";
+                    recipe.compatibleRaces = new List<string> { raceName };
+                    recipe.MeshHideAssets = hides;
+                    recipe.Save(wr);
+                    recipe = AssetUtil.Save(recipe, body.folder, recipe.name + ".asset");
+
+                    // Slots of an earlier build of this outfit that were not made again.
+                    var keep = new HashSet<string>(made.Select(AssetDatabase.GetAssetPath));
+                    foreach (string guid in AssetDatabase.FindAssets("t:SlotDataAsset " + o.name, new[] { body.folder }))
+                    {
+                        string p = AssetDatabase.GUIDToAssetPath(guid);
+                        var old = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(p);
+                        if (old == null || keep.Contains(p) || !old.slotName.StartsWith(o.name) || old.slotGroup != "Outfit") continue;
+                        if (indexer.HasAsset<SlotDataAsset>(old.slotName)) indexer.RemoveAsset(typeof(SlotDataAsset), old.slotName);
+                        AssetDatabase.DeleteAsset(p);
+                    }
+
+                    AssetDatabase.SaveAssets();
+                    foreach (var s in made) indexer.EvilAddAsset(typeof(SlotDataAsset), s);
+                    foreach (var m in umaMats.Values) indexer.EvilAddAsset(typeof(UMAMaterial), m);
+                    foreach (var ov in overlays.Values) indexer.EvilAddAsset(typeof(OverlayDataAsset), ov);
+                    foreach (var h in hides) indexer.EvilAddAsset(typeof(MeshHideAsset), h);
+                    indexer.EvilAddAsset(typeof(UMAWardrobeRecipe), recipe);
+                    log.Add($"wardrobe {recipe.name}: Chest, {made.Count} slot(s), hides " + string.Join(", ", cut.hiddenBase.Select(h => $"{h.slot.slotName} {h.hidden.Count}/{h.triangles}")));
+                }
+                finally { Object.DestroyImmediate(rig); }
+            }
+            indexer.ForceSave();
+            AssetDatabase.SaveAssets();
+        }
 
         static Material MaterialOf(Dictionary<string, Material[]> map, SkinnedMeshRenderer r)
         {

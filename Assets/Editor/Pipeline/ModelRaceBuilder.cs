@@ -604,7 +604,7 @@ namespace UnityChan.Pipeline
 
         private static string ObjectName(CharacterCatalog.Character cfg) => "UMA_" + cfg.model;
 
-        public static string Spawn(string model, float x, float z, bool withController = true, string faceFrom = null, string hairFrom = null, bool style = false)
+        public static string Spawn(string model, float x, float z, bool withController = true, string faceFrom = null, string hairFrom = null, bool style = false, string outfitName = null)
         {
             CharacterCatalog.Character cfg = For(model);
             if (cfg == null) return "ERROR: unknown model '" + model + "'";
@@ -634,6 +634,7 @@ namespace UnityChan.Pipeline
             if (cfg.head) log.Add($"face from {facePrefix}, hair from {hairPrefix}");
             string outfit = cfg.folder + "/" + cfg.prefix + "_Outfit.asset";
             if (cfg.head && AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(outfit) == null) outfit = body.folder + "/" + body.dressRecipe + ".asset";
+            if (cfg.head && !string.IsNullOrEmpty(outfitName)) { outfit = body.folder + "/" + outfitName + ".asset"; log.Add("wearing shared outfit " + outfitName); }
             string facePath = cfg.folder + "/" + facePrefix + "_Face.asset";
             FaceStyleSet styleSet = null;
             if (style && cfg.head)

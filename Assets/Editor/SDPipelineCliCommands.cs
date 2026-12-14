@@ -53,6 +53,10 @@ public static class SDPipelineCliCommands
     public static string SkinUnion([CliArg("race", "Race (SD_Male, SD_Female_Pilot)")] string race = "SD_Female_Pilot")
         => UnityChan.Pipeline.ClothedBodyBuilder.BuildUnion(race);
 
+    [CliCommand("sd", "outfit_build", "Shared outfits of a shared body (CharacterCatalog outfits, e.g. Utc_Winter_Dress): each model's body cut against the race skin as a Chest wardrobe recipe. Run after skin_union", MainThreadRequired = true)]
+    public static string OutfitBuild([CliArg("race", "Race (SD_Female_Pilot)")] string race = "SD_Female_Pilot")
+        => UnityChan.Pipeline.ClothedBodyBuilder.BuildOutfits(race);
+
     [CliCommand("sd", "body_style_build", "Body style: PCA blendshapes on the race's base skin (BodyStyleN DNA) that give it each character's body shape, plus presets. Run after body_build / pilot_build and before model_build", MainThreadRequired = true)]
     public static string BodyStyleBuild([CliArg("race", "Race (SD_Male, SD_Female_Pilot)")] string race = "SD_Male")
         => UnityChan.Pipeline.BodyStyleBuilder.Build(race);
@@ -76,13 +80,14 @@ public static class SDPipelineCliCommands
         [CliArg("controller", "true to attach a humanoid animator controller, false to stay in T-pose")] string controller = "true",
         [CliArg("face", "Female head models only: wear this character's face (Utc, Misaki, Yuko); default is the model's own")] string face = "",
         [CliArg("hair", "Female head models only: wear this character's hair (Utc, Misaki, Yuko); default is the model's own")] string hair = "",
-        [CliArg("style", "true: wear the merged style face (face_build) with the face character's DNA preset instead of its own face mesh")] string style = "false")
+        [CliArg("style", "true: wear the merged style face (face_build) with the face character's DNA preset instead of its own face mesh")] string style = "false",
+        [CliArg("outfit", "Wear this Chest wardrobe recipe of the shared body (e.g. Utc_Winter_Dress); default is the character's own outfit or the body's dress")] string outfit = "")
     {
         var ci = System.Globalization.CultureInfo.InvariantCulture;
         float px = 3.5f, pz = 0.5f;
         float.TryParse(x, System.Globalization.NumberStyles.Float, ci, out px);
         float.TryParse(z, System.Globalization.NumberStyles.Float, ci, out pz);
-        return UnityChan.Pipeline.ModelRaceBuilder.Spawn(model, px, pz, controller != "false", face, hair, style == "true");
+        return UnityChan.Pipeline.ModelRaceBuilder.Spawn(model, px, pz, controller != "false", face, hair, style == "true", outfit);
     }
 
     [CliCommand("sd", "spring_extract", "Save the original's spring bones as <prefix>_SpringBones.asset (bone names matched to the spawned UMA avatar) and attach them to it", MainThreadRequired = true)]

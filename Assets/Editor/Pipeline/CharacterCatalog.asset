@@ -22,6 +22,10 @@ MonoBehaviour:
     clothMaterial: {fileID: 2100000, guid: ce9b602d55170fa409f30db6a07c102f, type: 2}
     objectName: UMA_Pilot_Utc_Summer
     sceneName: Utc_sum_humanoid
+    outfits:
+    - name: Utc_Winter_Dress
+      source: {fileID: 100244, guid: 533371e7422b091489bd9f7e927cdc49, type: 3}
+      sceneName: Utc_win_humanoid
   maleBody:
     source: {fileID: 100160, guid: b0f6fed2f5acd73458822fb38a63aac1, type: 3}
     outfitPerCharacter: 1
@@ -32,6 +36,7 @@ MonoBehaviour:
     clothMaterial: {fileID: 0}
     objectName: 
     sceneName: Jack
+    outfits: []
   characters:
   - model: Yuji
     source: {fileID: 100146, guid: 9d7e11e24f6e95b4387ac82e1156a8b2, type: 3}
